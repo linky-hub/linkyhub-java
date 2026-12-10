@@ -1,0 +1,146 @@
+# AiApi
+
+All URIs are relative to *https://linkyhub.net/api/v3*
+
+| Method | HTTP request | Description |
+|------------- | ------------- | -------------|
+| [**aiBio**](AiApi.md#aiBio) | **POST** /ai/bio | Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update. |
+| [**aiOptimize**](AiApi.md#aiOptimize) | **POST** /ai/optimize | Review the creator’s page and suggest improvements. Nothing is changed. |
+
+
+<a id="aiBio"></a>
+# **aiBio**
+> Object aiBio(aiBioRequest)
+
+Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
+
+### Example
+```java
+// Import classes:
+import net.linkyhub.client.ApiClient;
+import net.linkyhub.client.ApiException;
+import net.linkyhub.client.Configuration;
+import net.linkyhub.client.auth.*;
+import net.linkyhub.client.models.*;
+import net.linkyhub.api.AiApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://linkyhub.net/api/v3");
+    
+    // Configure HTTP bearer authorization: personalKey
+    HttpBearerAuth personalKey = (HttpBearerAuth) defaultClient.getAuthentication("personalKey");
+    personalKey.setBearerToken("BEARER TOKEN");
+
+    // Configure OAuth2 access token for authorization: atlas
+    OAuth atlas = (OAuth) defaultClient.getAuthentication("atlas");
+    atlas.setAccessToken("YOUR ACCESS TOKEN");
+
+    AiApi apiInstance = new AiApi(defaultClient);
+    AiBioRequest aiBioRequest = new AiBioRequest(); // AiBioRequest | 
+    try {
+      Object result = apiInstance.aiBio(aiBioRequest);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling AiApi#aiBio");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiBioRequest** | [**AiBioRequest**](AiBioRequest.md)|  | |
+
+### Return type
+
+**Object**
+
+### Authorization
+
+[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Done. |  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  |
+| **0** | An error. |  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  |
+
+<a id="aiOptimize"></a>
+# **aiOptimize**
+> Object aiOptimize()
+
+Review the creator’s page and suggest improvements. Nothing is changed.
+
+### Example
+```java
+// Import classes:
+import net.linkyhub.client.ApiClient;
+import net.linkyhub.client.ApiException;
+import net.linkyhub.client.Configuration;
+import net.linkyhub.client.auth.*;
+import net.linkyhub.client.models.*;
+import net.linkyhub.api.AiApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://linkyhub.net/api/v3");
+    
+    // Configure HTTP bearer authorization: personalKey
+    HttpBearerAuth personalKey = (HttpBearerAuth) defaultClient.getAuthentication("personalKey");
+    personalKey.setBearerToken("BEARER TOKEN");
+
+    // Configure OAuth2 access token for authorization: atlas
+    OAuth atlas = (OAuth) defaultClient.getAuthentication("atlas");
+    atlas.setAccessToken("YOUR ACCESS TOKEN");
+
+    AiApi apiInstance = new AiApi(defaultClient);
+    try {
+      Object result = apiInstance.aiOptimize();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling AiApi#aiOptimize");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**Object**
+
+### Authorization
+
+[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Done. |  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  |
+| **0** | An error. |  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  |
+
