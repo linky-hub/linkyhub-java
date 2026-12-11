@@ -16,7 +16,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="dealsCreate"></a>
 # **dealsCreate**
-> Object dealsCreate(dealsCreateRequest)
+> Object dealsCreate(dealsCreateRequest, idempotencyKey)
 
 Start tracking a brand deal.
 
@@ -45,8 +45,9 @@ public class Example {
 
     DealsApi apiInstance = new DealsApi(defaultClient);
     DealsCreateRequest dealsCreateRequest = new DealsCreateRequest(); // DealsCreateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.dealsCreate(dealsCreateRequest);
+      Object result = apiInstance.dealsCreate(dealsCreateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DealsApi#dealsCreate");
@@ -64,6 +65,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **dealsCreateRequest** | [**DealsCreateRequest**](DealsCreateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -86,7 +88,7 @@ public class Example {
 
 <a id="dealsDelete"></a>
 # **dealsDelete**
-> Object dealsDelete(dealId)
+> Object dealsDelete(dealId, idempotencyKey)
 
 Delete a deal. An invoice raised from it stays.
 
@@ -115,8 +117,9 @@ public class Example {
 
     DealsApi apiInstance = new DealsApi(defaultClient);
     String dealId = "dealId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.dealsDelete(dealId);
+      Object result = apiInstance.dealsDelete(dealId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DealsApi#dealsDelete");
@@ -134,6 +137,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **dealId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -226,7 +230,7 @@ public class Example {
 
 <a id="dealsInvoice"></a>
 # **dealsInvoice**
-> Object dealsInvoice(dealId)
+> Object dealsInvoice(dealId, idempotencyKey)
 
 Raise a draft invoice from a deal’s brand, contact, value and deliverables. Once per deal.
 
@@ -255,8 +259,9 @@ public class Example {
 
     DealsApi apiInstance = new DealsApi(defaultClient);
     String dealId = "dealId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.dealsInvoice(dealId);
+      Object result = apiInstance.dealsInvoice(dealId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DealsApi#dealsInvoice");
@@ -274,6 +279,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **dealId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -362,7 +368,7 @@ This endpoint does not need any parameter.
 
 <a id="dealsNotesCreate"></a>
 # **dealsNotesCreate**
-> Object dealsNotesCreate(dealId, dealsNotesCreateRequest)
+> Object dealsNotesCreate(dealId, dealsNotesCreateRequest, idempotencyKey)
 
 Add a note to a deal.
 
@@ -392,8 +398,9 @@ public class Example {
     DealsApi apiInstance = new DealsApi(defaultClient);
     String dealId = "dealId_example"; // String | 
     DealsNotesCreateRequest dealsNotesCreateRequest = new DealsNotesCreateRequest(); // DealsNotesCreateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.dealsNotesCreate(dealId, dealsNotesCreateRequest);
+      Object result = apiInstance.dealsNotesCreate(dealId, dealsNotesCreateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DealsApi#dealsNotesCreate");
@@ -412,6 +419,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **dealId** | **String**|  | |
 | **dealsNotesCreateRequest** | [**DealsNotesCreateRequest**](DealsNotesCreateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -434,7 +442,7 @@ public class Example {
 
 <a id="dealsReplace"></a>
 # **dealsReplace**
-> Object dealsReplace(dealId, dealsReplaceRequest)
+> Object dealsReplace(dealId, dealsReplaceRequest, idempotencyKey)
 
 Rewrite a deal’s details. Omitted optional fields are cleared; stage is kept unless sent.
 
@@ -464,8 +472,9 @@ public class Example {
     DealsApi apiInstance = new DealsApi(defaultClient);
     String dealId = "dealId_example"; // String | 
     DealsReplaceRequest dealsReplaceRequest = new DealsReplaceRequest(); // DealsReplaceRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.dealsReplace(dealId, dealsReplaceRequest);
+      Object result = apiInstance.dealsReplace(dealId, dealsReplaceRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DealsApi#dealsReplace");
@@ -484,6 +493,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **dealId** | **String**|  | |
 | **dealsReplaceRequest** | [**DealsReplaceRequest**](DealsReplaceRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -506,7 +516,7 @@ public class Example {
 
 <a id="dealsUpdate"></a>
 # **dealsUpdate**
-> Object dealsUpdate(dealId, dealsUpdateRequest)
+> Object dealsUpdate(dealId, dealsUpdateRequest, idempotencyKey)
 
 Move a deal to another stage.
 
@@ -536,8 +546,9 @@ public class Example {
     DealsApi apiInstance = new DealsApi(defaultClient);
     String dealId = "dealId_example"; // String | 
     DealsUpdateRequest dealsUpdateRequest = new DealsUpdateRequest(); // DealsUpdateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.dealsUpdate(dealId, dealsUpdateRequest);
+      Object result = apiInstance.dealsUpdate(dealId, dealsUpdateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DealsApi#dealsUpdate");
@@ -556,6 +567,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **dealId** | **String**|  | |
 | **dealsUpdateRequest** | [**DealsUpdateRequest**](DealsUpdateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

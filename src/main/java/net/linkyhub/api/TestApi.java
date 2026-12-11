@@ -77,6 +77,7 @@ public class TestApi {
     /**
      * Build call for testOrdersCreate
      * @param testOrdersCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -88,7 +89,7 @@ public class TestApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call testOrdersCreateCall(@javax.annotation.Nonnull TestOrdersCreateRequest testOrdersCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call testOrdersCreateCall(@javax.annotation.Nonnull TestOrdersCreateRequest testOrdersCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -129,18 +130,23 @@ public class TestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call testOrdersCreateValidateBeforeCall(@javax.annotation.Nonnull TestOrdersCreateRequest testOrdersCreateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call testOrdersCreateValidateBeforeCall(@javax.annotation.Nonnull TestOrdersCreateRequest testOrdersCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'testOrdersCreateRequest' is set
         if (testOrdersCreateRequest == null) {
             throw new ApiException("Missing the required parameter 'testOrdersCreateRequest' when calling testOrdersCreate(Async)");
         }
 
-        return testOrdersCreateCall(testOrdersCreateRequest, _callback);
+        return testOrdersCreateCall(testOrdersCreateRequest, idempotencyKey, _callback);
 
     }
 
@@ -148,6 +154,7 @@ public class TestApi {
      * Test mode: create a PAID order flagged test:true on the creator’s product and fire order.paid. Only for an app in development acting for its owner, or a personal API key. No money moves, the buyer is never emailed, and test orders are left out of earnings, analytics, payouts and salesCount.
      * 
      * @param testOrdersCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -158,8 +165,8 @@ public class TestApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object testOrdersCreate(@javax.annotation.Nonnull TestOrdersCreateRequest testOrdersCreateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = testOrdersCreateWithHttpInfo(testOrdersCreateRequest);
+    public Object testOrdersCreate(@javax.annotation.Nonnull TestOrdersCreateRequest testOrdersCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = testOrdersCreateWithHttpInfo(testOrdersCreateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -167,6 +174,7 @@ public class TestApi {
      * Test mode: create a PAID order flagged test:true on the creator’s product and fire order.paid. Only for an app in development acting for its owner, or a personal API key. No money moves, the buyer is never emailed, and test orders are left out of earnings, analytics, payouts and salesCount.
      * 
      * @param testOrdersCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -177,8 +185,8 @@ public class TestApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> testOrdersCreateWithHttpInfo(@javax.annotation.Nonnull TestOrdersCreateRequest testOrdersCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = testOrdersCreateValidateBeforeCall(testOrdersCreateRequest, null);
+    public ApiResponse<Object> testOrdersCreateWithHttpInfo(@javax.annotation.Nonnull TestOrdersCreateRequest testOrdersCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = testOrdersCreateValidateBeforeCall(testOrdersCreateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -187,6 +195,7 @@ public class TestApi {
      * Test mode: create a PAID order flagged test:true on the creator’s product and fire order.paid. Only for an app in development acting for its owner, or a personal API key. No money moves, the buyer is never emailed, and test orders are left out of earnings, analytics, payouts and salesCount. (asynchronously)
      * 
      * @param testOrdersCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -198,9 +207,9 @@ public class TestApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call testOrdersCreateAsync(@javax.annotation.Nonnull TestOrdersCreateRequest testOrdersCreateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call testOrdersCreateAsync(@javax.annotation.Nonnull TestOrdersCreateRequest testOrdersCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = testOrdersCreateValidateBeforeCall(testOrdersCreateRequest, _callback);
+        okhttp3.Call localVarCall = testOrdersCreateValidateBeforeCall(testOrdersCreateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -209,6 +218,7 @@ public class TestApi {
      * Build call for testOrdersRefund
      * @param orderId  (required)
      * @param ordersRefundRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -220,7 +230,7 @@ public class TestApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call testOrdersRefundCall(@javax.annotation.Nonnull String orderId, @javax.annotation.Nonnull OrdersRefundRequest ordersRefundRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call testOrdersRefundCall(@javax.annotation.Nonnull String orderId, @javax.annotation.Nonnull OrdersRefundRequest ordersRefundRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -262,12 +272,17 @@ public class TestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call testOrdersRefundValidateBeforeCall(@javax.annotation.Nonnull String orderId, @javax.annotation.Nonnull OrdersRefundRequest ordersRefundRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call testOrdersRefundValidateBeforeCall(@javax.annotation.Nonnull String orderId, @javax.annotation.Nonnull OrdersRefundRequest ordersRefundRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orderId' is set
         if (orderId == null) {
             throw new ApiException("Missing the required parameter 'orderId' when calling testOrdersRefund(Async)");
@@ -278,7 +293,7 @@ public class TestApi {
             throw new ApiException("Missing the required parameter 'ordersRefundRequest' when calling testOrdersRefund(Async)");
         }
 
-        return testOrdersRefundCall(orderId, ordersRefundRequest, _callback);
+        return testOrdersRefundCall(orderId, ordersRefundRequest, idempotencyKey, _callback);
 
     }
 
@@ -287,6 +302,7 @@ public class TestApi {
      * 
      * @param orderId  (required)
      * @param ordersRefundRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -297,8 +313,8 @@ public class TestApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object testOrdersRefund(@javax.annotation.Nonnull String orderId, @javax.annotation.Nonnull OrdersRefundRequest ordersRefundRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = testOrdersRefundWithHttpInfo(orderId, ordersRefundRequest);
+    public Object testOrdersRefund(@javax.annotation.Nonnull String orderId, @javax.annotation.Nonnull OrdersRefundRequest ordersRefundRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = testOrdersRefundWithHttpInfo(orderId, ordersRefundRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -307,6 +323,7 @@ public class TestApi {
      * 
      * @param orderId  (required)
      * @param ordersRefundRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -317,8 +334,8 @@ public class TestApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> testOrdersRefundWithHttpInfo(@javax.annotation.Nonnull String orderId, @javax.annotation.Nonnull OrdersRefundRequest ordersRefundRequest) throws ApiException {
-        okhttp3.Call localVarCall = testOrdersRefundValidateBeforeCall(orderId, ordersRefundRequest, null);
+    public ApiResponse<Object> testOrdersRefundWithHttpInfo(@javax.annotation.Nonnull String orderId, @javax.annotation.Nonnull OrdersRefundRequest ordersRefundRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = testOrdersRefundValidateBeforeCall(orderId, ordersRefundRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -328,6 +345,7 @@ public class TestApi {
      * 
      * @param orderId  (required)
      * @param ordersRefundRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -339,9 +357,9 @@ public class TestApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call testOrdersRefundAsync(@javax.annotation.Nonnull String orderId, @javax.annotation.Nonnull OrdersRefundRequest ordersRefundRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call testOrdersRefundAsync(@javax.annotation.Nonnull String orderId, @javax.annotation.Nonnull OrdersRefundRequest ordersRefundRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = testOrdersRefundValidateBeforeCall(orderId, ordersRefundRequest, _callback);
+        okhttp3.Call localVarCall = testOrdersRefundValidateBeforeCall(orderId, ordersRefundRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

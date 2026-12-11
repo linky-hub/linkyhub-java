@@ -31,6 +31,7 @@ import net.linkyhub.model.BlocksAudienceRequest;
 import net.linkyhub.model.BlocksCreateRequest;
 import net.linkyhub.model.BlocksMoveRequest;
 import net.linkyhub.model.BlocksPasswordRequest;
+import net.linkyhub.model.BlocksStyleRequest;
 import net.linkyhub.model.BlocksUpdateRequest;
 import net.linkyhub.model.ProfileGetDefaultResponse;
 
@@ -81,6 +82,7 @@ public class BlocksApi {
      * Build call for blocksAudience
      * @param blockId  (required)
      * @param blocksAudienceRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -92,7 +94,7 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call blocksAudienceCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksAudienceRequest blocksAudienceRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call blocksAudienceCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksAudienceRequest blocksAudienceRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -134,12 +136,17 @@ public class BlocksApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call blocksAudienceValidateBeforeCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksAudienceRequest blocksAudienceRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call blocksAudienceValidateBeforeCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksAudienceRequest blocksAudienceRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'blockId' is set
         if (blockId == null) {
             throw new ApiException("Missing the required parameter 'blockId' when calling blocksAudience(Async)");
@@ -150,7 +157,7 @@ public class BlocksApi {
             throw new ApiException("Missing the required parameter 'blocksAudienceRequest' when calling blocksAudience(Async)");
         }
 
-        return blocksAudienceCall(blockId, blocksAudienceRequest, _callback);
+        return blocksAudienceCall(blockId, blocksAudienceRequest, idempotencyKey, _callback);
 
     }
 
@@ -159,6 +166,7 @@ public class BlocksApi {
      * 
      * @param blockId  (required)
      * @param blocksAudienceRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -169,8 +177,8 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object blocksAudience(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksAudienceRequest blocksAudienceRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = blocksAudienceWithHttpInfo(blockId, blocksAudienceRequest);
+    public Object blocksAudience(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksAudienceRequest blocksAudienceRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = blocksAudienceWithHttpInfo(blockId, blocksAudienceRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -179,6 +187,7 @@ public class BlocksApi {
      * 
      * @param blockId  (required)
      * @param blocksAudienceRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -189,8 +198,8 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> blocksAudienceWithHttpInfo(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksAudienceRequest blocksAudienceRequest) throws ApiException {
-        okhttp3.Call localVarCall = blocksAudienceValidateBeforeCall(blockId, blocksAudienceRequest, null);
+    public ApiResponse<Object> blocksAudienceWithHttpInfo(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksAudienceRequest blocksAudienceRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = blocksAudienceValidateBeforeCall(blockId, blocksAudienceRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -200,6 +209,7 @@ public class BlocksApi {
      * 
      * @param blockId  (required)
      * @param blocksAudienceRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -211,9 +221,9 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call blocksAudienceAsync(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksAudienceRequest blocksAudienceRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call blocksAudienceAsync(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksAudienceRequest blocksAudienceRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = blocksAudienceValidateBeforeCall(blockId, blocksAudienceRequest, _callback);
+        okhttp3.Call localVarCall = blocksAudienceValidateBeforeCall(blockId, blocksAudienceRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -221,6 +231,7 @@ public class BlocksApi {
     /**
      * Build call for blocksConnectChat
      * @param blockId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -232,7 +243,7 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call blocksConnectChatCall(@javax.annotation.Nonnull String blockId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call blocksConnectChatCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -273,18 +284,23 @@ public class BlocksApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call blocksConnectChatValidateBeforeCall(@javax.annotation.Nonnull String blockId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call blocksConnectChatValidateBeforeCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'blockId' is set
         if (blockId == null) {
             throw new ApiException("Missing the required parameter 'blockId' when calling blocksConnectChat(Async)");
         }
 
-        return blocksConnectChatCall(blockId, _callback);
+        return blocksConnectChatCall(blockId, idempotencyKey, _callback);
 
     }
 
@@ -292,6 +308,7 @@ public class BlocksApi {
      * Turn on a CHAT block by setting up the creator’s live chat. Replies are read in the Linky Hub dashboard.
      * 
      * @param blockId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -302,8 +319,8 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object blocksConnectChat(@javax.annotation.Nonnull String blockId) throws ApiException {
-        ApiResponse<Object> localVarResp = blocksConnectChatWithHttpInfo(blockId);
+    public Object blocksConnectChat(@javax.annotation.Nonnull String blockId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = blocksConnectChatWithHttpInfo(blockId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -311,6 +328,7 @@ public class BlocksApi {
      * Turn on a CHAT block by setting up the creator’s live chat. Replies are read in the Linky Hub dashboard.
      * 
      * @param blockId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -321,8 +339,8 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> blocksConnectChatWithHttpInfo(@javax.annotation.Nonnull String blockId) throws ApiException {
-        okhttp3.Call localVarCall = blocksConnectChatValidateBeforeCall(blockId, null);
+    public ApiResponse<Object> blocksConnectChatWithHttpInfo(@javax.annotation.Nonnull String blockId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = blocksConnectChatValidateBeforeCall(blockId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -331,6 +349,7 @@ public class BlocksApi {
      * Turn on a CHAT block by setting up the creator’s live chat. Replies are read in the Linky Hub dashboard. (asynchronously)
      * 
      * @param blockId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -342,9 +361,9 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call blocksConnectChatAsync(@javax.annotation.Nonnull String blockId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call blocksConnectChatAsync(@javax.annotation.Nonnull String blockId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = blocksConnectChatValidateBeforeCall(blockId, _callback);
+        okhttp3.Call localVarCall = blocksConnectChatValidateBeforeCall(blockId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -353,6 +372,7 @@ public class BlocksApi {
      * Build call for blocksCreate
      * @param pageId  (required)
      * @param blocksCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -364,7 +384,7 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call blocksCreateCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull BlocksCreateRequest blocksCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call blocksCreateCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull BlocksCreateRequest blocksCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -406,12 +426,17 @@ public class BlocksApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call blocksCreateValidateBeforeCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull BlocksCreateRequest blocksCreateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call blocksCreateValidateBeforeCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull BlocksCreateRequest blocksCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'pageId' is set
         if (pageId == null) {
             throw new ApiException("Missing the required parameter 'pageId' when calling blocksCreate(Async)");
@@ -422,7 +447,7 @@ public class BlocksApi {
             throw new ApiException("Missing the required parameter 'blocksCreateRequest' when calling blocksCreate(Async)");
         }
 
-        return blocksCreateCall(pageId, blocksCreateRequest, _callback);
+        return blocksCreateCall(pageId, blocksCreateRequest, idempotencyKey, _callback);
 
     }
 
@@ -431,6 +456,7 @@ public class BlocksApi {
      * 
      * @param pageId  (required)
      * @param blocksCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -441,8 +467,8 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object blocksCreate(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull BlocksCreateRequest blocksCreateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = blocksCreateWithHttpInfo(pageId, blocksCreateRequest);
+    public Object blocksCreate(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull BlocksCreateRequest blocksCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = blocksCreateWithHttpInfo(pageId, blocksCreateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -451,6 +477,7 @@ public class BlocksApi {
      * 
      * @param pageId  (required)
      * @param blocksCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -461,8 +488,8 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> blocksCreateWithHttpInfo(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull BlocksCreateRequest blocksCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = blocksCreateValidateBeforeCall(pageId, blocksCreateRequest, null);
+    public ApiResponse<Object> blocksCreateWithHttpInfo(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull BlocksCreateRequest blocksCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = blocksCreateValidateBeforeCall(pageId, blocksCreateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -472,6 +499,7 @@ public class BlocksApi {
      * 
      * @param pageId  (required)
      * @param blocksCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -483,9 +511,9 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call blocksCreateAsync(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull BlocksCreateRequest blocksCreateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call blocksCreateAsync(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull BlocksCreateRequest blocksCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = blocksCreateValidateBeforeCall(pageId, blocksCreateRequest, _callback);
+        okhttp3.Call localVarCall = blocksCreateValidateBeforeCall(pageId, blocksCreateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -493,6 +521,7 @@ public class BlocksApi {
     /**
      * Build call for blocksDelete
      * @param blockId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -504,7 +533,7 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call blocksDeleteCall(@javax.annotation.Nonnull String blockId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call blocksDeleteCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -545,18 +574,23 @@ public class BlocksApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call blocksDeleteValidateBeforeCall(@javax.annotation.Nonnull String blockId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call blocksDeleteValidateBeforeCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'blockId' is set
         if (blockId == null) {
             throw new ApiException("Missing the required parameter 'blockId' when calling blocksDelete(Async)");
         }
 
-        return blocksDeleteCall(blockId, _callback);
+        return blocksDeleteCall(blockId, idempotencyKey, _callback);
 
     }
 
@@ -564,6 +598,7 @@ public class BlocksApi {
      * Remove a block. A product block takes its product with it.
      * 
      * @param blockId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -574,8 +609,8 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object blocksDelete(@javax.annotation.Nonnull String blockId) throws ApiException {
-        ApiResponse<Object> localVarResp = blocksDeleteWithHttpInfo(blockId);
+    public Object blocksDelete(@javax.annotation.Nonnull String blockId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = blocksDeleteWithHttpInfo(blockId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -583,6 +618,7 @@ public class BlocksApi {
      * Remove a block. A product block takes its product with it.
      * 
      * @param blockId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -593,8 +629,8 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> blocksDeleteWithHttpInfo(@javax.annotation.Nonnull String blockId) throws ApiException {
-        okhttp3.Call localVarCall = blocksDeleteValidateBeforeCall(blockId, null);
+    public ApiResponse<Object> blocksDeleteWithHttpInfo(@javax.annotation.Nonnull String blockId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = blocksDeleteValidateBeforeCall(blockId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -603,6 +639,7 @@ public class BlocksApi {
      * Remove a block. A product block takes its product with it. (asynchronously)
      * 
      * @param blockId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -614,9 +651,9 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call blocksDeleteAsync(@javax.annotation.Nonnull String blockId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call blocksDeleteAsync(@javax.annotation.Nonnull String blockId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = blocksDeleteValidateBeforeCall(blockId, _callback);
+        okhttp3.Call localVarCall = blocksDeleteValidateBeforeCall(blockId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -624,6 +661,7 @@ public class BlocksApi {
     /**
      * Build call for blocksDuplicate
      * @param blockId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -635,7 +673,7 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call blocksDuplicateCall(@javax.annotation.Nonnull String blockId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call blocksDuplicateCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -676,18 +714,23 @@ public class BlocksApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call blocksDuplicateValidateBeforeCall(@javax.annotation.Nonnull String blockId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call blocksDuplicateValidateBeforeCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'blockId' is set
         if (blockId == null) {
             throw new ApiException("Missing the required parameter 'blockId' when calling blocksDuplicate(Async)");
         }
 
-        return blocksDuplicateCall(blockId, _callback);
+        return blocksDuplicateCall(blockId, idempotencyKey, _callback);
 
     }
 
@@ -695,6 +738,7 @@ public class BlocksApi {
      * Copy a block, placing the copy straight after it.
      * 
      * @param blockId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -705,8 +749,8 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object blocksDuplicate(@javax.annotation.Nonnull String blockId) throws ApiException {
-        ApiResponse<Object> localVarResp = blocksDuplicateWithHttpInfo(blockId);
+    public Object blocksDuplicate(@javax.annotation.Nonnull String blockId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = blocksDuplicateWithHttpInfo(blockId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -714,6 +758,7 @@ public class BlocksApi {
      * Copy a block, placing the copy straight after it.
      * 
      * @param blockId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -724,8 +769,8 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> blocksDuplicateWithHttpInfo(@javax.annotation.Nonnull String blockId) throws ApiException {
-        okhttp3.Call localVarCall = blocksDuplicateValidateBeforeCall(blockId, null);
+    public ApiResponse<Object> blocksDuplicateWithHttpInfo(@javax.annotation.Nonnull String blockId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = blocksDuplicateValidateBeforeCall(blockId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -734,6 +779,7 @@ public class BlocksApi {
      * Copy a block, placing the copy straight after it. (asynchronously)
      * 
      * @param blockId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -745,9 +791,9 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call blocksDuplicateAsync(@javax.annotation.Nonnull String blockId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call blocksDuplicateAsync(@javax.annotation.Nonnull String blockId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = blocksDuplicateValidateBeforeCall(blockId, _callback);
+        okhttp3.Call localVarCall = blocksDuplicateValidateBeforeCall(blockId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -756,6 +802,7 @@ public class BlocksApi {
      * Build call for blocksMove
      * @param blockId  (required)
      * @param blocksMoveRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -767,7 +814,7 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call blocksMoveCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksMoveRequest blocksMoveRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call blocksMoveCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksMoveRequest blocksMoveRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -809,12 +856,17 @@ public class BlocksApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call blocksMoveValidateBeforeCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksMoveRequest blocksMoveRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call blocksMoveValidateBeforeCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksMoveRequest blocksMoveRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'blockId' is set
         if (blockId == null) {
             throw new ApiException("Missing the required parameter 'blockId' when calling blocksMove(Async)");
@@ -825,7 +877,7 @@ public class BlocksApi {
             throw new ApiException("Missing the required parameter 'blocksMoveRequest' when calling blocksMove(Async)");
         }
 
-        return blocksMoveCall(blockId, blocksMoveRequest, _callback);
+        return blocksMoveCall(blockId, blocksMoveRequest, idempotencyKey, _callback);
 
     }
 
@@ -834,6 +886,7 @@ public class BlocksApi {
      * 
      * @param blockId  (required)
      * @param blocksMoveRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -844,8 +897,8 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object blocksMove(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksMoveRequest blocksMoveRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = blocksMoveWithHttpInfo(blockId, blocksMoveRequest);
+    public Object blocksMove(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksMoveRequest blocksMoveRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = blocksMoveWithHttpInfo(blockId, blocksMoveRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -854,6 +907,7 @@ public class BlocksApi {
      * 
      * @param blockId  (required)
      * @param blocksMoveRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -864,8 +918,8 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> blocksMoveWithHttpInfo(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksMoveRequest blocksMoveRequest) throws ApiException {
-        okhttp3.Call localVarCall = blocksMoveValidateBeforeCall(blockId, blocksMoveRequest, null);
+    public ApiResponse<Object> blocksMoveWithHttpInfo(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksMoveRequest blocksMoveRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = blocksMoveValidateBeforeCall(blockId, blocksMoveRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -875,6 +929,7 @@ public class BlocksApi {
      * 
      * @param blockId  (required)
      * @param blocksMoveRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -886,9 +941,9 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call blocksMoveAsync(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksMoveRequest blocksMoveRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call blocksMoveAsync(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksMoveRequest blocksMoveRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = blocksMoveValidateBeforeCall(blockId, blocksMoveRequest, _callback);
+        okhttp3.Call localVarCall = blocksMoveValidateBeforeCall(blockId, blocksMoveRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -897,6 +952,7 @@ public class BlocksApi {
      * Build call for blocksPassword
      * @param blockId  (required)
      * @param blocksPasswordRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -908,7 +964,7 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call blocksPasswordCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksPasswordRequest blocksPasswordRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call blocksPasswordCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksPasswordRequest blocksPasswordRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -950,12 +1006,17 @@ public class BlocksApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call blocksPasswordValidateBeforeCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksPasswordRequest blocksPasswordRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call blocksPasswordValidateBeforeCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksPasswordRequest blocksPasswordRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'blockId' is set
         if (blockId == null) {
             throw new ApiException("Missing the required parameter 'blockId' when calling blocksPassword(Async)");
@@ -966,7 +1027,7 @@ public class BlocksApi {
             throw new ApiException("Missing the required parameter 'blocksPasswordRequest' when calling blocksPassword(Async)");
         }
 
-        return blocksPasswordCall(blockId, blocksPasswordRequest, _callback);
+        return blocksPasswordCall(blockId, blocksPasswordRequest, idempotencyKey, _callback);
 
     }
 
@@ -975,6 +1036,7 @@ public class BlocksApi {
      * 
      * @param blockId  (required)
      * @param blocksPasswordRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -985,8 +1047,8 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object blocksPassword(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksPasswordRequest blocksPasswordRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = blocksPasswordWithHttpInfo(blockId, blocksPasswordRequest);
+    public Object blocksPassword(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksPasswordRequest blocksPasswordRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = blocksPasswordWithHttpInfo(blockId, blocksPasswordRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -995,6 +1057,7 @@ public class BlocksApi {
      * 
      * @param blockId  (required)
      * @param blocksPasswordRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1005,8 +1068,8 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> blocksPasswordWithHttpInfo(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksPasswordRequest blocksPasswordRequest) throws ApiException {
-        okhttp3.Call localVarCall = blocksPasswordValidateBeforeCall(blockId, blocksPasswordRequest, null);
+    public ApiResponse<Object> blocksPasswordWithHttpInfo(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksPasswordRequest blocksPasswordRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = blocksPasswordValidateBeforeCall(blockId, blocksPasswordRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1016,6 +1079,7 @@ public class BlocksApi {
      * 
      * @param blockId  (required)
      * @param blocksPasswordRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1027,17 +1091,18 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call blocksPasswordAsync(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksPasswordRequest blocksPasswordRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call blocksPasswordAsync(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksPasswordRequest blocksPasswordRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = blocksPasswordValidateBeforeCall(blockId, blocksPasswordRequest, _callback);
+        okhttp3.Call localVarCall = blocksPasswordValidateBeforeCall(blockId, blocksPasswordRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
-     * Build call for blocksUpdate
+     * Build call for blocksStyle
      * @param blockId  (required)
-     * @param blocksUpdateRequest  (required)
+     * @param blocksStyleRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1049,7 +1114,278 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call blocksUpdateCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksUpdateRequest blocksUpdateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call blocksStyleCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksStyleRequest blocksStyleRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = blocksStyleRequest;
+
+        // create path and map variables
+        String localVarPath = "/blocks/{blockId}/style"
+            .replace("{" + "blockId" + "}", localVarApiClient.escapeString(blockId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call blocksStyleValidateBeforeCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksStyleRequest blocksStyleRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'blockId' is set
+        if (blockId == null) {
+            throw new ApiException("Missing the required parameter 'blockId' when calling blocksStyle(Async)");
+        }
+
+        // verify the required parameter 'blocksStyleRequest' is set
+        if (blocksStyleRequest == null) {
+            throw new ApiException("Missing the required parameter 'blocksStyleRequest' when calling blocksStyle(Async)");
+        }
+
+        return blocksStyleCall(blockId, blocksStyleRequest, idempotencyKey, _callback);
+
+    }
+
+    /**
+     * Override one block’s look, for any block type: text, background, button, accent and border colours, radius, padding, font and an animation preset; device shows it on mobile or desktop only; responsive holds per-device settings overrides (e.g. { desktop: { layout: \&quot;grid2\&quot; } }) checked against the block’s schema. null clears it.
+     * 
+     * @param blockId  (required)
+     * @param blocksStyleRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return Object
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public Object blocksStyle(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksStyleRequest blocksStyleRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = blocksStyleWithHttpInfo(blockId, blocksStyleRequest, idempotencyKey);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Override one block’s look, for any block type: text, background, button, accent and border colours, radius, padding, font and an animation preset; device shows it on mobile or desktop only; responsive holds per-device settings overrides (e.g. { desktop: { layout: \&quot;grid2\&quot; } }) checked against the block’s schema. null clears it.
+     * 
+     * @param blockId  (required)
+     * @param blocksStyleRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return ApiResponse&lt;Object&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public ApiResponse<Object> blocksStyleWithHttpInfo(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksStyleRequest blocksStyleRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = blocksStyleValidateBeforeCall(blockId, blocksStyleRequest, idempotencyKey, null);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Override one block’s look, for any block type: text, background, button, accent and border colours, radius, padding, font and an animation preset; device shows it on mobile or desktop only; responsive holds per-device settings overrides (e.g. { desktop: { layout: \&quot;grid2\&quot; } }) checked against the block’s schema. null clears it. (asynchronously)
+     * 
+     * @param blockId  (required)
+     * @param blocksStyleRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call blocksStyleAsync(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksStyleRequest blocksStyleRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = blocksStyleValidateBeforeCall(blockId, blocksStyleRequest, idempotencyKey, _callback);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for blocksTypes
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call blocksTypesCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/block-types";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call blocksTypesValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return blocksTypesCall(_callback);
+
+    }
+
+    /**
+     * Every block type: what it is for, whether it needs Pro, whether a page can hold more than one, its settings as JSON Schema (with defaults) and the editor fields that set them.
+     * 
+     * @return Object
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public Object blocksTypes() throws ApiException {
+        ApiResponse<Object> localVarResp = blocksTypesWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * Every block type: what it is for, whether it needs Pro, whether a page can hold more than one, its settings as JSON Schema (with defaults) and the editor fields that set them.
+     * 
+     * @return ApiResponse&lt;Object&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public ApiResponse<Object> blocksTypesWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = blocksTypesValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Every block type: what it is for, whether it needs Pro, whether a page can hold more than one, its settings as JSON Schema (with defaults) and the editor fields that set them. (asynchronously)
+     * 
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call blocksTypesAsync(final ApiCallback<Object> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = blocksTypesValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for blocksUpdate
+     * @param blockId  (required)
+     * @param blocksUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call blocksUpdateCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksUpdateRequest blocksUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1091,12 +1427,17 @@ public class BlocksApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call blocksUpdateValidateBeforeCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksUpdateRequest blocksUpdateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call blocksUpdateValidateBeforeCall(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksUpdateRequest blocksUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'blockId' is set
         if (blockId == null) {
             throw new ApiException("Missing the required parameter 'blockId' when calling blocksUpdate(Async)");
@@ -1107,7 +1448,7 @@ public class BlocksApi {
             throw new ApiException("Missing the required parameter 'blocksUpdateRequest' when calling blocksUpdate(Async)");
         }
 
-        return blocksUpdateCall(blockId, blocksUpdateRequest, _callback);
+        return blocksUpdateCall(blockId, blocksUpdateRequest, idempotencyKey, _callback);
 
     }
 
@@ -1116,6 +1457,7 @@ public class BlocksApi {
      * 
      * @param blockId  (required)
      * @param blocksUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1126,8 +1468,8 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object blocksUpdate(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksUpdateRequest blocksUpdateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = blocksUpdateWithHttpInfo(blockId, blocksUpdateRequest);
+    public Object blocksUpdate(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksUpdateRequest blocksUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = blocksUpdateWithHttpInfo(blockId, blocksUpdateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -1136,6 +1478,7 @@ public class BlocksApi {
      * 
      * @param blockId  (required)
      * @param blocksUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1146,8 +1489,8 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> blocksUpdateWithHttpInfo(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksUpdateRequest blocksUpdateRequest) throws ApiException {
-        okhttp3.Call localVarCall = blocksUpdateValidateBeforeCall(blockId, blocksUpdateRequest, null);
+    public ApiResponse<Object> blocksUpdateWithHttpInfo(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksUpdateRequest blocksUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = blocksUpdateValidateBeforeCall(blockId, blocksUpdateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1157,6 +1500,7 @@ public class BlocksApi {
      * 
      * @param blockId  (required)
      * @param blocksUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1168,9 +1512,9 @@ public class BlocksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call blocksUpdateAsync(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksUpdateRequest blocksUpdateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call blocksUpdateAsync(@javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull BlocksUpdateRequest blocksUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = blocksUpdateValidateBeforeCall(blockId, blocksUpdateRequest, _callback);
+        okhttp3.Call localVarCall = blocksUpdateValidateBeforeCall(blockId, blocksUpdateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

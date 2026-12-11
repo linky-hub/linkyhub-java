@@ -307,6 +307,123 @@ public class DefaultApi {
         return localVarCall;
     }
     /**
+     * Build call for webhookLinkClicked
+     * @param webhookOrderPaidRequest  (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 2XX </td><td> Received. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call webhookLinkClickedCall(@javax.annotation.Nullable WebhookOrderPaidRequest webhookOrderPaidRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = webhookOrderPaidRequest;
+
+        // create path and map variables
+        String localVarPath = "/link.clicked";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call webhookLinkClickedValidateBeforeCall(@javax.annotation.Nullable WebhookOrderPaidRequest webhookOrderPaidRequest, final ApiCallback _callback) throws ApiException {
+        return webhookLinkClickedCall(webhookOrderPaidRequest, _callback);
+
+    }
+
+    /**
+     * Delivered by Atlas as &#x60;link.clicked&#x60; to apps granted analytics:read.
+     * 
+     * @param webhookOrderPaidRequest  (optional)
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 2XX </td><td> Received. </td><td>  -  </td></tr>
+     </table>
+     */
+    public void webhookLinkClicked(@javax.annotation.Nullable WebhookOrderPaidRequest webhookOrderPaidRequest) throws ApiException {
+        webhookLinkClickedWithHttpInfo(webhookOrderPaidRequest);
+    }
+
+    /**
+     * Delivered by Atlas as &#x60;link.clicked&#x60; to apps granted analytics:read.
+     * 
+     * @param webhookOrderPaidRequest  (optional)
+     * @return ApiResponse&lt;Void&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 2XX </td><td> Received. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<Void> webhookLinkClickedWithHttpInfo(@javax.annotation.Nullable WebhookOrderPaidRequest webhookOrderPaidRequest) throws ApiException {
+        okhttp3.Call localVarCall = webhookLinkClickedValidateBeforeCall(webhookOrderPaidRequest, null);
+        return localVarApiClient.execute(localVarCall);
+    }
+
+    /**
+     * Delivered by Atlas as &#x60;link.clicked&#x60; to apps granted analytics:read. (asynchronously)
+     * 
+     * @param webhookOrderPaidRequest  (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 2XX </td><td> Received. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call webhookLinkClickedAsync(@javax.annotation.Nullable WebhookOrderPaidRequest webhookOrderPaidRequest, final ApiCallback<Void> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = webhookLinkClickedValidateBeforeCall(webhookOrderPaidRequest, _callback);
+        localVarApiClient.executeAsync(localVarCall, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for webhookOrderFulfilled
      * @param webhookOrderPaidRequest  (optional)
      * @param _callback Callback for upload/download progress

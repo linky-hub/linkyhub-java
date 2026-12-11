@@ -22,6 +22,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import net.linkyhub.model.BlocksCreateRequestStyle;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -66,6 +67,21 @@ public class BlocksCreateRequest {
   @SerializedName(SERIALIZED_NAME_SETTINGS)
   @javax.annotation.Nullable
   private Object settings;
+
+  public static final String SERIALIZED_NAME_STYLE = "style";
+  @SerializedName(SERIALIZED_NAME_STYLE)
+  @javax.annotation.Nullable
+  private BlocksCreateRequestStyle style;
+
+  public static final String SERIALIZED_NAME_DRY_RUN = "dryRun";
+  @SerializedName(SERIALIZED_NAME_DRY_RUN)
+  @javax.annotation.Nullable
+  private Boolean dryRun;
+
+  public static final String SERIALIZED_NAME_ALLOW_EMPTY = "allowEmpty";
+  @SerializedName(SERIALIZED_NAME_ALLOW_EMPTY)
+  @javax.annotation.Nullable
+  private Boolean allowEmpty;
 
   public BlocksCreateRequest() {
   }
@@ -126,6 +142,63 @@ public class BlocksCreateRequest {
     this.settings = settings;
   }
 
+
+  public BlocksCreateRequest style(@javax.annotation.Nullable BlocksCreateRequestStyle style) {
+    this.style = style;
+    return this;
+  }
+
+  /**
+   * Get style
+   * @return style
+   */
+  @javax.annotation.Nullable
+  public BlocksCreateRequestStyle getStyle() {
+    return style;
+  }
+
+  public void setStyle(@javax.annotation.Nullable BlocksCreateRequestStyle style) {
+    this.style = style;
+  }
+
+
+  public BlocksCreateRequest dryRun(@javax.annotation.Nullable Boolean dryRun) {
+    this.dryRun = dryRun;
+    return this;
+  }
+
+  /**
+   * Validate only: returns the settings as they would be saved, and creates nothing.
+   * @return dryRun
+   */
+  @javax.annotation.Nullable
+  public Boolean getDryRun() {
+    return dryRun;
+  }
+
+  public void setDryRun(@javax.annotation.Nullable Boolean dryRun) {
+    this.dryRun = dryRun;
+  }
+
+
+  public BlocksCreateRequest allowEmpty(@javax.annotation.Nullable Boolean allowEmpty) {
+    this.allowEmpty = allowEmpty;
+    return this;
+  }
+
+  /**
+   * Allow a block whose required content (e.g. SOCIAL items, GALLERY images) is empty. Off by default: such blocks render nothing.
+   * @return allowEmpty
+   */
+  @javax.annotation.Nullable
+  public Boolean getAllowEmpty() {
+    return allowEmpty;
+  }
+
+  public void setAllowEmpty(@javax.annotation.Nullable Boolean allowEmpty) {
+    this.allowEmpty = allowEmpty;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -183,13 +256,16 @@ public class BlocksCreateRequest {
     BlocksCreateRequest blocksCreateRequest = (BlocksCreateRequest) o;
     return Objects.equals(this.type, blocksCreateRequest.type) &&
         Objects.equals(this.afterBlockId, blocksCreateRequest.afterBlockId) &&
-        Objects.equals(this.settings, blocksCreateRequest.settings)&&
+        Objects.equals(this.settings, blocksCreateRequest.settings) &&
+        Objects.equals(this.style, blocksCreateRequest.style) &&
+        Objects.equals(this.dryRun, blocksCreateRequest.dryRun) &&
+        Objects.equals(this.allowEmpty, blocksCreateRequest.allowEmpty)&&
         Objects.equals(this.additionalProperties, blocksCreateRequest.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, afterBlockId, settings, additionalProperties);
+    return Objects.hash(type, afterBlockId, settings, style, dryRun, allowEmpty, additionalProperties);
   }
 
   @Override
@@ -199,6 +275,9 @@ public class BlocksCreateRequest {
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    afterBlockId: ").append(toIndentedString(afterBlockId)).append("\n");
     sb.append("    settings: ").append(toIndentedString(settings)).append("\n");
+    sb.append("    style: ").append(toIndentedString(style)).append("\n");
+    sb.append("    dryRun: ").append(toIndentedString(dryRun)).append("\n");
+    sb.append("    allowEmpty: ").append(toIndentedString(allowEmpty)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -221,7 +300,7 @@ public class BlocksCreateRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("type", "afterBlockId", "settings"));
+    openapiFields = new HashSet<String>(Arrays.asList("type", "afterBlockId", "settings", "style", "dryRun", "allowEmpty"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("type"));
@@ -252,6 +331,10 @@ public class BlocksCreateRequest {
       }
       if ((jsonObj.get("afterBlockId") != null && !jsonObj.get("afterBlockId").isJsonNull()) && !jsonObj.get("afterBlockId").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `afterBlockId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("afterBlockId").toString()));
+      }
+      // validate the optional field `style`
+      if (jsonObj.get("style") != null && !jsonObj.get("style").isJsonNull()) {
+        BlocksCreateRequestStyle.validateJsonElement(jsonObj.get("style"));
       }
   }
 

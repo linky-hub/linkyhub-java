@@ -213,6 +213,7 @@ public class TeamsApi {
      * Build call for teamsBrandingUpdate
      * @param teamId  (required)
      * @param teamsBrandingUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -224,7 +225,7 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call teamsBrandingUpdateCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsBrandingUpdateRequest teamsBrandingUpdateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call teamsBrandingUpdateCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsBrandingUpdateRequest teamsBrandingUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -266,12 +267,17 @@ public class TeamsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call teamsBrandingUpdateValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsBrandingUpdateRequest teamsBrandingUpdateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call teamsBrandingUpdateValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsBrandingUpdateRequest teamsBrandingUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'teamId' is set
         if (teamId == null) {
             throw new ApiException("Missing the required parameter 'teamId' when calling teamsBrandingUpdate(Async)");
@@ -282,7 +288,7 @@ public class TeamsApi {
             throw new ApiException("Missing the required parameter 'teamsBrandingUpdateRequest' when calling teamsBrandingUpdate(Async)");
         }
 
-        return teamsBrandingUpdateCall(teamId, teamsBrandingUpdateRequest, _callback);
+        return teamsBrandingUpdateCall(teamId, teamsBrandingUpdateRequest, idempotencyKey, _callback);
 
     }
 
@@ -291,6 +297,7 @@ public class TeamsApi {
      * 
      * @param teamId  (required)
      * @param teamsBrandingUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -301,8 +308,8 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object teamsBrandingUpdate(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsBrandingUpdateRequest teamsBrandingUpdateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = teamsBrandingUpdateWithHttpInfo(teamId, teamsBrandingUpdateRequest);
+    public Object teamsBrandingUpdate(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsBrandingUpdateRequest teamsBrandingUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = teamsBrandingUpdateWithHttpInfo(teamId, teamsBrandingUpdateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -311,6 +318,7 @@ public class TeamsApi {
      * 
      * @param teamId  (required)
      * @param teamsBrandingUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -321,8 +329,8 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> teamsBrandingUpdateWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsBrandingUpdateRequest teamsBrandingUpdateRequest) throws ApiException {
-        okhttp3.Call localVarCall = teamsBrandingUpdateValidateBeforeCall(teamId, teamsBrandingUpdateRequest, null);
+    public ApiResponse<Object> teamsBrandingUpdateWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsBrandingUpdateRequest teamsBrandingUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = teamsBrandingUpdateValidateBeforeCall(teamId, teamsBrandingUpdateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -332,6 +340,7 @@ public class TeamsApi {
      * 
      * @param teamId  (required)
      * @param teamsBrandingUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -343,9 +352,9 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call teamsBrandingUpdateAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsBrandingUpdateRequest teamsBrandingUpdateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call teamsBrandingUpdateAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsBrandingUpdateRequest teamsBrandingUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = teamsBrandingUpdateValidateBeforeCall(teamId, teamsBrandingUpdateRequest, _callback);
+        okhttp3.Call localVarCall = teamsBrandingUpdateValidateBeforeCall(teamId, teamsBrandingUpdateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -353,6 +362,7 @@ public class TeamsApi {
     /**
      * Build call for teamsCreate
      * @param teamsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -364,7 +374,7 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call teamsCreateCall(@javax.annotation.Nonnull TeamsCreateRequest teamsCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call teamsCreateCall(@javax.annotation.Nonnull TeamsCreateRequest teamsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -405,18 +415,23 @@ public class TeamsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call teamsCreateValidateBeforeCall(@javax.annotation.Nonnull TeamsCreateRequest teamsCreateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call teamsCreateValidateBeforeCall(@javax.annotation.Nonnull TeamsCreateRequest teamsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'teamsCreateRequest' is set
         if (teamsCreateRequest == null) {
             throw new ApiException("Missing the required parameter 'teamsCreateRequest' when calling teamsCreate(Async)");
         }
 
-        return teamsCreateCall(teamsCreateRequest, _callback);
+        return teamsCreateCall(teamsCreateRequest, idempotencyKey, _callback);
 
     }
 
@@ -424,6 +439,7 @@ public class TeamsApi {
      * Create a team, owned by the creator (Business).
      * 
      * @param teamsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -434,8 +450,8 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object teamsCreate(@javax.annotation.Nonnull TeamsCreateRequest teamsCreateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = teamsCreateWithHttpInfo(teamsCreateRequest);
+    public Object teamsCreate(@javax.annotation.Nonnull TeamsCreateRequest teamsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = teamsCreateWithHttpInfo(teamsCreateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -443,6 +459,7 @@ public class TeamsApi {
      * Create a team, owned by the creator (Business).
      * 
      * @param teamsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -453,8 +470,8 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> teamsCreateWithHttpInfo(@javax.annotation.Nonnull TeamsCreateRequest teamsCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = teamsCreateValidateBeforeCall(teamsCreateRequest, null);
+    public ApiResponse<Object> teamsCreateWithHttpInfo(@javax.annotation.Nonnull TeamsCreateRequest teamsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = teamsCreateValidateBeforeCall(teamsCreateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -463,6 +480,7 @@ public class TeamsApi {
      * Create a team, owned by the creator (Business). (asynchronously)
      * 
      * @param teamsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -474,9 +492,9 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call teamsCreateAsync(@javax.annotation.Nonnull TeamsCreateRequest teamsCreateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call teamsCreateAsync(@javax.annotation.Nonnull TeamsCreateRequest teamsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = teamsCreateValidateBeforeCall(teamsCreateRequest, _callback);
+        okhttp3.Call localVarCall = teamsCreateValidateBeforeCall(teamsCreateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -484,6 +502,7 @@ public class TeamsApi {
     /**
      * Build call for teamsDelete
      * @param teamId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -495,7 +514,7 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call teamsDeleteCall(@javax.annotation.Nonnull String teamId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call teamsDeleteCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -536,18 +555,23 @@ public class TeamsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call teamsDeleteValidateBeforeCall(@javax.annotation.Nonnull String teamId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call teamsDeleteValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'teamId' is set
         if (teamId == null) {
             throw new ApiException("Missing the required parameter 'teamId' when calling teamsDelete(Async)");
         }
 
-        return teamsDeleteCall(teamId, _callback);
+        return teamsDeleteCall(teamId, idempotencyKey, _callback);
 
     }
 
@@ -555,6 +579,7 @@ public class TeamsApi {
      * Delete a team. Its profiles survive, detached from it.
      * 
      * @param teamId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -565,8 +590,8 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object teamsDelete(@javax.annotation.Nonnull String teamId) throws ApiException {
-        ApiResponse<Object> localVarResp = teamsDeleteWithHttpInfo(teamId);
+    public Object teamsDelete(@javax.annotation.Nonnull String teamId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = teamsDeleteWithHttpInfo(teamId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -574,6 +599,7 @@ public class TeamsApi {
      * Delete a team. Its profiles survive, detached from it.
      * 
      * @param teamId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -584,8 +610,8 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> teamsDeleteWithHttpInfo(@javax.annotation.Nonnull String teamId) throws ApiException {
-        okhttp3.Call localVarCall = teamsDeleteValidateBeforeCall(teamId, null);
+    public ApiResponse<Object> teamsDeleteWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = teamsDeleteValidateBeforeCall(teamId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -594,6 +620,7 @@ public class TeamsApi {
      * Delete a team. Its profiles survive, detached from it. (asynchronously)
      * 
      * @param teamId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -605,9 +632,9 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call teamsDeleteAsync(@javax.annotation.Nonnull String teamId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call teamsDeleteAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = teamsDeleteValidateBeforeCall(teamId, _callback);
+        okhttp3.Call localVarCall = teamsDeleteValidateBeforeCall(teamId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -747,6 +774,7 @@ public class TeamsApi {
      * Build call for teamsInvitesCreate
      * @param teamId  (required)
      * @param teamsInvitesCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -758,7 +786,7 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call teamsInvitesCreateCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsInvitesCreateRequest teamsInvitesCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call teamsInvitesCreateCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsInvitesCreateRequest teamsInvitesCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -800,12 +828,17 @@ public class TeamsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call teamsInvitesCreateValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsInvitesCreateRequest teamsInvitesCreateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call teamsInvitesCreateValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsInvitesCreateRequest teamsInvitesCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'teamId' is set
         if (teamId == null) {
             throw new ApiException("Missing the required parameter 'teamId' when calling teamsInvitesCreate(Async)");
@@ -816,7 +849,7 @@ public class TeamsApi {
             throw new ApiException("Missing the required parameter 'teamsInvitesCreateRequest' when calling teamsInvitesCreate(Async)");
         }
 
-        return teamsInvitesCreateCall(teamId, teamsInvitesCreateRequest, _callback);
+        return teamsInvitesCreateCall(teamId, teamsInvitesCreateRequest, idempotencyKey, _callback);
 
     }
 
@@ -825,6 +858,7 @@ public class TeamsApi {
      * 
      * @param teamId  (required)
      * @param teamsInvitesCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -835,8 +869,8 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object teamsInvitesCreate(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsInvitesCreateRequest teamsInvitesCreateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = teamsInvitesCreateWithHttpInfo(teamId, teamsInvitesCreateRequest);
+    public Object teamsInvitesCreate(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsInvitesCreateRequest teamsInvitesCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = teamsInvitesCreateWithHttpInfo(teamId, teamsInvitesCreateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -845,6 +879,7 @@ public class TeamsApi {
      * 
      * @param teamId  (required)
      * @param teamsInvitesCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -855,8 +890,8 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> teamsInvitesCreateWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsInvitesCreateRequest teamsInvitesCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = teamsInvitesCreateValidateBeforeCall(teamId, teamsInvitesCreateRequest, null);
+    public ApiResponse<Object> teamsInvitesCreateWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsInvitesCreateRequest teamsInvitesCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = teamsInvitesCreateValidateBeforeCall(teamId, teamsInvitesCreateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -866,6 +901,7 @@ public class TeamsApi {
      * 
      * @param teamId  (required)
      * @param teamsInvitesCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -877,9 +913,9 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call teamsInvitesCreateAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsInvitesCreateRequest teamsInvitesCreateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call teamsInvitesCreateAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsInvitesCreateRequest teamsInvitesCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = teamsInvitesCreateValidateBeforeCall(teamId, teamsInvitesCreateRequest, _callback);
+        okhttp3.Call localVarCall = teamsInvitesCreateValidateBeforeCall(teamId, teamsInvitesCreateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -888,6 +924,7 @@ public class TeamsApi {
      * Build call for teamsInvitesDelete
      * @param teamId  (required)
      * @param inviteId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -899,7 +936,7 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call teamsInvitesDeleteCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String inviteId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call teamsInvitesDeleteCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String inviteId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -941,12 +978,17 @@ public class TeamsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call teamsInvitesDeleteValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String inviteId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call teamsInvitesDeleteValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String inviteId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'teamId' is set
         if (teamId == null) {
             throw new ApiException("Missing the required parameter 'teamId' when calling teamsInvitesDelete(Async)");
@@ -957,7 +999,7 @@ public class TeamsApi {
             throw new ApiException("Missing the required parameter 'inviteId' when calling teamsInvitesDelete(Async)");
         }
 
-        return teamsInvitesDeleteCall(teamId, inviteId, _callback);
+        return teamsInvitesDeleteCall(teamId, inviteId, idempotencyKey, _callback);
 
     }
 
@@ -966,6 +1008,7 @@ public class TeamsApi {
      * 
      * @param teamId  (required)
      * @param inviteId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -976,8 +1019,8 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object teamsInvitesDelete(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String inviteId) throws ApiException {
-        ApiResponse<Object> localVarResp = teamsInvitesDeleteWithHttpInfo(teamId, inviteId);
+    public Object teamsInvitesDelete(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String inviteId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = teamsInvitesDeleteWithHttpInfo(teamId, inviteId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -986,6 +1029,7 @@ public class TeamsApi {
      * 
      * @param teamId  (required)
      * @param inviteId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -996,8 +1040,8 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> teamsInvitesDeleteWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String inviteId) throws ApiException {
-        okhttp3.Call localVarCall = teamsInvitesDeleteValidateBeforeCall(teamId, inviteId, null);
+    public ApiResponse<Object> teamsInvitesDeleteWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String inviteId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = teamsInvitesDeleteValidateBeforeCall(teamId, inviteId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1007,6 +1051,7 @@ public class TeamsApi {
      * 
      * @param teamId  (required)
      * @param inviteId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1018,9 +1063,9 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call teamsInvitesDeleteAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String inviteId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call teamsInvitesDeleteAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String inviteId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = teamsInvitesDeleteValidateBeforeCall(teamId, inviteId, _callback);
+        okhttp3.Call localVarCall = teamsInvitesDeleteValidateBeforeCall(teamId, inviteId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1150,6 +1195,7 @@ public class TeamsApi {
      * Build call for teamsMembersDelete
      * @param teamId  (required)
      * @param memberUserId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1161,7 +1207,7 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call teamsMembersDeleteCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String memberUserId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call teamsMembersDeleteCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String memberUserId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1203,12 +1249,17 @@ public class TeamsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call teamsMembersDeleteValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String memberUserId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call teamsMembersDeleteValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String memberUserId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'teamId' is set
         if (teamId == null) {
             throw new ApiException("Missing the required parameter 'teamId' when calling teamsMembersDelete(Async)");
@@ -1219,7 +1270,7 @@ public class TeamsApi {
             throw new ApiException("Missing the required parameter 'memberUserId' when calling teamsMembersDelete(Async)");
         }
 
-        return teamsMembersDeleteCall(teamId, memberUserId, _callback);
+        return teamsMembersDeleteCall(teamId, memberUserId, idempotencyKey, _callback);
 
     }
 
@@ -1228,6 +1279,7 @@ public class TeamsApi {
      * 
      * @param teamId  (required)
      * @param memberUserId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1238,8 +1290,8 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object teamsMembersDelete(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String memberUserId) throws ApiException {
-        ApiResponse<Object> localVarResp = teamsMembersDeleteWithHttpInfo(teamId, memberUserId);
+    public Object teamsMembersDelete(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String memberUserId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = teamsMembersDeleteWithHttpInfo(teamId, memberUserId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -1248,6 +1300,7 @@ public class TeamsApi {
      * 
      * @param teamId  (required)
      * @param memberUserId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1258,8 +1311,8 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> teamsMembersDeleteWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String memberUserId) throws ApiException {
-        okhttp3.Call localVarCall = teamsMembersDeleteValidateBeforeCall(teamId, memberUserId, null);
+    public ApiResponse<Object> teamsMembersDeleteWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String memberUserId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = teamsMembersDeleteValidateBeforeCall(teamId, memberUserId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1269,6 +1322,7 @@ public class TeamsApi {
      * 
      * @param teamId  (required)
      * @param memberUserId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1280,9 +1334,9 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call teamsMembersDeleteAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String memberUserId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call teamsMembersDeleteAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String memberUserId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = teamsMembersDeleteValidateBeforeCall(teamId, memberUserId, _callback);
+        okhttp3.Call localVarCall = teamsMembersDeleteValidateBeforeCall(teamId, memberUserId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1292,6 +1346,7 @@ public class TeamsApi {
      * @param teamId  (required)
      * @param memberUserId  (required)
      * @param teamsMembersUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1303,7 +1358,7 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call teamsMembersUpdateCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String memberUserId, @javax.annotation.Nonnull TeamsMembersUpdateRequest teamsMembersUpdateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call teamsMembersUpdateCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String memberUserId, @javax.annotation.Nonnull TeamsMembersUpdateRequest teamsMembersUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1346,12 +1401,17 @@ public class TeamsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call teamsMembersUpdateValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String memberUserId, @javax.annotation.Nonnull TeamsMembersUpdateRequest teamsMembersUpdateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call teamsMembersUpdateValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String memberUserId, @javax.annotation.Nonnull TeamsMembersUpdateRequest teamsMembersUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'teamId' is set
         if (teamId == null) {
             throw new ApiException("Missing the required parameter 'teamId' when calling teamsMembersUpdate(Async)");
@@ -1367,7 +1427,7 @@ public class TeamsApi {
             throw new ApiException("Missing the required parameter 'teamsMembersUpdateRequest' when calling teamsMembersUpdate(Async)");
         }
 
-        return teamsMembersUpdateCall(teamId, memberUserId, teamsMembersUpdateRequest, _callback);
+        return teamsMembersUpdateCall(teamId, memberUserId, teamsMembersUpdateRequest, idempotencyKey, _callback);
 
     }
 
@@ -1377,6 +1437,7 @@ public class TeamsApi {
      * @param teamId  (required)
      * @param memberUserId  (required)
      * @param teamsMembersUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1387,8 +1448,8 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object teamsMembersUpdate(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String memberUserId, @javax.annotation.Nonnull TeamsMembersUpdateRequest teamsMembersUpdateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = teamsMembersUpdateWithHttpInfo(teamId, memberUserId, teamsMembersUpdateRequest);
+    public Object teamsMembersUpdate(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String memberUserId, @javax.annotation.Nonnull TeamsMembersUpdateRequest teamsMembersUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = teamsMembersUpdateWithHttpInfo(teamId, memberUserId, teamsMembersUpdateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -1398,6 +1459,7 @@ public class TeamsApi {
      * @param teamId  (required)
      * @param memberUserId  (required)
      * @param teamsMembersUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1408,8 +1470,8 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> teamsMembersUpdateWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String memberUserId, @javax.annotation.Nonnull TeamsMembersUpdateRequest teamsMembersUpdateRequest) throws ApiException {
-        okhttp3.Call localVarCall = teamsMembersUpdateValidateBeforeCall(teamId, memberUserId, teamsMembersUpdateRequest, null);
+    public ApiResponse<Object> teamsMembersUpdateWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String memberUserId, @javax.annotation.Nonnull TeamsMembersUpdateRequest teamsMembersUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = teamsMembersUpdateValidateBeforeCall(teamId, memberUserId, teamsMembersUpdateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1420,6 +1482,7 @@ public class TeamsApi {
      * @param teamId  (required)
      * @param memberUserId  (required)
      * @param teamsMembersUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1431,9 +1494,9 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call teamsMembersUpdateAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String memberUserId, @javax.annotation.Nonnull TeamsMembersUpdateRequest teamsMembersUpdateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call teamsMembersUpdateAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String memberUserId, @javax.annotation.Nonnull TeamsMembersUpdateRequest teamsMembersUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = teamsMembersUpdateValidateBeforeCall(teamId, memberUserId, teamsMembersUpdateRequest, _callback);
+        okhttp3.Call localVarCall = teamsMembersUpdateValidateBeforeCall(teamId, memberUserId, teamsMembersUpdateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1442,6 +1505,7 @@ public class TeamsApi {
      * Build call for teamsProfilesCreate
      * @param teamId  (required)
      * @param teamsProfilesCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1453,7 +1517,7 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call teamsProfilesCreateCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsProfilesCreateRequest teamsProfilesCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call teamsProfilesCreateCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsProfilesCreateRequest teamsProfilesCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1495,12 +1559,17 @@ public class TeamsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call teamsProfilesCreateValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsProfilesCreateRequest teamsProfilesCreateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call teamsProfilesCreateValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsProfilesCreateRequest teamsProfilesCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'teamId' is set
         if (teamId == null) {
             throw new ApiException("Missing the required parameter 'teamId' when calling teamsProfilesCreate(Async)");
@@ -1511,7 +1580,7 @@ public class TeamsApi {
             throw new ApiException("Missing the required parameter 'teamsProfilesCreateRequest' when calling teamsProfilesCreate(Async)");
         }
 
-        return teamsProfilesCreateCall(teamId, teamsProfilesCreateRequest, _callback);
+        return teamsProfilesCreateCall(teamId, teamsProfilesCreateRequest, idempotencyKey, _callback);
 
     }
 
@@ -1520,6 +1589,7 @@ public class TeamsApi {
      * 
      * @param teamId  (required)
      * @param teamsProfilesCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1530,8 +1600,8 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object teamsProfilesCreate(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsProfilesCreateRequest teamsProfilesCreateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = teamsProfilesCreateWithHttpInfo(teamId, teamsProfilesCreateRequest);
+    public Object teamsProfilesCreate(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsProfilesCreateRequest teamsProfilesCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = teamsProfilesCreateWithHttpInfo(teamId, teamsProfilesCreateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -1540,6 +1610,7 @@ public class TeamsApi {
      * 
      * @param teamId  (required)
      * @param teamsProfilesCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1550,8 +1621,8 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> teamsProfilesCreateWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsProfilesCreateRequest teamsProfilesCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = teamsProfilesCreateValidateBeforeCall(teamId, teamsProfilesCreateRequest, null);
+    public ApiResponse<Object> teamsProfilesCreateWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsProfilesCreateRequest teamsProfilesCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = teamsProfilesCreateValidateBeforeCall(teamId, teamsProfilesCreateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1561,6 +1632,7 @@ public class TeamsApi {
      * 
      * @param teamId  (required)
      * @param teamsProfilesCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1572,9 +1644,9 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call teamsProfilesCreateAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsProfilesCreateRequest teamsProfilesCreateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call teamsProfilesCreateAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsProfilesCreateRequest teamsProfilesCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = teamsProfilesCreateValidateBeforeCall(teamId, teamsProfilesCreateRequest, _callback);
+        okhttp3.Call localVarCall = teamsProfilesCreateValidateBeforeCall(teamId, teamsProfilesCreateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1714,6 +1786,7 @@ public class TeamsApi {
      * Build call for teamsUpdate
      * @param teamId  (required)
      * @param teamsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1725,7 +1798,7 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call teamsUpdateCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsCreateRequest teamsCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call teamsUpdateCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsCreateRequest teamsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1767,12 +1840,17 @@ public class TeamsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call teamsUpdateValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsCreateRequest teamsCreateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call teamsUpdateValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsCreateRequest teamsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'teamId' is set
         if (teamId == null) {
             throw new ApiException("Missing the required parameter 'teamId' when calling teamsUpdate(Async)");
@@ -1783,7 +1861,7 @@ public class TeamsApi {
             throw new ApiException("Missing the required parameter 'teamsCreateRequest' when calling teamsUpdate(Async)");
         }
 
-        return teamsUpdateCall(teamId, teamsCreateRequest, _callback);
+        return teamsUpdateCall(teamId, teamsCreateRequest, idempotencyKey, _callback);
 
     }
 
@@ -1792,6 +1870,7 @@ public class TeamsApi {
      * 
      * @param teamId  (required)
      * @param teamsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1802,8 +1881,8 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object teamsUpdate(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsCreateRequest teamsCreateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = teamsUpdateWithHttpInfo(teamId, teamsCreateRequest);
+    public Object teamsUpdate(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsCreateRequest teamsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = teamsUpdateWithHttpInfo(teamId, teamsCreateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -1812,6 +1891,7 @@ public class TeamsApi {
      * 
      * @param teamId  (required)
      * @param teamsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1822,8 +1902,8 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> teamsUpdateWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsCreateRequest teamsCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = teamsUpdateValidateBeforeCall(teamId, teamsCreateRequest, null);
+    public ApiResponse<Object> teamsUpdateWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsCreateRequest teamsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = teamsUpdateValidateBeforeCall(teamId, teamsCreateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1833,6 +1913,7 @@ public class TeamsApi {
      * 
      * @param teamId  (required)
      * @param teamsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1844,9 +1925,9 @@ public class TeamsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call teamsUpdateAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsCreateRequest teamsCreateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call teamsUpdateAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull TeamsCreateRequest teamsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = teamsUpdateValidateBeforeCall(teamId, teamsCreateRequest, _callback);
+        okhttp3.Call localVarCall = teamsUpdateValidateBeforeCall(teamId, teamsCreateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

@@ -9,7 +9,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="registrationsAttendance"></a>
 # **registrationsAttendance**
-> Object registrationsAttendance(registrationId, registrationsAttendanceRequest)
+> Object registrationsAttendance(registrationId, registrationsAttendanceRequest, idempotencyKey)
 
 Check someone in at the door, or undo it.
 
@@ -39,8 +39,9 @@ public class Example {
     RegistrationsApi apiInstance = new RegistrationsApi(defaultClient);
     String registrationId = "registrationId_example"; // String | 
     RegistrationsAttendanceRequest registrationsAttendanceRequest = new RegistrationsAttendanceRequest(); // RegistrationsAttendanceRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.registrationsAttendance(registrationId, registrationsAttendanceRequest);
+      Object result = apiInstance.registrationsAttendance(registrationId, registrationsAttendanceRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling RegistrationsApi#registrationsAttendance");
@@ -59,6 +60,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **registrationId** | **String**|  | |
 | **registrationsAttendanceRequest** | [**RegistrationsAttendanceRequest**](RegistrationsAttendanceRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

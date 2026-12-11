@@ -30,6 +30,7 @@ import java.io.IOException;
 import net.linkyhub.model.PagesList200Response;
 import net.linkyhub.model.ProfileGetDefaultResponse;
 import net.linkyhub.model.TranslationsSaveRequest;
+import net.linkyhub.model.TranslationsSetBlockRequest;
 import net.linkyhub.model.TranslationsSetDefaultRequest;
 
 import java.lang.reflect.Type;
@@ -78,6 +79,7 @@ public class TranslationsApi {
     /**
      * Build call for translationsDelete
      * @param locale  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -89,7 +91,7 @@ public class TranslationsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call translationsDeleteCall(@javax.annotation.Nonnull String locale, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call translationsDeleteCall(@javax.annotation.Nonnull String locale, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -130,18 +132,23 @@ public class TranslationsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call translationsDeleteValidateBeforeCall(@javax.annotation.Nonnull String locale, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call translationsDeleteValidateBeforeCall(@javax.annotation.Nonnull String locale, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'locale' is set
         if (locale == null) {
             throw new ApiException("Missing the required parameter 'locale' when calling translationsDelete(Async)");
         }
 
-        return translationsDeleteCall(locale, _callback);
+        return translationsDeleteCall(locale, idempotencyKey, _callback);
 
     }
 
@@ -149,6 +156,7 @@ public class TranslationsApi {
      * Delete a translation.
      * 
      * @param locale  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -159,8 +167,8 @@ public class TranslationsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object translationsDelete(@javax.annotation.Nonnull String locale) throws ApiException {
-        ApiResponse<Object> localVarResp = translationsDeleteWithHttpInfo(locale);
+    public Object translationsDelete(@javax.annotation.Nonnull String locale, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = translationsDeleteWithHttpInfo(locale, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -168,6 +176,7 @@ public class TranslationsApi {
      * Delete a translation.
      * 
      * @param locale  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -178,8 +187,8 @@ public class TranslationsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> translationsDeleteWithHttpInfo(@javax.annotation.Nonnull String locale) throws ApiException {
-        okhttp3.Call localVarCall = translationsDeleteValidateBeforeCall(locale, null);
+    public ApiResponse<Object> translationsDeleteWithHttpInfo(@javax.annotation.Nonnull String locale, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = translationsDeleteValidateBeforeCall(locale, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -188,6 +197,7 @@ public class TranslationsApi {
      * Delete a translation. (asynchronously)
      * 
      * @param locale  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -199,9 +209,150 @@ public class TranslationsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call translationsDeleteAsync(@javax.annotation.Nonnull String locale, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call translationsDeleteAsync(@javax.annotation.Nonnull String locale, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = translationsDeleteValidateBeforeCall(locale, _callback);
+        okhttp3.Call localVarCall = translationsDeleteValidateBeforeCall(locale, idempotencyKey, _callback);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for translationsGetBlock
+     * @param locale  (required)
+     * @param blockId  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call translationsGetBlockCall(@javax.annotation.Nonnull String locale, @javax.annotation.Nonnull String blockId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/page/translations/{locale}/blocks/{blockId}"
+            .replace("{" + "locale" + "}", localVarApiClient.escapeString(locale.toString()))
+            .replace("{" + "blockId" + "}", localVarApiClient.escapeString(blockId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call translationsGetBlockValidateBeforeCall(@javax.annotation.Nonnull String locale, @javax.annotation.Nonnull String blockId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'locale' is set
+        if (locale == null) {
+            throw new ApiException("Missing the required parameter 'locale' when calling translationsGetBlock(Async)");
+        }
+
+        // verify the required parameter 'blockId' is set
+        if (blockId == null) {
+            throw new ApiException("Missing the required parameter 'blockId' when calling translationsGetBlock(Async)");
+        }
+
+        return translationsGetBlockCall(locale, blockId, _callback);
+
+    }
+
+    /**
+     * One block’s override in one language, with the keys it may hold: text, media (URL/image swaps) and list items by index (e.g. FAQ items[i].question).
+     * 
+     * @param locale  (required)
+     * @param blockId  (required)
+     * @return Object
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public Object translationsGetBlock(@javax.annotation.Nonnull String locale, @javax.annotation.Nonnull String blockId) throws ApiException {
+        ApiResponse<Object> localVarResp = translationsGetBlockWithHttpInfo(locale, blockId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * One block’s override in one language, with the keys it may hold: text, media (URL/image swaps) and list items by index (e.g. FAQ items[i].question).
+     * 
+     * @param locale  (required)
+     * @param blockId  (required)
+     * @return ApiResponse&lt;Object&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public ApiResponse<Object> translationsGetBlockWithHttpInfo(@javax.annotation.Nonnull String locale, @javax.annotation.Nonnull String blockId) throws ApiException {
+        okhttp3.Call localVarCall = translationsGetBlockValidateBeforeCall(locale, blockId, null);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * One block’s override in one language, with the keys it may hold: text, media (URL/image swaps) and list items by index (e.g. FAQ items[i].question). (asynchronously)
+     * 
+     * @param locale  (required)
+     * @param blockId  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call translationsGetBlockAsync(@javax.annotation.Nonnull String locale, @javax.annotation.Nonnull String blockId, final ApiCallback<Object> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = translationsGetBlockValidateBeforeCall(locale, blockId, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -331,6 +482,7 @@ public class TranslationsApi {
      * Build call for translationsSave
      * @param locale  (required)
      * @param translationsSaveRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -342,7 +494,7 @@ public class TranslationsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call translationsSaveCall(@javax.annotation.Nonnull String locale, @javax.annotation.Nonnull TranslationsSaveRequest translationsSaveRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call translationsSaveCall(@javax.annotation.Nonnull String locale, @javax.annotation.Nonnull TranslationsSaveRequest translationsSaveRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -384,12 +536,17 @@ public class TranslationsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call translationsSaveValidateBeforeCall(@javax.annotation.Nonnull String locale, @javax.annotation.Nonnull TranslationsSaveRequest translationsSaveRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call translationsSaveValidateBeforeCall(@javax.annotation.Nonnull String locale, @javax.annotation.Nonnull TranslationsSaveRequest translationsSaveRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'locale' is set
         if (locale == null) {
             throw new ApiException("Missing the required parameter 'locale' when calling translationsSave(Async)");
@@ -400,7 +557,7 @@ public class TranslationsApi {
             throw new ApiException("Missing the required parameter 'translationsSaveRequest' when calling translationsSave(Async)");
         }
 
-        return translationsSaveCall(locale, translationsSaveRequest, _callback);
+        return translationsSaveCall(locale, translationsSaveRequest, idempotencyKey, _callback);
 
     }
 
@@ -409,6 +566,7 @@ public class TranslationsApi {
      * 
      * @param locale  (required)
      * @param translationsSaveRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -419,8 +577,8 @@ public class TranslationsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object translationsSave(@javax.annotation.Nonnull String locale, @javax.annotation.Nonnull TranslationsSaveRequest translationsSaveRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = translationsSaveWithHttpInfo(locale, translationsSaveRequest);
+    public Object translationsSave(@javax.annotation.Nonnull String locale, @javax.annotation.Nonnull TranslationsSaveRequest translationsSaveRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = translationsSaveWithHttpInfo(locale, translationsSaveRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -429,6 +587,7 @@ public class TranslationsApi {
      * 
      * @param locale  (required)
      * @param translationsSaveRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -439,8 +598,8 @@ public class TranslationsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> translationsSaveWithHttpInfo(@javax.annotation.Nonnull String locale, @javax.annotation.Nonnull TranslationsSaveRequest translationsSaveRequest) throws ApiException {
-        okhttp3.Call localVarCall = translationsSaveValidateBeforeCall(locale, translationsSaveRequest, null);
+    public ApiResponse<Object> translationsSaveWithHttpInfo(@javax.annotation.Nonnull String locale, @javax.annotation.Nonnull TranslationsSaveRequest translationsSaveRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = translationsSaveValidateBeforeCall(locale, translationsSaveRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -450,6 +609,7 @@ public class TranslationsApi {
      * 
      * @param locale  (required)
      * @param translationsSaveRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -461,16 +621,19 @@ public class TranslationsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call translationsSaveAsync(@javax.annotation.Nonnull String locale, @javax.annotation.Nonnull TranslationsSaveRequest translationsSaveRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call translationsSaveAsync(@javax.annotation.Nonnull String locale, @javax.annotation.Nonnull TranslationsSaveRequest translationsSaveRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = translationsSaveValidateBeforeCall(locale, translationsSaveRequest, _callback);
+        okhttp3.Call localVarCall = translationsSaveValidateBeforeCall(locale, translationsSaveRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
-     * Build call for translationsSetDefault
-     * @param translationsSetDefaultRequest  (required)
+     * Build call for translationsSetBlock
+     * @param locale  (required)
+     * @param blockId  (required)
+     * @param translationsSetBlockRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -482,7 +645,165 @@ public class TranslationsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call translationsSetDefaultCall(@javax.annotation.Nonnull TranslationsSetDefaultRequest translationsSetDefaultRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call translationsSetBlockCall(@javax.annotation.Nonnull String locale, @javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull TranslationsSetBlockRequest translationsSetBlockRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = translationsSetBlockRequest;
+
+        // create path and map variables
+        String localVarPath = "/page/translations/{locale}/blocks/{blockId}"
+            .replace("{" + "locale" + "}", localVarApiClient.escapeString(locale.toString()))
+            .replace("{" + "blockId" + "}", localVarApiClient.escapeString(blockId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call translationsSetBlockValidateBeforeCall(@javax.annotation.Nonnull String locale, @javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull TranslationsSetBlockRequest translationsSetBlockRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'locale' is set
+        if (locale == null) {
+            throw new ApiException("Missing the required parameter 'locale' when calling translationsSetBlock(Async)");
+        }
+
+        // verify the required parameter 'blockId' is set
+        if (blockId == null) {
+            throw new ApiException("Missing the required parameter 'blockId' when calling translationsSetBlock(Async)");
+        }
+
+        // verify the required parameter 'translationsSetBlockRequest' is set
+        if (translationsSetBlockRequest == null) {
+            throw new ApiException("Missing the required parameter 'translationsSetBlockRequest' when calling translationsSetBlock(Async)");
+        }
+
+        return translationsSetBlockCall(locale, blockId, translationsSetBlockRequest, idempotencyKey, _callback);
+
+    }
+
+    /**
+     * Replace one block’s override in one language: translated text, swapped URLs/images (kept only if the block still validates), list items by index ({ items: [{ question, answer }] }), and _hidden: true to hide the block in that language. null removes it. Creates the translation unpublished if needed.
+     * 
+     * @param locale  (required)
+     * @param blockId  (required)
+     * @param translationsSetBlockRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return Object
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public Object translationsSetBlock(@javax.annotation.Nonnull String locale, @javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull TranslationsSetBlockRequest translationsSetBlockRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = translationsSetBlockWithHttpInfo(locale, blockId, translationsSetBlockRequest, idempotencyKey);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Replace one block’s override in one language: translated text, swapped URLs/images (kept only if the block still validates), list items by index ({ items: [{ question, answer }] }), and _hidden: true to hide the block in that language. null removes it. Creates the translation unpublished if needed.
+     * 
+     * @param locale  (required)
+     * @param blockId  (required)
+     * @param translationsSetBlockRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return ApiResponse&lt;Object&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public ApiResponse<Object> translationsSetBlockWithHttpInfo(@javax.annotation.Nonnull String locale, @javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull TranslationsSetBlockRequest translationsSetBlockRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = translationsSetBlockValidateBeforeCall(locale, blockId, translationsSetBlockRequest, idempotencyKey, null);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Replace one block’s override in one language: translated text, swapped URLs/images (kept only if the block still validates), list items by index ({ items: [{ question, answer }] }), and _hidden: true to hide the block in that language. null removes it. Creates the translation unpublished if needed. (asynchronously)
+     * 
+     * @param locale  (required)
+     * @param blockId  (required)
+     * @param translationsSetBlockRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call translationsSetBlockAsync(@javax.annotation.Nonnull String locale, @javax.annotation.Nonnull String blockId, @javax.annotation.Nonnull TranslationsSetBlockRequest translationsSetBlockRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = translationsSetBlockValidateBeforeCall(locale, blockId, translationsSetBlockRequest, idempotencyKey, _callback);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for translationsSetDefault
+     * @param translationsSetDefaultRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call translationsSetDefaultCall(@javax.annotation.Nonnull TranslationsSetDefaultRequest translationsSetDefaultRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -523,18 +844,23 @@ public class TranslationsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call translationsSetDefaultValidateBeforeCall(@javax.annotation.Nonnull TranslationsSetDefaultRequest translationsSetDefaultRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call translationsSetDefaultValidateBeforeCall(@javax.annotation.Nonnull TranslationsSetDefaultRequest translationsSetDefaultRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'translationsSetDefaultRequest' is set
         if (translationsSetDefaultRequest == null) {
             throw new ApiException("Missing the required parameter 'translationsSetDefaultRequest' when calling translationsSetDefault(Async)");
         }
 
-        return translationsSetDefaultCall(translationsSetDefaultRequest, _callback);
+        return translationsSetDefaultCall(translationsSetDefaultRequest, idempotencyKey, _callback);
 
     }
 
@@ -542,6 +868,7 @@ public class TranslationsApi {
      * Set the language the main page is written in.
      * 
      * @param translationsSetDefaultRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -552,8 +879,8 @@ public class TranslationsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object translationsSetDefault(@javax.annotation.Nonnull TranslationsSetDefaultRequest translationsSetDefaultRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = translationsSetDefaultWithHttpInfo(translationsSetDefaultRequest);
+    public Object translationsSetDefault(@javax.annotation.Nonnull TranslationsSetDefaultRequest translationsSetDefaultRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = translationsSetDefaultWithHttpInfo(translationsSetDefaultRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -561,6 +888,7 @@ public class TranslationsApi {
      * Set the language the main page is written in.
      * 
      * @param translationsSetDefaultRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -571,8 +899,8 @@ public class TranslationsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> translationsSetDefaultWithHttpInfo(@javax.annotation.Nonnull TranslationsSetDefaultRequest translationsSetDefaultRequest) throws ApiException {
-        okhttp3.Call localVarCall = translationsSetDefaultValidateBeforeCall(translationsSetDefaultRequest, null);
+    public ApiResponse<Object> translationsSetDefaultWithHttpInfo(@javax.annotation.Nonnull TranslationsSetDefaultRequest translationsSetDefaultRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = translationsSetDefaultValidateBeforeCall(translationsSetDefaultRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -581,6 +909,7 @@ public class TranslationsApi {
      * Set the language the main page is written in. (asynchronously)
      * 
      * @param translationsSetDefaultRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -592,9 +921,9 @@ public class TranslationsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call translationsSetDefaultAsync(@javax.annotation.Nonnull TranslationsSetDefaultRequest translationsSetDefaultRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call translationsSetDefaultAsync(@javax.annotation.Nonnull TranslationsSetDefaultRequest translationsSetDefaultRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = translationsSetDefaultValidateBeforeCall(translationsSetDefaultRequest, _callback);
+        okhttp3.Call localVarCall = translationsSetDefaultValidateBeforeCall(translationsSetDefaultRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

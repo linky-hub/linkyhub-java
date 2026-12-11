@@ -6,6 +6,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 |------------- | ------------- | -------------|
 | [**webhookEventRegistration**](DefaultApi.md#webhookEventRegistration) | **POST** /event.registration | Delivered by Atlas as &#x60;event.registration&#x60; to apps granted events:read. |
 | [**webhookInventoryLow**](DefaultApi.md#webhookInventoryLow) | **POST** /inventory.low | Delivered by Atlas as &#x60;inventory.low&#x60; to apps granted products:read. |
+| [**webhookLinkClicked**](DefaultApi.md#webhookLinkClicked) | **POST** /link.clicked | Delivered by Atlas as &#x60;link.clicked&#x60; to apps granted analytics:read. |
 | [**webhookOrderFulfilled**](DefaultApi.md#webhookOrderFulfilled) | **POST** /order.fulfilled | Delivered by Atlas as &#x60;order.fulfilled&#x60; to apps granted orders:read. |
 | [**webhookOrderPaid**](DefaultApi.md#webhookOrderPaid) | **POST** /order.paid | Delivered by Atlas as &#x60;order.paid&#x60; to apps granted orders:read. |
 | [**webhookOrderRefunded**](DefaultApi.md#webhookOrderRefunded) | **POST** /order.refunded | Delivered by Atlas as &#x60;order.refunded&#x60; to apps granted orders:read. |
@@ -98,6 +99,65 @@ public class Example {
       apiInstance.webhookInventoryLow(webhookOrderPaidRequest);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#webhookInventoryLow");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookOrderPaidRequest** | [**WebhookOrderPaidRequest**](WebhookOrderPaidRequest.md)|  | [optional] |
+
+### Return type
+
+null (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **2XX** | Received. |  -  |
+
+<a id="webhookLinkClicked"></a>
+# **webhookLinkClicked**
+> webhookLinkClicked(webhookOrderPaidRequest)
+
+Delivered by Atlas as &#x60;link.clicked&#x60; to apps granted analytics:read.
+
+### Example
+```java
+// Import classes:
+import net.linkyhub.client.ApiClient;
+import net.linkyhub.client.ApiException;
+import net.linkyhub.client.Configuration;
+import net.linkyhub.client.models.*;
+import net.linkyhub.api.DefaultApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://linkyhub.net/api/v3");
+
+    DefaultApi apiInstance = new DefaultApi(defaultClient);
+    WebhookOrderPaidRequest webhookOrderPaidRequest = new WebhookOrderPaidRequest(); // WebhookOrderPaidRequest | 
+    try {
+      apiInstance.webhookLinkClicked(webhookOrderPaidRequest);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling DefaultApi#webhookLinkClicked");
       System.err.println("Status code: " + e.getCode());
       System.err.println("Reason: " + e.getResponseBody());
       System.err.println("Response headers: " + e.getResponseHeaders());

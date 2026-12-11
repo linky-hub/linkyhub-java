@@ -77,6 +77,7 @@ public class DomainsApi {
     /**
      * Build call for domainsCreate
      * @param domainsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -88,7 +89,7 @@ public class DomainsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call domainsCreateCall(@javax.annotation.Nonnull DomainsCreateRequest domainsCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call domainsCreateCall(@javax.annotation.Nonnull DomainsCreateRequest domainsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -129,25 +130,31 @@ public class DomainsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call domainsCreateValidateBeforeCall(@javax.annotation.Nonnull DomainsCreateRequest domainsCreateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call domainsCreateValidateBeforeCall(@javax.annotation.Nonnull DomainsCreateRequest domainsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'domainsCreateRequest' is set
         if (domainsCreateRequest == null) {
             throw new ApiException("Missing the required parameter 'domainsCreateRequest' when calling domainsCreate(Async)");
         }
 
-        return domainsCreateCall(domainsCreateRequest, _callback);
+        return domainsCreateCall(domainsCreateRequest, idempotencyKey, _callback);
 
     }
 
     /**
-     * Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify.
+     * Connect a custom domain (Pro). Returns the TXT token to publish, and &#x60;connectUrl&#x60; when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify.
      * 
      * @param domainsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -158,15 +165,16 @@ public class DomainsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object domainsCreate(@javax.annotation.Nonnull DomainsCreateRequest domainsCreateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = domainsCreateWithHttpInfo(domainsCreateRequest);
+    public Object domainsCreate(@javax.annotation.Nonnull DomainsCreateRequest domainsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = domainsCreateWithHttpInfo(domainsCreateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
     /**
-     * Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify.
+     * Connect a custom domain (Pro). Returns the TXT token to publish, and &#x60;connectUrl&#x60; when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify.
      * 
      * @param domainsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -177,16 +185,17 @@ public class DomainsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> domainsCreateWithHttpInfo(@javax.annotation.Nonnull DomainsCreateRequest domainsCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = domainsCreateValidateBeforeCall(domainsCreateRequest, null);
+    public ApiResponse<Object> domainsCreateWithHttpInfo(@javax.annotation.Nonnull DomainsCreateRequest domainsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = domainsCreateValidateBeforeCall(domainsCreateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify. (asynchronously)
+     * Connect a custom domain (Pro). Returns the TXT token to publish, and &#x60;connectUrl&#x60; when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify. (asynchronously)
      * 
      * @param domainsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -198,9 +207,9 @@ public class DomainsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call domainsCreateAsync(@javax.annotation.Nonnull DomainsCreateRequest domainsCreateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call domainsCreateAsync(@javax.annotation.Nonnull DomainsCreateRequest domainsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = domainsCreateValidateBeforeCall(domainsCreateRequest, _callback);
+        okhttp3.Call localVarCall = domainsCreateValidateBeforeCall(domainsCreateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -208,6 +217,7 @@ public class DomainsApi {
     /**
      * Build call for domainsDelete
      * @param domainId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -219,7 +229,7 @@ public class DomainsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call domainsDeleteCall(@javax.annotation.Nonnull String domainId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call domainsDeleteCall(@javax.annotation.Nonnull String domainId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -260,18 +270,23 @@ public class DomainsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call domainsDeleteValidateBeforeCall(@javax.annotation.Nonnull String domainId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call domainsDeleteValidateBeforeCall(@javax.annotation.Nonnull String domainId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'domainId' is set
         if (domainId == null) {
             throw new ApiException("Missing the required parameter 'domainId' when calling domainsDelete(Async)");
         }
 
-        return domainsDeleteCall(domainId, _callback);
+        return domainsDeleteCall(domainId, idempotencyKey, _callback);
 
     }
 
@@ -279,6 +294,7 @@ public class DomainsApi {
      * Disconnect a custom domain. The page stays at its Linky Hub address.
      * 
      * @param domainId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -289,8 +305,8 @@ public class DomainsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object domainsDelete(@javax.annotation.Nonnull String domainId) throws ApiException {
-        ApiResponse<Object> localVarResp = domainsDeleteWithHttpInfo(domainId);
+    public Object domainsDelete(@javax.annotation.Nonnull String domainId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = domainsDeleteWithHttpInfo(domainId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -298,6 +314,7 @@ public class DomainsApi {
      * Disconnect a custom domain. The page stays at its Linky Hub address.
      * 
      * @param domainId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -308,8 +325,8 @@ public class DomainsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> domainsDeleteWithHttpInfo(@javax.annotation.Nonnull String domainId) throws ApiException {
-        okhttp3.Call localVarCall = domainsDeleteValidateBeforeCall(domainId, null);
+    public ApiResponse<Object> domainsDeleteWithHttpInfo(@javax.annotation.Nonnull String domainId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = domainsDeleteValidateBeforeCall(domainId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -318,6 +335,7 @@ public class DomainsApi {
      * Disconnect a custom domain. The page stays at its Linky Hub address. (asynchronously)
      * 
      * @param domainId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -329,9 +347,9 @@ public class DomainsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call domainsDeleteAsync(@javax.annotation.Nonnull String domainId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call domainsDeleteAsync(@javax.annotation.Nonnull String domainId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = domainsDeleteValidateBeforeCall(domainId, _callback);
+        okhttp3.Call localVarCall = domainsDeleteValidateBeforeCall(domainId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -460,6 +478,7 @@ public class DomainsApi {
     /**
      * Build call for domainsVerify
      * @param domainId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -471,7 +490,7 @@ public class DomainsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call domainsVerifyCall(@javax.annotation.Nonnull String domainId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call domainsVerifyCall(@javax.annotation.Nonnull String domainId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -512,18 +531,23 @@ public class DomainsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call domainsVerifyValidateBeforeCall(@javax.annotation.Nonnull String domainId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call domainsVerifyValidateBeforeCall(@javax.annotation.Nonnull String domainId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'domainId' is set
         if (domainId == null) {
             throw new ApiException("Missing the required parameter 'domainId' when calling domainsVerify(Async)");
         }
 
-        return domainsVerifyCall(domainId, _callback);
+        return domainsVerifyCall(domainId, idempotencyKey, _callback);
 
     }
 
@@ -531,6 +555,7 @@ public class DomainsApi {
      * Check the domain’s TXT and CNAME records and advance its status.
      * 
      * @param domainId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -541,8 +566,8 @@ public class DomainsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object domainsVerify(@javax.annotation.Nonnull String domainId) throws ApiException {
-        ApiResponse<Object> localVarResp = domainsVerifyWithHttpInfo(domainId);
+    public Object domainsVerify(@javax.annotation.Nonnull String domainId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = domainsVerifyWithHttpInfo(domainId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -550,6 +575,7 @@ public class DomainsApi {
      * Check the domain’s TXT and CNAME records and advance its status.
      * 
      * @param domainId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -560,8 +586,8 @@ public class DomainsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> domainsVerifyWithHttpInfo(@javax.annotation.Nonnull String domainId) throws ApiException {
-        okhttp3.Call localVarCall = domainsVerifyValidateBeforeCall(domainId, null);
+    public ApiResponse<Object> domainsVerifyWithHttpInfo(@javax.annotation.Nonnull String domainId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = domainsVerifyValidateBeforeCall(domainId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -570,6 +596,7 @@ public class DomainsApi {
      * Check the domain’s TXT and CNAME records and advance its status. (asynchronously)
      * 
      * @param domainId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -581,9 +608,9 @@ public class DomainsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call domainsVerifyAsync(@javax.annotation.Nonnull String domainId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call domainsVerifyAsync(@javax.annotation.Nonnull String domainId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = domainsVerifyValidateBeforeCall(domainId, _callback);
+        okhttp3.Call localVarCall = domainsVerifyValidateBeforeCall(domainId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

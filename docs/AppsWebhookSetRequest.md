@@ -23,6 +23,7 @@
 | INVENTORY_LOW | &quot;inventory.low&quot; |
 | SUBSCRIBER_CREATED | &quot;subscriber.created&quot; |
 | EVENT_REGISTRATION | &quot;event.registration&quot; |
+| LINK_CLICKED | &quot;link.clicked&quot; |
 | GRANT_REVOKED | &quot;grant.revoked&quot; |
 | USER_UPDATED | &quot;user.updated&quot; |
 | USER_DELETED | &quot;user.deleted&quot; |

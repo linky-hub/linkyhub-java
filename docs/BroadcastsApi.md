@@ -15,7 +15,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="broadcastsCancel"></a>
 # **broadcastsCancel**
-> Object broadcastsCancel(broadcastId)
+> Object broadcastsCancel(broadcastId, idempotencyKey)
 
 Stop a broadcast that has not started going out.
 
@@ -44,8 +44,9 @@ public class Example {
 
     BroadcastsApi apiInstance = new BroadcastsApi(defaultClient);
     String broadcastId = "broadcastId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.broadcastsCancel(broadcastId);
+      Object result = apiInstance.broadcastsCancel(broadcastId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BroadcastsApi#broadcastsCancel");
@@ -63,6 +64,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **broadcastId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -85,7 +87,7 @@ public class Example {
 
 <a id="broadcastsCreate"></a>
 # **broadcastsCreate**
-> Object broadcastsCreate(broadcastsCreateRequest)
+> Object broadcastsCreate(broadcastsCreateRequest, idempotencyKey)
 
 Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
 
@@ -114,8 +116,9 @@ public class Example {
 
     BroadcastsApi apiInstance = new BroadcastsApi(defaultClient);
     BroadcastsCreateRequest broadcastsCreateRequest = new BroadcastsCreateRequest(); // BroadcastsCreateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.broadcastsCreate(broadcastsCreateRequest);
+      Object result = apiInstance.broadcastsCreate(broadcastsCreateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BroadcastsApi#broadcastsCreate");
@@ -133,6 +136,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **broadcastsCreateRequest** | [**BroadcastsCreateRequest**](BroadcastsCreateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -291,7 +295,7 @@ This endpoint does not need any parameter.
 
 <a id="broadcastsSchedule"></a>
 # **broadcastsSchedule**
-> Object broadcastsSchedule(broadcastId, broadcastsScheduleRequest)
+> Object broadcastsSchedule(broadcastId, broadcastsScheduleRequest, idempotencyKey)
 
 Send a broadcast now, or at a time. It goes to every subscribed address.
 
@@ -321,8 +325,9 @@ public class Example {
     BroadcastsApi apiInstance = new BroadcastsApi(defaultClient);
     String broadcastId = "broadcastId_example"; // String | 
     BroadcastsScheduleRequest broadcastsScheduleRequest = new BroadcastsScheduleRequest(); // BroadcastsScheduleRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.broadcastsSchedule(broadcastId, broadcastsScheduleRequest);
+      Object result = apiInstance.broadcastsSchedule(broadcastId, broadcastsScheduleRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BroadcastsApi#broadcastsSchedule");
@@ -341,6 +346,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **broadcastId** | **String**|  | |
 | **broadcastsScheduleRequest** | [**BroadcastsScheduleRequest**](BroadcastsScheduleRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -363,7 +369,7 @@ public class Example {
 
 <a id="broadcastsTest"></a>
 # **broadcastsTest**
-> Object broadcastsTest(broadcastId)
+> Object broadcastsTest(broadcastId, idempotencyKey)
 
 Email a broadcast to the creator’s own address only, marked as a test.
 
@@ -392,8 +398,9 @@ public class Example {
 
     BroadcastsApi apiInstance = new BroadcastsApi(defaultClient);
     String broadcastId = "broadcastId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.broadcastsTest(broadcastId);
+      Object result = apiInstance.broadcastsTest(broadcastId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BroadcastsApi#broadcastsTest");
@@ -411,6 +418,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **broadcastId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -433,7 +441,7 @@ public class Example {
 
 <a id="broadcastsUpdate"></a>
 # **broadcastsUpdate**
-> Object broadcastsUpdate(broadcastId, broadcastsUpdateRequest)
+> Object broadcastsUpdate(broadcastId, broadcastsUpdateRequest, idempotencyKey)
 
 Rewrite a draft broadcast. Cancel a scheduled one first, as the dashboard does.
 
@@ -463,8 +471,9 @@ public class Example {
     BroadcastsApi apiInstance = new BroadcastsApi(defaultClient);
     String broadcastId = "broadcastId_example"; // String | 
     BroadcastsUpdateRequest broadcastsUpdateRequest = new BroadcastsUpdateRequest(); // BroadcastsUpdateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.broadcastsUpdate(broadcastId, broadcastsUpdateRequest);
+      Object result = apiInstance.broadcastsUpdate(broadcastId, broadcastsUpdateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BroadcastsApi#broadcastsUpdate");
@@ -483,6 +492,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **broadcastId** | **String**|  | |
 | **broadcastsUpdateRequest** | [**BroadcastsUpdateRequest**](BroadcastsUpdateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

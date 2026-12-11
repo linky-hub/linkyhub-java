@@ -199,6 +199,7 @@ public class AffiliatesApi {
     /**
      * Build call for affiliatesMarkPaid
      * @param affiliateId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -210,7 +211,7 @@ public class AffiliatesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call affiliatesMarkPaidCall(@javax.annotation.Nonnull String affiliateId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call affiliatesMarkPaidCall(@javax.annotation.Nonnull String affiliateId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -251,18 +252,23 @@ public class AffiliatesApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call affiliatesMarkPaidValidateBeforeCall(@javax.annotation.Nonnull String affiliateId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call affiliatesMarkPaidValidateBeforeCall(@javax.annotation.Nonnull String affiliateId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'affiliateId' is set
         if (affiliateId == null) {
             throw new ApiException("Missing the required parameter 'affiliateId' when calling affiliatesMarkPaid(Async)");
         }
 
-        return affiliatesMarkPaidCall(affiliateId, _callback);
+        return affiliatesMarkPaidCall(affiliateId, idempotencyKey, _callback);
 
     }
 
@@ -270,6 +276,7 @@ public class AffiliatesApi {
      * Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
      * 
      * @param affiliateId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -280,8 +287,8 @@ public class AffiliatesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object affiliatesMarkPaid(@javax.annotation.Nonnull String affiliateId) throws ApiException {
-        ApiResponse<Object> localVarResp = affiliatesMarkPaidWithHttpInfo(affiliateId);
+    public Object affiliatesMarkPaid(@javax.annotation.Nonnull String affiliateId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = affiliatesMarkPaidWithHttpInfo(affiliateId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -289,6 +296,7 @@ public class AffiliatesApi {
      * Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
      * 
      * @param affiliateId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -299,8 +307,8 @@ public class AffiliatesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> affiliatesMarkPaidWithHttpInfo(@javax.annotation.Nonnull String affiliateId) throws ApiException {
-        okhttp3.Call localVarCall = affiliatesMarkPaidValidateBeforeCall(affiliateId, null);
+    public ApiResponse<Object> affiliatesMarkPaidWithHttpInfo(@javax.annotation.Nonnull String affiliateId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = affiliatesMarkPaidValidateBeforeCall(affiliateId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -309,6 +317,7 @@ public class AffiliatesApi {
      * Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves. (asynchronously)
      * 
      * @param affiliateId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -320,9 +329,9 @@ public class AffiliatesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call affiliatesMarkPaidAsync(@javax.annotation.Nonnull String affiliateId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call affiliatesMarkPaidAsync(@javax.annotation.Nonnull String affiliateId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = affiliatesMarkPaidValidateBeforeCall(affiliateId, _callback);
+        okhttp3.Call localVarCall = affiliatesMarkPaidValidateBeforeCall(affiliateId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -451,6 +460,7 @@ public class AffiliatesApi {
     /**
      * Build call for affiliatesProgramSet
      * @param affiliatesProgramSetRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -462,7 +472,7 @@ public class AffiliatesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call affiliatesProgramSetCall(@javax.annotation.Nonnull AffiliatesProgramSetRequest affiliatesProgramSetRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call affiliatesProgramSetCall(@javax.annotation.Nonnull AffiliatesProgramSetRequest affiliatesProgramSetRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -503,18 +513,23 @@ public class AffiliatesApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call affiliatesProgramSetValidateBeforeCall(@javax.annotation.Nonnull AffiliatesProgramSetRequest affiliatesProgramSetRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call affiliatesProgramSetValidateBeforeCall(@javax.annotation.Nonnull AffiliatesProgramSetRequest affiliatesProgramSetRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'affiliatesProgramSetRequest' is set
         if (affiliatesProgramSetRequest == null) {
             throw new ApiException("Missing the required parameter 'affiliatesProgramSetRequest' when calling affiliatesProgramSet(Async)");
         }
 
-        return affiliatesProgramSetCall(affiliatesProgramSetRequest, _callback);
+        return affiliatesProgramSetCall(affiliatesProgramSetRequest, idempotencyKey, _callback);
 
     }
 
@@ -522,6 +537,7 @@ public class AffiliatesApi {
      * Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
      * 
      * @param affiliatesProgramSetRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -532,8 +548,8 @@ public class AffiliatesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object affiliatesProgramSet(@javax.annotation.Nonnull AffiliatesProgramSetRequest affiliatesProgramSetRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = affiliatesProgramSetWithHttpInfo(affiliatesProgramSetRequest);
+    public Object affiliatesProgramSet(@javax.annotation.Nonnull AffiliatesProgramSetRequest affiliatesProgramSetRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = affiliatesProgramSetWithHttpInfo(affiliatesProgramSetRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -541,6 +557,7 @@ public class AffiliatesApi {
      * Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
      * 
      * @param affiliatesProgramSetRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -551,8 +568,8 @@ public class AffiliatesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> affiliatesProgramSetWithHttpInfo(@javax.annotation.Nonnull AffiliatesProgramSetRequest affiliatesProgramSetRequest) throws ApiException {
-        okhttp3.Call localVarCall = affiliatesProgramSetValidateBeforeCall(affiliatesProgramSetRequest, null);
+    public ApiResponse<Object> affiliatesProgramSetWithHttpInfo(@javax.annotation.Nonnull AffiliatesProgramSetRequest affiliatesProgramSetRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = affiliatesProgramSetValidateBeforeCall(affiliatesProgramSetRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -561,6 +578,7 @@ public class AffiliatesApi {
      * Start, change or pause the affiliate programme. Past sales keep the rate they earned at. (asynchronously)
      * 
      * @param affiliatesProgramSetRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -572,9 +590,9 @@ public class AffiliatesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call affiliatesProgramSetAsync(@javax.annotation.Nonnull AffiliatesProgramSetRequest affiliatesProgramSetRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call affiliatesProgramSetAsync(@javax.annotation.Nonnull AffiliatesProgramSetRequest affiliatesProgramSetRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = affiliatesProgramSetValidateBeforeCall(affiliatesProgramSetRequest, _callback);
+        okhttp3.Call localVarCall = affiliatesProgramSetValidateBeforeCall(affiliatesProgramSetRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -583,6 +601,7 @@ public class AffiliatesApi {
      * Build call for affiliatesUpdate
      * @param affiliateId  (required)
      * @param affiliatesUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -594,7 +613,7 @@ public class AffiliatesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call affiliatesUpdateCall(@javax.annotation.Nonnull String affiliateId, @javax.annotation.Nonnull AffiliatesUpdateRequest affiliatesUpdateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call affiliatesUpdateCall(@javax.annotation.Nonnull String affiliateId, @javax.annotation.Nonnull AffiliatesUpdateRequest affiliatesUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -636,12 +655,17 @@ public class AffiliatesApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call affiliatesUpdateValidateBeforeCall(@javax.annotation.Nonnull String affiliateId, @javax.annotation.Nonnull AffiliatesUpdateRequest affiliatesUpdateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call affiliatesUpdateValidateBeforeCall(@javax.annotation.Nonnull String affiliateId, @javax.annotation.Nonnull AffiliatesUpdateRequest affiliatesUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'affiliateId' is set
         if (affiliateId == null) {
             throw new ApiException("Missing the required parameter 'affiliateId' when calling affiliatesUpdate(Async)");
@@ -652,7 +676,7 @@ public class AffiliatesApi {
             throw new ApiException("Missing the required parameter 'affiliatesUpdateRequest' when calling affiliatesUpdate(Async)");
         }
 
-        return affiliatesUpdateCall(affiliateId, affiliatesUpdateRequest, _callback);
+        return affiliatesUpdateCall(affiliateId, affiliatesUpdateRequest, idempotencyKey, _callback);
 
     }
 
@@ -661,6 +685,7 @@ public class AffiliatesApi {
      * 
      * @param affiliateId  (required)
      * @param affiliatesUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -671,8 +696,8 @@ public class AffiliatesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object affiliatesUpdate(@javax.annotation.Nonnull String affiliateId, @javax.annotation.Nonnull AffiliatesUpdateRequest affiliatesUpdateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = affiliatesUpdateWithHttpInfo(affiliateId, affiliatesUpdateRequest);
+    public Object affiliatesUpdate(@javax.annotation.Nonnull String affiliateId, @javax.annotation.Nonnull AffiliatesUpdateRequest affiliatesUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = affiliatesUpdateWithHttpInfo(affiliateId, affiliatesUpdateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -681,6 +706,7 @@ public class AffiliatesApi {
      * 
      * @param affiliateId  (required)
      * @param affiliatesUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -691,8 +717,8 @@ public class AffiliatesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> affiliatesUpdateWithHttpInfo(@javax.annotation.Nonnull String affiliateId, @javax.annotation.Nonnull AffiliatesUpdateRequest affiliatesUpdateRequest) throws ApiException {
-        okhttp3.Call localVarCall = affiliatesUpdateValidateBeforeCall(affiliateId, affiliatesUpdateRequest, null);
+    public ApiResponse<Object> affiliatesUpdateWithHttpInfo(@javax.annotation.Nonnull String affiliateId, @javax.annotation.Nonnull AffiliatesUpdateRequest affiliatesUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = affiliatesUpdateValidateBeforeCall(affiliateId, affiliatesUpdateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -702,6 +728,7 @@ public class AffiliatesApi {
      * 
      * @param affiliateId  (required)
      * @param affiliatesUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -713,9 +740,9 @@ public class AffiliatesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call affiliatesUpdateAsync(@javax.annotation.Nonnull String affiliateId, @javax.annotation.Nonnull AffiliatesUpdateRequest affiliatesUpdateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call affiliatesUpdateAsync(@javax.annotation.Nonnull String affiliateId, @javax.annotation.Nonnull AffiliatesUpdateRequest affiliatesUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = affiliatesUpdateValidateBeforeCall(affiliateId, affiliatesUpdateRequest, _callback);
+        okhttp3.Call localVarCall = affiliatesUpdateValidateBeforeCall(affiliateId, affiliatesUpdateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

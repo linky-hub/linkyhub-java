@@ -77,6 +77,7 @@ public class ImportApi {
     /**
      * Build call for importApply
      * @param importApplyRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -88,7 +89,7 @@ public class ImportApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call importApplyCall(@javax.annotation.Nonnull ImportApplyRequest importApplyRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call importApplyCall(@javax.annotation.Nonnull ImportApplyRequest importApplyRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -129,18 +130,23 @@ public class ImportApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call importApplyValidateBeforeCall(@javax.annotation.Nonnull ImportApplyRequest importApplyRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call importApplyValidateBeforeCall(@javax.annotation.Nonnull ImportApplyRequest importApplyRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'importApplyRequest' is set
         if (importApplyRequest == null) {
             throw new ApiException("Missing the required parameter 'importApplyRequest' when calling importApply(Async)");
         }
 
-        return importApplyCall(importApplyRequest, _callback);
+        return importApplyCall(importApplyRequest, idempotencyKey, _callback);
 
     }
 
@@ -148,6 +154,7 @@ public class ImportApi {
      * Add reviewed links to the page as link blocks; replaceExisting first deletes every link block.
      * 
      * @param importApplyRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -158,8 +165,8 @@ public class ImportApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object importApply(@javax.annotation.Nonnull ImportApplyRequest importApplyRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = importApplyWithHttpInfo(importApplyRequest);
+    public Object importApply(@javax.annotation.Nonnull ImportApplyRequest importApplyRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = importApplyWithHttpInfo(importApplyRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -167,6 +174,7 @@ public class ImportApi {
      * Add reviewed links to the page as link blocks; replaceExisting first deletes every link block.
      * 
      * @param importApplyRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -177,8 +185,8 @@ public class ImportApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> importApplyWithHttpInfo(@javax.annotation.Nonnull ImportApplyRequest importApplyRequest) throws ApiException {
-        okhttp3.Call localVarCall = importApplyValidateBeforeCall(importApplyRequest, null);
+    public ApiResponse<Object> importApplyWithHttpInfo(@javax.annotation.Nonnull ImportApplyRequest importApplyRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = importApplyValidateBeforeCall(importApplyRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -187,6 +195,7 @@ public class ImportApi {
      * Add reviewed links to the page as link blocks; replaceExisting first deletes every link block. (asynchronously)
      * 
      * @param importApplyRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -198,9 +207,9 @@ public class ImportApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call importApplyAsync(@javax.annotation.Nonnull ImportApplyRequest importApplyRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call importApplyAsync(@javax.annotation.Nonnull ImportApplyRequest importApplyRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = importApplyValidateBeforeCall(importApplyRequest, _callback);
+        okhttp3.Call localVarCall = importApplyValidateBeforeCall(importApplyRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -208,6 +217,7 @@ public class ImportApi {
     /**
      * Build call for importPreview
      * @param importPreviewRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -219,7 +229,7 @@ public class ImportApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call importPreviewCall(@javax.annotation.Nonnull ImportPreviewRequest importPreviewRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call importPreviewCall(@javax.annotation.Nonnull ImportPreviewRequest importPreviewRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -260,18 +270,23 @@ public class ImportApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call importPreviewValidateBeforeCall(@javax.annotation.Nonnull ImportPreviewRequest importPreviewRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call importPreviewValidateBeforeCall(@javax.annotation.Nonnull ImportPreviewRequest importPreviewRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'importPreviewRequest' is set
         if (importPreviewRequest == null) {
             throw new ApiException("Missing the required parameter 'importPreviewRequest' when calling importPreview(Async)");
         }
 
-        return importPreviewCall(importPreviewRequest, _callback);
+        return importPreviewCall(importPreviewRequest, idempotencyKey, _callback);
 
     }
 
@@ -279,6 +294,7 @@ public class ImportApi {
      * Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
      * 
      * @param importPreviewRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -289,8 +305,8 @@ public class ImportApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object importPreview(@javax.annotation.Nonnull ImportPreviewRequest importPreviewRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = importPreviewWithHttpInfo(importPreviewRequest);
+    public Object importPreview(@javax.annotation.Nonnull ImportPreviewRequest importPreviewRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = importPreviewWithHttpInfo(importPreviewRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -298,6 +314,7 @@ public class ImportApi {
      * Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
      * 
      * @param importPreviewRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -308,8 +325,8 @@ public class ImportApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> importPreviewWithHttpInfo(@javax.annotation.Nonnull ImportPreviewRequest importPreviewRequest) throws ApiException {
-        okhttp3.Call localVarCall = importPreviewValidateBeforeCall(importPreviewRequest, null);
+    public ApiResponse<Object> importPreviewWithHttpInfo(@javax.annotation.Nonnull ImportPreviewRequest importPreviewRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = importPreviewValidateBeforeCall(importPreviewRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -318,6 +335,7 @@ public class ImportApi {
      * Read the links off a public Linktree, Beacons or bio.link page. Writes nothing. (asynchronously)
      * 
      * @param importPreviewRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -329,9 +347,9 @@ public class ImportApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call importPreviewAsync(@javax.annotation.Nonnull ImportPreviewRequest importPreviewRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call importPreviewAsync(@javax.annotation.Nonnull ImportPreviewRequest importPreviewRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = importPreviewValidateBeforeCall(importPreviewRequest, _callback);
+        okhttp3.Call localVarCall = importPreviewValidateBeforeCall(importPreviewRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

@@ -12,7 +12,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="variantsCreate"></a>
 # **variantsCreate**
-> Object variantsCreate(productId, productsCreateRequestVariantsInner)
+> Object variantsCreate(productId, productsCreateRequestVariantsInner, idempotencyKey)
 
 Add a size, colour or other option. Buyers must then pick one at checkout.
 
@@ -42,8 +42,9 @@ public class Example {
     VariantsApi apiInstance = new VariantsApi(defaultClient);
     String productId = "productId_example"; // String | 
     ProductsCreateRequestVariantsInner productsCreateRequestVariantsInner = new ProductsCreateRequestVariantsInner(); // ProductsCreateRequestVariantsInner | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.variantsCreate(productId, productsCreateRequestVariantsInner);
+      Object result = apiInstance.variantsCreate(productId, productsCreateRequestVariantsInner, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VariantsApi#variantsCreate");
@@ -62,6 +63,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **productId** | **String**|  | |
 | **productsCreateRequestVariantsInner** | [**ProductsCreateRequestVariantsInner**](ProductsCreateRequestVariantsInner.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -84,7 +86,7 @@ public class Example {
 
 <a id="variantsDelete"></a>
 # **variantsDelete**
-> Object variantsDelete(variantId)
+> Object variantsDelete(variantId, idempotencyKey)
 
 Delete a variant. Past orders keep their amounts.
 
@@ -113,8 +115,9 @@ public class Example {
 
     VariantsApi apiInstance = new VariantsApi(defaultClient);
     String variantId = "variantId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.variantsDelete(variantId);
+      Object result = apiInstance.variantsDelete(variantId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VariantsApi#variantsDelete");
@@ -132,6 +135,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **variantId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -154,7 +158,7 @@ public class Example {
 
 <a id="variantsInventory"></a>
 # **variantsInventory**
-> Object variantsInventory(variantId, inventorySetRequest)
+> Object variantsInventory(variantId, inventorySetRequest, idempotencyKey)
 
 Set one variant’s stock; null means untracked.
 
@@ -184,8 +188,9 @@ public class Example {
     VariantsApi apiInstance = new VariantsApi(defaultClient);
     String variantId = "variantId_example"; // String | 
     InventorySetRequest inventorySetRequest = new InventorySetRequest(); // InventorySetRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.variantsInventory(variantId, inventorySetRequest);
+      Object result = apiInstance.variantsInventory(variantId, inventorySetRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VariantsApi#variantsInventory");
@@ -204,6 +209,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **variantId** | **String**|  | |
 | **inventorySetRequest** | [**InventorySetRequest**](InventorySetRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -226,7 +232,7 @@ public class Example {
 
 <a id="variantsUpdate"></a>
 # **variantsUpdate**
-> Object variantsUpdate(variantId, variantsUpdateRequest)
+> Object variantsUpdate(variantId, variantsUpdateRequest, idempotencyKey)
 
 Change a variant’s name, SKU, price, stock, order or availability.
 
@@ -256,8 +262,9 @@ public class Example {
     VariantsApi apiInstance = new VariantsApi(defaultClient);
     String variantId = "variantId_example"; // String | 
     VariantsUpdateRequest variantsUpdateRequest = new VariantsUpdateRequest(); // VariantsUpdateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.variantsUpdate(variantId, variantsUpdateRequest);
+      Object result = apiInstance.variantsUpdate(variantId, variantsUpdateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VariantsApi#variantsUpdate");
@@ -276,6 +283,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **variantId** | **String**|  | |
 | **variantsUpdateRequest** | [**VariantsUpdateRequest**](VariantsUpdateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

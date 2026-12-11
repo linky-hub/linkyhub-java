@@ -91,7 +91,7 @@ public class Example {
 
 <a id="teamsBrandingUpdate"></a>
 # **teamsBrandingUpdate**
-> Object teamsBrandingUpdate(teamId, teamsBrandingUpdateRequest)
+> Object teamsBrandingUpdate(teamId, teamsBrandingUpdateRequest, idempotencyKey)
 
 Set the logo and colours. Colours replace the whole set; anything but #rgb or #rrggbb is dropped.
 
@@ -121,8 +121,9 @@ public class Example {
     TeamsApi apiInstance = new TeamsApi(defaultClient);
     String teamId = "teamId_example"; // String | 
     TeamsBrandingUpdateRequest teamsBrandingUpdateRequest = new TeamsBrandingUpdateRequest(); // TeamsBrandingUpdateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.teamsBrandingUpdate(teamId, teamsBrandingUpdateRequest);
+      Object result = apiInstance.teamsBrandingUpdate(teamId, teamsBrandingUpdateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TeamsApi#teamsBrandingUpdate");
@@ -141,6 +142,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **teamId** | **String**|  | |
 | **teamsBrandingUpdateRequest** | [**TeamsBrandingUpdateRequest**](TeamsBrandingUpdateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -163,7 +165,7 @@ public class Example {
 
 <a id="teamsCreate"></a>
 # **teamsCreate**
-> Object teamsCreate(teamsCreateRequest)
+> Object teamsCreate(teamsCreateRequest, idempotencyKey)
 
 Create a team, owned by the creator (Business).
 
@@ -192,8 +194,9 @@ public class Example {
 
     TeamsApi apiInstance = new TeamsApi(defaultClient);
     TeamsCreateRequest teamsCreateRequest = new TeamsCreateRequest(); // TeamsCreateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.teamsCreate(teamsCreateRequest);
+      Object result = apiInstance.teamsCreate(teamsCreateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TeamsApi#teamsCreate");
@@ -211,6 +214,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **teamsCreateRequest** | [**TeamsCreateRequest**](TeamsCreateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -233,7 +237,7 @@ public class Example {
 
 <a id="teamsDelete"></a>
 # **teamsDelete**
-> Object teamsDelete(teamId)
+> Object teamsDelete(teamId, idempotencyKey)
 
 Delete a team. Its profiles survive, detached from it.
 
@@ -262,8 +266,9 @@ public class Example {
 
     TeamsApi apiInstance = new TeamsApi(defaultClient);
     String teamId = "teamId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.teamsDelete(teamId);
+      Object result = apiInstance.teamsDelete(teamId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TeamsApi#teamsDelete");
@@ -281,6 +286,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **teamId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -373,7 +379,7 @@ public class Example {
 
 <a id="teamsInvitesCreate"></a>
 # **teamsInvitesCreate**
-> Object teamsInvitesCreate(teamId, teamsInvitesCreateRequest)
+> Object teamsInvitesCreate(teamId, teamsInvitesCreateRequest, idempotencyKey)
 
 Invite someone to a team.
 
@@ -403,8 +409,9 @@ public class Example {
     TeamsApi apiInstance = new TeamsApi(defaultClient);
     String teamId = "teamId_example"; // String | 
     TeamsInvitesCreateRequest teamsInvitesCreateRequest = new TeamsInvitesCreateRequest(); // TeamsInvitesCreateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.teamsInvitesCreate(teamId, teamsInvitesCreateRequest);
+      Object result = apiInstance.teamsInvitesCreate(teamId, teamsInvitesCreateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TeamsApi#teamsInvitesCreate");
@@ -423,6 +430,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **teamId** | **String**|  | |
 | **teamsInvitesCreateRequest** | [**TeamsInvitesCreateRequest**](TeamsInvitesCreateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -445,7 +453,7 @@ public class Example {
 
 <a id="teamsInvitesDelete"></a>
 # **teamsInvitesDelete**
-> Object teamsInvitesDelete(teamId, inviteId)
+> Object teamsInvitesDelete(teamId, inviteId, idempotencyKey)
 
 Withdraw a pending invite.
 
@@ -475,8 +483,9 @@ public class Example {
     TeamsApi apiInstance = new TeamsApi(defaultClient);
     String teamId = "teamId_example"; // String | 
     String inviteId = "inviteId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.teamsInvitesDelete(teamId, inviteId);
+      Object result = apiInstance.teamsInvitesDelete(teamId, inviteId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TeamsApi#teamsInvitesDelete");
@@ -495,6 +504,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **teamId** | **String**|  | |
 | **inviteId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -583,7 +593,7 @@ This endpoint does not need any parameter.
 
 <a id="teamsMembersDelete"></a>
 # **teamsMembersDelete**
-> Object teamsMembersDelete(teamId, memberUserId)
+> Object teamsMembersDelete(teamId, memberUserId, idempotencyKey)
 
 Remove a member from a team.
 
@@ -613,8 +623,9 @@ public class Example {
     TeamsApi apiInstance = new TeamsApi(defaultClient);
     String teamId = "teamId_example"; // String | 
     String memberUserId = "memberUserId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.teamsMembersDelete(teamId, memberUserId);
+      Object result = apiInstance.teamsMembersDelete(teamId, memberUserId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TeamsApi#teamsMembersDelete");
@@ -633,6 +644,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **teamId** | **String**|  | |
 | **memberUserId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -655,7 +667,7 @@ public class Example {
 
 <a id="teamsMembersUpdate"></a>
 # **teamsMembersUpdate**
-> Object teamsMembersUpdate(teamId, memberUserId, teamsMembersUpdateRequest)
+> Object teamsMembersUpdate(teamId, memberUserId, teamsMembersUpdateRequest, idempotencyKey)
 
 Change a member’s role.
 
@@ -686,8 +698,9 @@ public class Example {
     String teamId = "teamId_example"; // String | 
     String memberUserId = "memberUserId_example"; // String | 
     TeamsMembersUpdateRequest teamsMembersUpdateRequest = new TeamsMembersUpdateRequest(); // TeamsMembersUpdateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.teamsMembersUpdate(teamId, memberUserId, teamsMembersUpdateRequest);
+      Object result = apiInstance.teamsMembersUpdate(teamId, memberUserId, teamsMembersUpdateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TeamsApi#teamsMembersUpdate");
@@ -707,6 +720,7 @@ public class Example {
 | **teamId** | **String**|  | |
 | **memberUserId** | **String**|  | |
 | **teamsMembersUpdateRequest** | [**TeamsMembersUpdateRequest**](TeamsMembersUpdateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -729,7 +743,7 @@ public class Example {
 
 <a id="teamsProfilesCreate"></a>
 # **teamsProfilesCreate**
-> Object teamsProfilesCreate(teamId, teamsProfilesCreateRequest)
+> Object teamsProfilesCreate(teamId, teamsProfilesCreateRequest, idempotencyKey)
 
 Add a profile to a team, under a new username, as a draft page.
 
@@ -759,8 +773,9 @@ public class Example {
     TeamsApi apiInstance = new TeamsApi(defaultClient);
     String teamId = "teamId_example"; // String | 
     TeamsProfilesCreateRequest teamsProfilesCreateRequest = new TeamsProfilesCreateRequest(); // TeamsProfilesCreateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.teamsProfilesCreate(teamId, teamsProfilesCreateRequest);
+      Object result = apiInstance.teamsProfilesCreate(teamId, teamsProfilesCreateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TeamsApi#teamsProfilesCreate");
@@ -779,6 +794,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **teamId** | **String**|  | |
 | **teamsProfilesCreateRequest** | [**TeamsProfilesCreateRequest**](TeamsProfilesCreateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -871,7 +887,7 @@ public class Example {
 
 <a id="teamsUpdate"></a>
 # **teamsUpdate**
-> Object teamsUpdate(teamId, teamsCreateRequest)
+> Object teamsUpdate(teamId, teamsCreateRequest, idempotencyKey)
 
 Rename a team.
 
@@ -901,8 +917,9 @@ public class Example {
     TeamsApi apiInstance = new TeamsApi(defaultClient);
     String teamId = "teamId_example"; // String | 
     TeamsCreateRequest teamsCreateRequest = new TeamsCreateRequest(); // TeamsCreateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.teamsUpdate(teamId, teamsCreateRequest);
+      Object result = apiInstance.teamsUpdate(teamId, teamsCreateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TeamsApi#teamsUpdate");
@@ -921,6 +938,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **teamId** | **String**|  | |
 | **teamsCreateRequest** | [**TeamsCreateRequest**](TeamsCreateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

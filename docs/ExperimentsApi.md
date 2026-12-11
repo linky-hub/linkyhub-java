@@ -15,7 +15,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="experimentsCreate"></a>
 # **experimentsCreate**
-> Object experimentsCreate(experimentsCreateRequest)
+> Object experimentsCreate(experimentsCreateRequest, idempotencyKey)
 
 Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
 
@@ -44,8 +44,9 @@ public class Example {
 
     ExperimentsApi apiInstance = new ExperimentsApi(defaultClient);
     ExperimentsCreateRequest experimentsCreateRequest = new ExperimentsCreateRequest(); // ExperimentsCreateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.experimentsCreate(experimentsCreateRequest);
+      Object result = apiInstance.experimentsCreate(experimentsCreateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ExperimentsApi#experimentsCreate");
@@ -63,6 +64,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **experimentsCreateRequest** | [**ExperimentsCreateRequest**](ExperimentsCreateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -85,7 +87,7 @@ public class Example {
 
 <a id="experimentsDelete"></a>
 # **experimentsDelete**
-> Object experimentsDelete(experimentId)
+> Object experimentsDelete(experimentId, idempotencyKey)
 
 Delete a test and its numbers. The block keeps its current settings.
 
@@ -114,8 +116,9 @@ public class Example {
 
     ExperimentsApi apiInstance = new ExperimentsApi(defaultClient);
     String experimentId = "experimentId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.experimentsDelete(experimentId);
+      Object result = apiInstance.experimentsDelete(experimentId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ExperimentsApi#experimentsDelete");
@@ -133,6 +136,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **experimentId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -221,7 +225,7 @@ This endpoint does not need any parameter.
 
 <a id="experimentsPromote"></a>
 # **experimentsPromote**
-> Object experimentsPromote(experimentId, experimentsPromoteRequest)
+> Object experimentsPromote(experimentId, experimentsPromoteRequest, idempotencyKey)
 
 Make a variant the block’s real settings and stop the test.
 
@@ -251,8 +255,9 @@ public class Example {
     ExperimentsApi apiInstance = new ExperimentsApi(defaultClient);
     String experimentId = "experimentId_example"; // String | 
     ExperimentsPromoteRequest experimentsPromoteRequest = new ExperimentsPromoteRequest(); // ExperimentsPromoteRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.experimentsPromote(experimentId, experimentsPromoteRequest);
+      Object result = apiInstance.experimentsPromote(experimentId, experimentsPromoteRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ExperimentsApi#experimentsPromote");
@@ -271,6 +276,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **experimentId** | **String**|  | |
 | **experimentsPromoteRequest** | [**ExperimentsPromoteRequest**](ExperimentsPromoteRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -293,7 +299,7 @@ public class Example {
 
 <a id="experimentsStart"></a>
 # **experimentsStart**
-> Object experimentsStart(experimentId)
+> Object experimentsStart(experimentId, idempotencyKey)
 
 Start (or resume) showing the variants to visitors.
 
@@ -322,8 +328,9 @@ public class Example {
 
     ExperimentsApi apiInstance = new ExperimentsApi(defaultClient);
     String experimentId = "experimentId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.experimentsStart(experimentId);
+      Object result = apiInstance.experimentsStart(experimentId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ExperimentsApi#experimentsStart");
@@ -341,6 +348,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **experimentId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -363,7 +371,7 @@ public class Example {
 
 <a id="experimentsStop"></a>
 # **experimentsStop**
-> Object experimentsStop(experimentId)
+> Object experimentsStop(experimentId, idempotencyKey)
 
 Stop the test; every visitor sees the block as it is.
 
@@ -392,8 +400,9 @@ public class Example {
 
     ExperimentsApi apiInstance = new ExperimentsApi(defaultClient);
     String experimentId = "experimentId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.experimentsStop(experimentId);
+      Object result = apiInstance.experimentsStop(experimentId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ExperimentsApi#experimentsStop");
@@ -411,6 +420,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **experimentId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -433,7 +443,7 @@ public class Example {
 
 <a id="experimentsUpdateVariant"></a>
 # **experimentsUpdateVariant**
-> Object experimentsUpdateVariant(variantId, experimentsUpdateVariantRequest)
+> Object experimentsUpdateVariant(variantId, experimentsUpdateVariantRequest, idempotencyKey)
 
 Change a variant’s block settings and its share of traffic.
 
@@ -463,8 +473,9 @@ public class Example {
     ExperimentsApi apiInstance = new ExperimentsApi(defaultClient);
     String variantId = "variantId_example"; // String | 
     ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest = new ExperimentsUpdateVariantRequest(); // ExperimentsUpdateVariantRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.experimentsUpdateVariant(variantId, experimentsUpdateVariantRequest);
+      Object result = apiInstance.experimentsUpdateVariant(variantId, experimentsUpdateVariantRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ExperimentsApi#experimentsUpdateVariant");
@@ -483,6 +494,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **variantId** | **String**|  | |
 | **experimentsUpdateVariantRequest** | [**ExperimentsUpdateVariantRequest**](ExperimentsUpdateVariantRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

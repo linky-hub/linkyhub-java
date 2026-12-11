@@ -27,9 +27,14 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.linkyhub.model.PagesApplyRequest;
 import net.linkyhub.model.PagesApplyTemplateRequest;
+import net.linkyhub.model.PagesClickWebhookSetRequest;
 import net.linkyhub.model.PagesList200Response;
 import net.linkyhub.model.PagesLockRequest;
+import net.linkyhub.model.PagesMotionRequest;
+import net.linkyhub.model.PagesPlanRequest;
+import net.linkyhub.model.PagesResponsiveRequest;
 import net.linkyhub.model.PagesThemeRequest;
 import net.linkyhub.model.PagesUpdateRequest;
 import net.linkyhub.model.ProfileGetDefaultResponse;
@@ -78,9 +83,10 @@ public class PagesApi {
     }
 
     /**
-     * Build call for pagesApplyTemplate
+     * Build call for pagesApply
      * @param pageId  (required)
-     * @param pagesApplyTemplateRequest  (required)
+     * @param pagesApplyRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -92,7 +98,157 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call pagesApplyTemplateCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesApplyTemplateRequest pagesApplyTemplateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call pagesApplyCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesApplyRequest pagesApplyRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pagesApplyRequest;
+
+        // create path and map variables
+        String localVarPath = "/pages/{pageId}/apply"
+            .replace("{" + "pageId" + "}", localVarApiClient.escapeString(pageId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pagesApplyValidateBeforeCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesApplyRequest pagesApplyRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pageId' is set
+        if (pageId == null) {
+            throw new ApiException("Missing the required parameter 'pageId' when calling pagesApply(Async)");
+        }
+
+        // verify the required parameter 'pagesApplyRequest' is set
+        if (pagesApplyRequest == null) {
+            throw new ApiException("Missing the required parameter 'pagesApplyRequest' when calling pagesApply(Async)");
+        }
+
+        return pagesApplyCall(pageId, pagesApplyRequest, idempotencyKey, _callback);
+
+    }
+
+    /**
+     * Make the page match a spec in one transaction, keeping the old page as a revision (draft: true writes blocks, theme, profile and SEO to the draft and returns previewUrl and draftUpdatedAt; site and settings are live-only and come back in warnings). Applying the same spec twice changes nothing.
+     * 
+     * @param pageId  (required)
+     * @param pagesApplyRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return Object
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public Object pagesApply(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesApplyRequest pagesApplyRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = pagesApplyWithHttpInfo(pageId, pagesApplyRequest, idempotencyKey);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Make the page match a spec in one transaction, keeping the old page as a revision (draft: true writes blocks, theme, profile and SEO to the draft and returns previewUrl and draftUpdatedAt; site and settings are live-only and come back in warnings). Applying the same spec twice changes nothing.
+     * 
+     * @param pageId  (required)
+     * @param pagesApplyRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return ApiResponse&lt;Object&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public ApiResponse<Object> pagesApplyWithHttpInfo(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesApplyRequest pagesApplyRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = pagesApplyValidateBeforeCall(pageId, pagesApplyRequest, idempotencyKey, null);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Make the page match a spec in one transaction, keeping the old page as a revision (draft: true writes blocks, theme, profile and SEO to the draft and returns previewUrl and draftUpdatedAt; site and settings are live-only and come back in warnings). Applying the same spec twice changes nothing. (asynchronously)
+     * 
+     * @param pageId  (required)
+     * @param pagesApplyRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pagesApplyAsync(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesApplyRequest pagesApplyRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pagesApplyValidateBeforeCall(pageId, pagesApplyRequest, idempotencyKey, _callback);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pagesApplyTemplate
+     * @param pageId  (required)
+     * @param pagesApplyTemplateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pagesApplyTemplateCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesApplyTemplateRequest pagesApplyTemplateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -134,12 +290,17 @@ public class PagesApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call pagesApplyTemplateValidateBeforeCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesApplyTemplateRequest pagesApplyTemplateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call pagesApplyTemplateValidateBeforeCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesApplyTemplateRequest pagesApplyTemplateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'pageId' is set
         if (pageId == null) {
             throw new ApiException("Missing the required parameter 'pageId' when calling pagesApplyTemplate(Async)");
@@ -150,7 +311,7 @@ public class PagesApi {
             throw new ApiException("Missing the required parameter 'pagesApplyTemplateRequest' when calling pagesApplyTemplate(Async)");
         }
 
-        return pagesApplyTemplateCall(pageId, pagesApplyTemplateRequest, _callback);
+        return pagesApplyTemplateCall(pageId, pagesApplyTemplateRequest, idempotencyKey, _callback);
 
     }
 
@@ -159,6 +320,7 @@ public class PagesApi {
      * 
      * @param pageId  (required)
      * @param pagesApplyTemplateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -169,8 +331,8 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object pagesApplyTemplate(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesApplyTemplateRequest pagesApplyTemplateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = pagesApplyTemplateWithHttpInfo(pageId, pagesApplyTemplateRequest);
+    public Object pagesApplyTemplate(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesApplyTemplateRequest pagesApplyTemplateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = pagesApplyTemplateWithHttpInfo(pageId, pagesApplyTemplateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -179,6 +341,7 @@ public class PagesApi {
      * 
      * @param pageId  (required)
      * @param pagesApplyTemplateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -189,8 +352,8 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> pagesApplyTemplateWithHttpInfo(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesApplyTemplateRequest pagesApplyTemplateRequest) throws ApiException {
-        okhttp3.Call localVarCall = pagesApplyTemplateValidateBeforeCall(pageId, pagesApplyTemplateRequest, null);
+    public ApiResponse<Object> pagesApplyTemplateWithHttpInfo(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesApplyTemplateRequest pagesApplyTemplateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = pagesApplyTemplateValidateBeforeCall(pageId, pagesApplyTemplateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -200,6 +363,7 @@ public class PagesApi {
      * 
      * @param pageId  (required)
      * @param pagesApplyTemplateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -211,9 +375,701 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call pagesApplyTemplateAsync(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesApplyTemplateRequest pagesApplyTemplateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call pagesApplyTemplateAsync(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesApplyTemplateRequest pagesApplyTemplateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = pagesApplyTemplateValidateBeforeCall(pageId, pagesApplyTemplateRequest, _callback);
+        okhttp3.Call localVarCall = pagesApplyTemplateValidateBeforeCall(pageId, pagesApplyTemplateRequest, idempotencyKey, _callback);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pagesClickWebhookGet
+     * @param pageId  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pagesClickWebhookGetCall(@javax.annotation.Nonnull String pageId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pages/{pageId}/click-webhook"
+            .replace("{" + "pageId" + "}", localVarApiClient.escapeString(pageId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pagesClickWebhookGetValidateBeforeCall(@javax.annotation.Nonnull String pageId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pageId' is set
+        if (pageId == null) {
+            throw new ApiException("Missing the required parameter 'pageId' when calling pagesClickWebhookGet(Async)");
+        }
+
+        return pagesClickWebhookGetCall(pageId, _callback);
+
+    }
+
+    /**
+     * The page’s outgoing click webhook: its URL, and the secret masked (null when none).
+     * 
+     * @param pageId  (required)
+     * @return Object
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public Object pagesClickWebhookGet(@javax.annotation.Nonnull String pageId) throws ApiException {
+        ApiResponse<Object> localVarResp = pagesClickWebhookGetWithHttpInfo(pageId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * The page’s outgoing click webhook: its URL, and the secret masked (null when none).
+     * 
+     * @param pageId  (required)
+     * @return ApiResponse&lt;Object&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public ApiResponse<Object> pagesClickWebhookGetWithHttpInfo(@javax.annotation.Nonnull String pageId) throws ApiException {
+        okhttp3.Call localVarCall = pagesClickWebhookGetValidateBeforeCall(pageId, null);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * The page’s outgoing click webhook: its URL, and the secret masked (null when none). (asynchronously)
+     * 
+     * @param pageId  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pagesClickWebhookGetAsync(@javax.annotation.Nonnull String pageId, final ApiCallback<Object> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pagesClickWebhookGetValidateBeforeCall(pageId, _callback);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pagesClickWebhookRotate
+     * @param pageId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pagesClickWebhookRotateCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pages/{pageId}/click-webhook/rotate"
+            .replace("{" + "pageId" + "}", localVarApiClient.escapeString(pageId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pagesClickWebhookRotateValidateBeforeCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pageId' is set
+        if (pageId == null) {
+            throw new ApiException("Missing the required parameter 'pageId' when calling pagesClickWebhookRotate(Async)");
+        }
+
+        return pagesClickWebhookRotateCall(pageId, idempotencyKey, _callback);
+
+    }
+
+    /**
+     * Replace the click webhook’s secret; the new one is returned once and the old one stops working.
+     * 
+     * @param pageId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return Object
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public Object pagesClickWebhookRotate(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = pagesClickWebhookRotateWithHttpInfo(pageId, idempotencyKey);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Replace the click webhook’s secret; the new one is returned once and the old one stops working.
+     * 
+     * @param pageId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return ApiResponse&lt;Object&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public ApiResponse<Object> pagesClickWebhookRotateWithHttpInfo(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = pagesClickWebhookRotateValidateBeforeCall(pageId, idempotencyKey, null);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Replace the click webhook’s secret; the new one is returned once and the old one stops working. (asynchronously)
+     * 
+     * @param pageId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pagesClickWebhookRotateAsync(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pagesClickWebhookRotateValidateBeforeCall(pageId, idempotencyKey, _callback);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pagesClickWebhookSet
+     * @param pageId  (required)
+     * @param pagesClickWebhookSetRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pagesClickWebhookSetCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesClickWebhookSetRequest pagesClickWebhookSetRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pagesClickWebhookSetRequest;
+
+        // create path and map variables
+        String localVarPath = "/pages/{pageId}/click-webhook"
+            .replace("{" + "pageId" + "}", localVarApiClient.escapeString(pageId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pagesClickWebhookSetValidateBeforeCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesClickWebhookSetRequest pagesClickWebhookSetRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pageId' is set
+        if (pageId == null) {
+            throw new ApiException("Missing the required parameter 'pageId' when calling pagesClickWebhookSet(Async)");
+        }
+
+        // verify the required parameter 'pagesClickWebhookSetRequest' is set
+        if (pagesClickWebhookSetRequest == null) {
+            throw new ApiException("Missing the required parameter 'pagesClickWebhookSetRequest' when calling pagesClickWebhookSet(Async)");
+        }
+
+        return pagesClickWebhookSetCall(pageId, pagesClickWebhookSetRequest, idempotencyKey, _callback);
+
+    }
+
+    /**
+     * Send link clicks on this page to your URL, batched (POST JSON {event:\&quot;link.clicked\&quot;, events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed with HMAC-SHA256 in x-linkyhub-signature: sha256&#x3D;&lt;hex&gt;. A new secret is returned in full once; null url removes the webhook.
+     * 
+     * @param pageId  (required)
+     * @param pagesClickWebhookSetRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return Object
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public Object pagesClickWebhookSet(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesClickWebhookSetRequest pagesClickWebhookSetRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = pagesClickWebhookSetWithHttpInfo(pageId, pagesClickWebhookSetRequest, idempotencyKey);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Send link clicks on this page to your URL, batched (POST JSON {event:\&quot;link.clicked\&quot;, events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed with HMAC-SHA256 in x-linkyhub-signature: sha256&#x3D;&lt;hex&gt;. A new secret is returned in full once; null url removes the webhook.
+     * 
+     * @param pageId  (required)
+     * @param pagesClickWebhookSetRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return ApiResponse&lt;Object&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public ApiResponse<Object> pagesClickWebhookSetWithHttpInfo(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesClickWebhookSetRequest pagesClickWebhookSetRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = pagesClickWebhookSetValidateBeforeCall(pageId, pagesClickWebhookSetRequest, idempotencyKey, null);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Send link clicks on this page to your URL, batched (POST JSON {event:\&quot;link.clicked\&quot;, events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed with HMAC-SHA256 in x-linkyhub-signature: sha256&#x3D;&lt;hex&gt;. A new secret is returned in full once; null url removes the webhook. (asynchronously)
+     * 
+     * @param pageId  (required)
+     * @param pagesClickWebhookSetRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pagesClickWebhookSetAsync(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesClickWebhookSetRequest pagesClickWebhookSetRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pagesClickWebhookSetValidateBeforeCall(pageId, pagesClickWebhookSetRequest, idempotencyKey, _callback);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pagesClickWebhookTest
+     * @param pageId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pagesClickWebhookTestCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pages/{pageId}/click-webhook/test"
+            .replace("{" + "pageId" + "}", localVarApiClient.escapeString(pageId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pagesClickWebhookTestValidateBeforeCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pageId' is set
+        if (pageId == null) {
+            throw new ApiException("Missing the required parameter 'pageId' when calling pagesClickWebhookTest(Async)");
+        }
+
+        return pagesClickWebhookTestCall(pageId, idempotencyKey, _callback);
+
+    }
+
+    /**
+     * Send one sample signed link.clicked batch to the webhook now and report the HTTP status it got.
+     * 
+     * @param pageId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return Object
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public Object pagesClickWebhookTest(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = pagesClickWebhookTestWithHttpInfo(pageId, idempotencyKey);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Send one sample signed link.clicked batch to the webhook now and report the HTTP status it got.
+     * 
+     * @param pageId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return ApiResponse&lt;Object&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public ApiResponse<Object> pagesClickWebhookTestWithHttpInfo(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = pagesClickWebhookTestValidateBeforeCall(pageId, idempotencyKey, null);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Send one sample signed link.clicked batch to the webhook now and report the HTTP status it got. (asynchronously)
+     * 
+     * @param pageId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pagesClickWebhookTestAsync(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pagesClickWebhookTestValidateBeforeCall(pageId, idempotencyKey, _callback);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pagesExport
+     * @param pageId  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pagesExportCall(@javax.annotation.Nonnull String pageId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pages/{pageId}/export"
+            .replace("{" + "pageId" + "}", localVarApiClient.escapeString(pageId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pagesExportValidateBeforeCall(@javax.annotation.Nonnull String pageId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pageId' is set
+        if (pageId == null) {
+            throw new ApiException("Missing the required parameter 'pageId' when calling pagesExport(Async)");
+        }
+
+        return pagesExportCall(pageId, _callback);
+
+    }
+
+    /**
+     * The live page as a spec. Blocks without a key are given one (&#x60;link-1&#x60;, …) and it is saved, so applying the export changes nothing.
+     * 
+     * @param pageId  (required)
+     * @return Object
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public Object pagesExport(@javax.annotation.Nonnull String pageId) throws ApiException {
+        ApiResponse<Object> localVarResp = pagesExportWithHttpInfo(pageId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * The live page as a spec. Blocks without a key are given one (&#x60;link-1&#x60;, …) and it is saved, so applying the export changes nothing.
+     * 
+     * @param pageId  (required)
+     * @return ApiResponse&lt;Object&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public ApiResponse<Object> pagesExportWithHttpInfo(@javax.annotation.Nonnull String pageId) throws ApiException {
+        okhttp3.Call localVarCall = pagesExportValidateBeforeCall(pageId, null);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * The live page as a spec. Blocks without a key are given one (&#x60;link-1&#x60;, …) and it is saved, so applying the export changes nothing. (asynchronously)
+     * 
+     * @param pageId  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pagesExportAsync(@javax.annotation.Nonnull String pageId, final ApiCallback<Object> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pagesExportValidateBeforeCall(pageId, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -343,6 +1199,7 @@ public class PagesApi {
      * Build call for pagesLock
      * @param pageId  (required)
      * @param pagesLockRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -354,7 +1211,7 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call pagesLockCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesLockRequest pagesLockRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call pagesLockCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesLockRequest pagesLockRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -396,12 +1253,17 @@ public class PagesApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call pagesLockValidateBeforeCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesLockRequest pagesLockRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call pagesLockValidateBeforeCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesLockRequest pagesLockRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'pageId' is set
         if (pageId == null) {
             throw new ApiException("Missing the required parameter 'pageId' when calling pagesLock(Async)");
@@ -412,7 +1274,7 @@ public class PagesApi {
             throw new ApiException("Missing the required parameter 'pagesLockRequest' when calling pagesLock(Async)");
         }
 
-        return pagesLockCall(pageId, pagesLockRequest, _callback);
+        return pagesLockCall(pageId, pagesLockRequest, idempotencyKey, _callback);
 
     }
 
@@ -421,6 +1283,7 @@ public class PagesApi {
      * 
      * @param pageId  (required)
      * @param pagesLockRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -431,8 +1294,8 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object pagesLock(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesLockRequest pagesLockRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = pagesLockWithHttpInfo(pageId, pagesLockRequest);
+    public Object pagesLock(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesLockRequest pagesLockRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = pagesLockWithHttpInfo(pageId, pagesLockRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -441,6 +1304,7 @@ public class PagesApi {
      * 
      * @param pageId  (required)
      * @param pagesLockRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -451,8 +1315,8 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> pagesLockWithHttpInfo(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesLockRequest pagesLockRequest) throws ApiException {
-        okhttp3.Call localVarCall = pagesLockValidateBeforeCall(pageId, pagesLockRequest, null);
+    public ApiResponse<Object> pagesLockWithHttpInfo(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesLockRequest pagesLockRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = pagesLockValidateBeforeCall(pageId, pagesLockRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -462,6 +1326,7 @@ public class PagesApi {
      * 
      * @param pageId  (required)
      * @param pagesLockRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -473,9 +1338,9 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call pagesLockAsync(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesLockRequest pagesLockRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call pagesLockAsync(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesLockRequest pagesLockRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = pagesLockValidateBeforeCall(pageId, pagesLockRequest, _callback);
+        okhttp3.Call localVarCall = pagesLockValidateBeforeCall(pageId, pagesLockRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -602,8 +1467,10 @@ public class PagesApi {
         return localVarCall;
     }
     /**
-     * Build call for pagesPublish
+     * Build call for pagesMotion
      * @param pageId  (required)
+     * @param pagesMotionRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -615,7 +1482,306 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call pagesPublishCall(@javax.annotation.Nonnull String pageId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call pagesMotionCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesMotionRequest pagesMotionRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pagesMotionRequest;
+
+        // create path and map variables
+        String localVarPath = "/pages/{pageId}/motion"
+            .replace("{" + "pageId" + "}", localVarApiClient.escapeString(pageId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pagesMotionValidateBeforeCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesMotionRequest pagesMotionRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pageId' is set
+        if (pageId == null) {
+            throw new ApiException("Missing the required parameter 'pageId' when calling pagesMotion(Async)");
+        }
+
+        // verify the required parameter 'pagesMotionRequest' is set
+        if (pagesMotionRequest == null) {
+            throw new ApiException("Missing the required parameter 'pagesMotionRequest' when calling pagesMotion(Async)");
+        }
+
+        return pagesMotionCall(pageId, pagesMotionRequest, idempotencyKey, _callback);
+
+    }
+
+    /**
+     * Page motion: level (none, subtle, full; reduced-motion visitors always get none), reveal blocks on scroll, scroll progress bar, a skippable intro, a desktop cursor (dot, ring, glow, emoji), a cursor trail and a light/dark switch. Replaces the whole set; omitted keys are off.
+     * 
+     * @param pageId  (required)
+     * @param pagesMotionRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return Object
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public Object pagesMotion(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesMotionRequest pagesMotionRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = pagesMotionWithHttpInfo(pageId, pagesMotionRequest, idempotencyKey);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Page motion: level (none, subtle, full; reduced-motion visitors always get none), reveal blocks on scroll, scroll progress bar, a skippable intro, a desktop cursor (dot, ring, glow, emoji), a cursor trail and a light/dark switch. Replaces the whole set; omitted keys are off.
+     * 
+     * @param pageId  (required)
+     * @param pagesMotionRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return ApiResponse&lt;Object&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public ApiResponse<Object> pagesMotionWithHttpInfo(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesMotionRequest pagesMotionRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = pagesMotionValidateBeforeCall(pageId, pagesMotionRequest, idempotencyKey, null);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Page motion: level (none, subtle, full; reduced-motion visitors always get none), reveal blocks on scroll, scroll progress bar, a skippable intro, a desktop cursor (dot, ring, glow, emoji), a cursor trail and a light/dark switch. Replaces the whole set; omitted keys are off. (asynchronously)
+     * 
+     * @param pageId  (required)
+     * @param pagesMotionRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pagesMotionAsync(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesMotionRequest pagesMotionRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pagesMotionValidateBeforeCall(pageId, pagesMotionRequest, idempotencyKey, _callback);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pagesPlan
+     * @param pageId  (required)
+     * @param pagesPlanRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pagesPlanCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesPlanRequest pagesPlanRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pagesPlanRequest;
+
+        // create path and map variables
+        String localVarPath = "/pages/{pageId}/plan"
+            .replace("{" + "pageId" + "}", localVarApiClient.escapeString(pageId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pagesPlanValidateBeforeCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesPlanRequest pagesPlanRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pageId' is set
+        if (pageId == null) {
+            throw new ApiException("Missing the required parameter 'pageId' when calling pagesPlan(Async)");
+        }
+
+        // verify the required parameter 'pagesPlanRequest' is set
+        if (pagesPlanRequest == null) {
+            throw new ApiException("Missing the required parameter 'pagesPlanRequest' when calling pagesPlan(Async)");
+        }
+
+        return pagesPlanCall(pageId, pagesPlanRequest, idempotencyKey, _callback);
+
+    }
+
+    /**
+     * What applying a spec would change, block by block (matched by key), without changing anything. 422 lists every invalid path.
+     * 
+     * @param pageId  (required)
+     * @param pagesPlanRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return Object
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public Object pagesPlan(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesPlanRequest pagesPlanRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = pagesPlanWithHttpInfo(pageId, pagesPlanRequest, idempotencyKey);
+        return localVarResp.getData();
+    }
+
+    /**
+     * What applying a spec would change, block by block (matched by key), without changing anything. 422 lists every invalid path.
+     * 
+     * @param pageId  (required)
+     * @param pagesPlanRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return ApiResponse&lt;Object&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public ApiResponse<Object> pagesPlanWithHttpInfo(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesPlanRequest pagesPlanRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = pagesPlanValidateBeforeCall(pageId, pagesPlanRequest, idempotencyKey, null);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * What applying a spec would change, block by block (matched by key), without changing anything. 422 lists every invalid path. (asynchronously)
+     * 
+     * @param pageId  (required)
+     * @param pagesPlanRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pagesPlanAsync(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesPlanRequest pagesPlanRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pagesPlanValidateBeforeCall(pageId, pagesPlanRequest, idempotencyKey, _callback);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pagesPublish
+     * @param pageId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pagesPublishCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -656,18 +1822,23 @@ public class PagesApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call pagesPublishValidateBeforeCall(@javax.annotation.Nonnull String pageId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call pagesPublishValidateBeforeCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'pageId' is set
         if (pageId == null) {
             throw new ApiException("Missing the required parameter 'pageId' when calling pagesPublish(Async)");
         }
 
-        return pagesPublishCall(pageId, _callback);
+        return pagesPublishCall(pageId, idempotencyKey, _callback);
 
     }
 
@@ -675,6 +1846,7 @@ public class PagesApi {
      * Put a page on the public internet.
      * 
      * @param pageId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -685,8 +1857,8 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object pagesPublish(@javax.annotation.Nonnull String pageId) throws ApiException {
-        ApiResponse<Object> localVarResp = pagesPublishWithHttpInfo(pageId);
+    public Object pagesPublish(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = pagesPublishWithHttpInfo(pageId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -694,6 +1866,7 @@ public class PagesApi {
      * Put a page on the public internet.
      * 
      * @param pageId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -704,8 +1877,8 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> pagesPublishWithHttpInfo(@javax.annotation.Nonnull String pageId) throws ApiException {
-        okhttp3.Call localVarCall = pagesPublishValidateBeforeCall(pageId, null);
+    public ApiResponse<Object> pagesPublishWithHttpInfo(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = pagesPublishValidateBeforeCall(pageId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -714,6 +1887,7 @@ public class PagesApi {
      * Put a page on the public internet. (asynchronously)
      * 
      * @param pageId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -725,9 +1899,338 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call pagesPublishAsync(@javax.annotation.Nonnull String pageId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call pagesPublishAsync(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = pagesPublishValidateBeforeCall(pageId, _callback);
+        okhttp3.Call localVarCall = pagesPublishValidateBeforeCall(pageId, idempotencyKey, _callback);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pagesRender
+     * @param pageId  (required)
+     * @param draft  (optional)
+     * @param width  (optional)
+     * @param height  (optional)
+     * @param scheme  (optional)
+     * @param format  (optional)
+     * @param freeze  (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pagesRenderCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable Boolean draft, @javax.annotation.Nullable Integer width, @javax.annotation.Nullable Integer height, @javax.annotation.Nullable String scheme, @javax.annotation.Nullable String format, @javax.annotation.Nullable Boolean freeze, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pages/{pageId}/render"
+            .replace("{" + "pageId" + "}", localVarApiClient.escapeString(pageId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (draft != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("draft", draft));
+        }
+
+        if (width != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("width", width));
+        }
+
+        if (height != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("height", height));
+        }
+
+        if (scheme != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("scheme", scheme));
+        }
+
+        if (format != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("format", format));
+        }
+
+        if (freeze != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("freeze", freeze));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pagesRenderValidateBeforeCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable Boolean draft, @javax.annotation.Nullable Integer width, @javax.annotation.Nullable Integer height, @javax.annotation.Nullable String scheme, @javax.annotation.Nullable String format, @javax.annotation.Nullable Boolean freeze, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pageId' is set
+        if (pageId == null) {
+            throw new ApiException("Missing the required parameter 'pageId' when calling pagesRender(Async)");
+        }
+
+        return pagesRenderCall(pageId, draft, width, height, scheme, format, freeze, _callback);
+
+    }
+
+    /**
+     * The page as an image (PNG or WebP bytes; over MCP, image content): draft or live, at a viewport width, full height or cropped, light or dark. A still frame: no motion, animated backgrounds as a representative frame, embeds as their poster. Rendered server-side without a browser; cached for a day per page version and parameters. Rate-limited on cache misses.
+     * 
+     * @param pageId  (required)
+     * @param draft  (optional)
+     * @param width  (optional)
+     * @param height  (optional)
+     * @param scheme  (optional)
+     * @param format  (optional)
+     * @param freeze  (optional)
+     * @return Object
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public Object pagesRender(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable Boolean draft, @javax.annotation.Nullable Integer width, @javax.annotation.Nullable Integer height, @javax.annotation.Nullable String scheme, @javax.annotation.Nullable String format, @javax.annotation.Nullable Boolean freeze) throws ApiException {
+        ApiResponse<Object> localVarResp = pagesRenderWithHttpInfo(pageId, draft, width, height, scheme, format, freeze);
+        return localVarResp.getData();
+    }
+
+    /**
+     * The page as an image (PNG or WebP bytes; over MCP, image content): draft or live, at a viewport width, full height or cropped, light or dark. A still frame: no motion, animated backgrounds as a representative frame, embeds as their poster. Rendered server-side without a browser; cached for a day per page version and parameters. Rate-limited on cache misses.
+     * 
+     * @param pageId  (required)
+     * @param draft  (optional)
+     * @param width  (optional)
+     * @param height  (optional)
+     * @param scheme  (optional)
+     * @param format  (optional)
+     * @param freeze  (optional)
+     * @return ApiResponse&lt;Object&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public ApiResponse<Object> pagesRenderWithHttpInfo(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable Boolean draft, @javax.annotation.Nullable Integer width, @javax.annotation.Nullable Integer height, @javax.annotation.Nullable String scheme, @javax.annotation.Nullable String format, @javax.annotation.Nullable Boolean freeze) throws ApiException {
+        okhttp3.Call localVarCall = pagesRenderValidateBeforeCall(pageId, draft, width, height, scheme, format, freeze, null);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * The page as an image (PNG or WebP bytes; over MCP, image content): draft or live, at a viewport width, full height or cropped, light or dark. A still frame: no motion, animated backgrounds as a representative frame, embeds as their poster. Rendered server-side without a browser; cached for a day per page version and parameters. Rate-limited on cache misses. (asynchronously)
+     * 
+     * @param pageId  (required)
+     * @param draft  (optional)
+     * @param width  (optional)
+     * @param height  (optional)
+     * @param scheme  (optional)
+     * @param format  (optional)
+     * @param freeze  (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pagesRenderAsync(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable Boolean draft, @javax.annotation.Nullable Integer width, @javax.annotation.Nullable Integer height, @javax.annotation.Nullable String scheme, @javax.annotation.Nullable String format, @javax.annotation.Nullable Boolean freeze, final ApiCallback<Object> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pagesRenderValidateBeforeCall(pageId, draft, width, height, scheme, format, freeze, _callback);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pagesResponsive
+     * @param pageId  (required)
+     * @param pagesResponsiveRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pagesResponsiveCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesResponsiveRequest pagesResponsiveRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pagesResponsiveRequest;
+
+        // create path and map variables
+        String localVarPath = "/pages/{pageId}/responsive"
+            .replace("{" + "pageId" + "}", localVarApiClient.escapeString(pageId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pagesResponsiveValidateBeforeCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesResponsiveRequest pagesResponsiveRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pageId' is set
+        if (pageId == null) {
+            throw new ApiException("Missing the required parameter 'pageId' when calling pagesResponsive(Async)");
+        }
+
+        // verify the required parameter 'pagesResponsiveRequest' is set
+        if (pagesResponsiveRequest == null) {
+            throw new ApiException("Missing the required parameter 'pagesResponsiveRequest' when calling pagesResponsive(Async)");
+        }
+
+        return pagesResponsiveCall(pageId, pagesResponsiveRequest, idempotencyKey, _callback);
+
+    }
+
+    /**
+     * Theme per device (mobile &lt; 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint.
+     * 
+     * @param pageId  (required)
+     * @param pagesResponsiveRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return Object
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public Object pagesResponsive(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesResponsiveRequest pagesResponsiveRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = pagesResponsiveWithHttpInfo(pageId, pagesResponsiveRequest, idempotencyKey);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Theme per device (mobile &lt; 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint.
+     * 
+     * @param pageId  (required)
+     * @param pagesResponsiveRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return ApiResponse&lt;Object&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public ApiResponse<Object> pagesResponsiveWithHttpInfo(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesResponsiveRequest pagesResponsiveRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = pagesResponsiveValidateBeforeCall(pageId, pagesResponsiveRequest, idempotencyKey, null);
+        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Theme per device (mobile &lt; 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint. (asynchronously)
+     * 
+     * @param pageId  (required)
+     * @param pagesResponsiveRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Done. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+        <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pagesResponsiveAsync(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesResponsiveRequest pagesResponsiveRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pagesResponsiveValidateBeforeCall(pageId, pagesResponsiveRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -867,6 +2370,7 @@ public class PagesApi {
      * Build call for pagesTheme
      * @param pageId  (required)
      * @param pagesThemeRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -878,7 +2382,7 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call pagesThemeCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesThemeRequest pagesThemeRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call pagesThemeCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesThemeRequest pagesThemeRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -920,12 +2424,17 @@ public class PagesApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call pagesThemeValidateBeforeCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesThemeRequest pagesThemeRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call pagesThemeValidateBeforeCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesThemeRequest pagesThemeRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'pageId' is set
         if (pageId == null) {
             throw new ApiException("Missing the required parameter 'pageId' when calling pagesTheme(Async)");
@@ -936,7 +2445,7 @@ public class PagesApi {
             throw new ApiException("Missing the required parameter 'pagesThemeRequest' when calling pagesTheme(Async)");
         }
 
-        return pagesThemeCall(pageId, pagesThemeRequest, _callback);
+        return pagesThemeCall(pageId, pagesThemeRequest, idempotencyKey, _callback);
 
     }
 
@@ -945,6 +2454,7 @@ public class PagesApi {
      * 
      * @param pageId  (required)
      * @param pagesThemeRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -955,8 +2465,8 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object pagesTheme(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesThemeRequest pagesThemeRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = pagesThemeWithHttpInfo(pageId, pagesThemeRequest);
+    public Object pagesTheme(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesThemeRequest pagesThemeRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = pagesThemeWithHttpInfo(pageId, pagesThemeRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -965,6 +2475,7 @@ public class PagesApi {
      * 
      * @param pageId  (required)
      * @param pagesThemeRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -975,8 +2486,8 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> pagesThemeWithHttpInfo(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesThemeRequest pagesThemeRequest) throws ApiException {
-        okhttp3.Call localVarCall = pagesThemeValidateBeforeCall(pageId, pagesThemeRequest, null);
+    public ApiResponse<Object> pagesThemeWithHttpInfo(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesThemeRequest pagesThemeRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = pagesThemeValidateBeforeCall(pageId, pagesThemeRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -986,6 +2497,7 @@ public class PagesApi {
      * 
      * @param pageId  (required)
      * @param pagesThemeRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -997,9 +2509,9 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call pagesThemeAsync(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesThemeRequest pagesThemeRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call pagesThemeAsync(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesThemeRequest pagesThemeRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = pagesThemeValidateBeforeCall(pageId, pagesThemeRequest, _callback);
+        okhttp3.Call localVarCall = pagesThemeValidateBeforeCall(pageId, pagesThemeRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1007,6 +2519,7 @@ public class PagesApi {
     /**
      * Build call for pagesUnpublish
      * @param pageId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1018,7 +2531,7 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call pagesUnpublishCall(@javax.annotation.Nonnull String pageId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call pagesUnpublishCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1059,18 +2572,23 @@ public class PagesApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call pagesUnpublishValidateBeforeCall(@javax.annotation.Nonnull String pageId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call pagesUnpublishValidateBeforeCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'pageId' is set
         if (pageId == null) {
             throw new ApiException("Missing the required parameter 'pageId' when calling pagesUnpublish(Async)");
         }
 
-        return pagesUnpublishCall(pageId, _callback);
+        return pagesUnpublishCall(pageId, idempotencyKey, _callback);
 
     }
 
@@ -1078,6 +2596,7 @@ public class PagesApi {
      * Take a page offline.
      * 
      * @param pageId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1088,8 +2607,8 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object pagesUnpublish(@javax.annotation.Nonnull String pageId) throws ApiException {
-        ApiResponse<Object> localVarResp = pagesUnpublishWithHttpInfo(pageId);
+    public Object pagesUnpublish(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = pagesUnpublishWithHttpInfo(pageId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -1097,6 +2616,7 @@ public class PagesApi {
      * Take a page offline.
      * 
      * @param pageId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1107,8 +2627,8 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> pagesUnpublishWithHttpInfo(@javax.annotation.Nonnull String pageId) throws ApiException {
-        okhttp3.Call localVarCall = pagesUnpublishValidateBeforeCall(pageId, null);
+    public ApiResponse<Object> pagesUnpublishWithHttpInfo(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = pagesUnpublishValidateBeforeCall(pageId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1117,6 +2637,7 @@ public class PagesApi {
      * Take a page offline. (asynchronously)
      * 
      * @param pageId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1128,9 +2649,9 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call pagesUnpublishAsync(@javax.annotation.Nonnull String pageId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call pagesUnpublishAsync(@javax.annotation.Nonnull String pageId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = pagesUnpublishValidateBeforeCall(pageId, _callback);
+        okhttp3.Call localVarCall = pagesUnpublishValidateBeforeCall(pageId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1139,6 +2660,7 @@ public class PagesApi {
      * Build call for pagesUpdate
      * @param pageId  (required)
      * @param pagesUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1150,7 +2672,7 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call pagesUpdateCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesUpdateRequest pagesUpdateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call pagesUpdateCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesUpdateRequest pagesUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1192,12 +2714,17 @@ public class PagesApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call pagesUpdateValidateBeforeCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesUpdateRequest pagesUpdateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call pagesUpdateValidateBeforeCall(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesUpdateRequest pagesUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'pageId' is set
         if (pageId == null) {
             throw new ApiException("Missing the required parameter 'pageId' when calling pagesUpdate(Async)");
@@ -1208,15 +2735,16 @@ public class PagesApi {
             throw new ApiException("Missing the required parameter 'pagesUpdateRequest' when calling pagesUpdate(Async)");
         }
 
-        return pagesUpdateCall(pageId, pagesUpdateRequest, _callback);
+        return pagesUpdateCall(pageId, pagesUpdateRequest, idempotencyKey, _callback);
 
     }
 
     /**
-     * Change a page’s search title and description, custom CSS (Pro), or hide Linky Hub branding (Pro).
+     * Change a page’s search title, description and share image (ogImageUrl), link defaults (rel/SEO, direct vs tracked routing, UTM template), custom CSS (Pro), or hide Linky Hub branding (Pro).
      * 
      * @param pageId  (required)
      * @param pagesUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1227,16 +2755,17 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object pagesUpdate(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesUpdateRequest pagesUpdateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = pagesUpdateWithHttpInfo(pageId, pagesUpdateRequest);
+    public Object pagesUpdate(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesUpdateRequest pagesUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = pagesUpdateWithHttpInfo(pageId, pagesUpdateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
     /**
-     * Change a page’s search title and description, custom CSS (Pro), or hide Linky Hub branding (Pro).
+     * Change a page’s search title, description and share image (ogImageUrl), link defaults (rel/SEO, direct vs tracked routing, UTM template), custom CSS (Pro), or hide Linky Hub branding (Pro).
      * 
      * @param pageId  (required)
      * @param pagesUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1247,17 +2776,18 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> pagesUpdateWithHttpInfo(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesUpdateRequest pagesUpdateRequest) throws ApiException {
-        okhttp3.Call localVarCall = pagesUpdateValidateBeforeCall(pageId, pagesUpdateRequest, null);
+    public ApiResponse<Object> pagesUpdateWithHttpInfo(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesUpdateRequest pagesUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = pagesUpdateValidateBeforeCall(pageId, pagesUpdateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Change a page’s search title and description, custom CSS (Pro), or hide Linky Hub branding (Pro). (asynchronously)
+     * Change a page’s search title, description and share image (ogImageUrl), link defaults (rel/SEO, direct vs tracked routing, UTM template), custom CSS (Pro), or hide Linky Hub branding (Pro). (asynchronously)
      * 
      * @param pageId  (required)
      * @param pagesUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1269,9 +2799,9 @@ public class PagesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call pagesUpdateAsync(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesUpdateRequest pagesUpdateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call pagesUpdateAsync(@javax.annotation.Nonnull String pageId, @javax.annotation.Nonnull PagesUpdateRequest pagesUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = pagesUpdateValidateBeforeCall(pageId, pagesUpdateRequest, _callback);
+        okhttp3.Call localVarCall = pagesUpdateValidateBeforeCall(pageId, pagesUpdateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

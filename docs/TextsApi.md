@@ -16,7 +16,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="textsCreate"></a>
 # **textsCreate**
-> Object textsCreate(textsCreateRequest)
+> Object textsCreate(textsCreateRequest, idempotencyKey)
 
 Draft a text broadcast to the text list.
 
@@ -45,8 +45,9 @@ public class Example {
 
     TextsApi apiInstance = new TextsApi(defaultClient);
     TextsCreateRequest textsCreateRequest = new TextsCreateRequest(); // TextsCreateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.textsCreate(textsCreateRequest);
+      Object result = apiInstance.textsCreate(textsCreateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TextsApi#textsCreate");
@@ -64,6 +65,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **textsCreateRequest** | [**TextsCreateRequest**](TextsCreateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -86,7 +88,7 @@ public class Example {
 
 <a id="textsDelete"></a>
 # **textsDelete**
-> Object textsDelete(textId)
+> Object textsDelete(textId, idempotencyKey)
 
 Delete a text broadcast that has not been sent. Sent ones stay as a record.
 
@@ -115,8 +117,9 @@ public class Example {
 
     TextsApi apiInstance = new TextsApi(defaultClient);
     String textId = "textId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.textsDelete(textId);
+      Object result = apiInstance.textsDelete(textId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TextsApi#textsDelete");
@@ -134,6 +137,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **textId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -222,7 +226,7 @@ This endpoint does not need any parameter.
 
 <a id="textsMeasure"></a>
 # **textsMeasure**
-> Object textsMeasure(textsMeasureRequest)
+> Object textsMeasure(textsMeasureRequest, idempotencyKey)
 
 How many SMS segments a message takes, before anything is saved.
 
@@ -251,8 +255,9 @@ public class Example {
 
     TextsApi apiInstance = new TextsApi(defaultClient);
     TextsMeasureRequest textsMeasureRequest = new TextsMeasureRequest(); // TextsMeasureRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.textsMeasure(textsMeasureRequest);
+      Object result = apiInstance.textsMeasure(textsMeasureRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TextsApi#textsMeasure");
@@ -270,6 +275,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **textsMeasureRequest** | [**TextsMeasureRequest**](TextsMeasureRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -292,7 +298,7 @@ public class Example {
 
 <a id="textsSend"></a>
 # **textsSend**
-> Object textsSend(textId)
+> Object textsSend(textId, idempotencyKey)
 
 Send a drafted text broadcast through Hermetica.
 
@@ -321,8 +327,9 @@ public class Example {
 
     TextsApi apiInstance = new TextsApi(defaultClient);
     String textId = "textId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.textsSend(textId);
+      Object result = apiInstance.textsSend(textId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TextsApi#textsSend");
@@ -340,6 +347,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **textId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -362,7 +370,7 @@ public class Example {
 
 <a id="textsSubscribersCreate"></a>
 # **textsSubscribersCreate**
-> Object textsSubscribersCreate(textsSubscribersCreateRequest)
+> Object textsSubscribersCreate(textsSubscribersCreateRequest, idempotencyKey)
 
 Add a phone number to the text list, recording the consent wording the person agreed to.
 
@@ -391,8 +399,9 @@ public class Example {
 
     TextsApi apiInstance = new TextsApi(defaultClient);
     TextsSubscribersCreateRequest textsSubscribersCreateRequest = new TextsSubscribersCreateRequest(); // TextsSubscribersCreateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.textsSubscribersCreate(textsSubscribersCreateRequest);
+      Object result = apiInstance.textsSubscribersCreate(textsSubscribersCreateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TextsApi#textsSubscribersCreate");
@@ -410,6 +419,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **textsSubscribersCreateRequest** | [**TextsSubscribersCreateRequest**](TextsSubscribersCreateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -498,7 +508,7 @@ This endpoint does not need any parameter.
 
 <a id="textsSubscribersOptOut"></a>
 # **textsSubscribersOptOut**
-> Object textsSubscribersOptOut(textsSubscribersOptOutRequest)
+> Object textsSubscribersOptOut(textsSubscribersOptOutRequest, idempotencyKey)
 
 Stop texting a number. Idempotent; the consent record is kept.
 
@@ -527,8 +537,9 @@ public class Example {
 
     TextsApi apiInstance = new TextsApi(defaultClient);
     TextsSubscribersOptOutRequest textsSubscribersOptOutRequest = new TextsSubscribersOptOutRequest(); // TextsSubscribersOptOutRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.textsSubscribersOptOut(textsSubscribersOptOutRequest);
+      Object result = apiInstance.textsSubscribersOptOut(textsSubscribersOptOutRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TextsApi#textsSubscribersOptOut");
@@ -546,6 +557,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **textsSubscribersOptOutRequest** | [**TextsSubscribersOptOutRequest**](TextsSubscribersOptOutRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

@@ -79,6 +79,7 @@ public class BroadcastsApi {
     /**
      * Build call for broadcastsCancel
      * @param broadcastId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -90,7 +91,7 @@ public class BroadcastsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call broadcastsCancelCall(@javax.annotation.Nonnull String broadcastId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call broadcastsCancelCall(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -131,18 +132,23 @@ public class BroadcastsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call broadcastsCancelValidateBeforeCall(@javax.annotation.Nonnull String broadcastId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call broadcastsCancelValidateBeforeCall(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'broadcastId' is set
         if (broadcastId == null) {
             throw new ApiException("Missing the required parameter 'broadcastId' when calling broadcastsCancel(Async)");
         }
 
-        return broadcastsCancelCall(broadcastId, _callback);
+        return broadcastsCancelCall(broadcastId, idempotencyKey, _callback);
 
     }
 
@@ -150,6 +156,7 @@ public class BroadcastsApi {
      * Stop a broadcast that has not started going out.
      * 
      * @param broadcastId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -160,8 +167,8 @@ public class BroadcastsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object broadcastsCancel(@javax.annotation.Nonnull String broadcastId) throws ApiException {
-        ApiResponse<Object> localVarResp = broadcastsCancelWithHttpInfo(broadcastId);
+    public Object broadcastsCancel(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = broadcastsCancelWithHttpInfo(broadcastId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -169,6 +176,7 @@ public class BroadcastsApi {
      * Stop a broadcast that has not started going out.
      * 
      * @param broadcastId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -179,8 +187,8 @@ public class BroadcastsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> broadcastsCancelWithHttpInfo(@javax.annotation.Nonnull String broadcastId) throws ApiException {
-        okhttp3.Call localVarCall = broadcastsCancelValidateBeforeCall(broadcastId, null);
+    public ApiResponse<Object> broadcastsCancelWithHttpInfo(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = broadcastsCancelValidateBeforeCall(broadcastId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -189,6 +197,7 @@ public class BroadcastsApi {
      * Stop a broadcast that has not started going out. (asynchronously)
      * 
      * @param broadcastId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -200,9 +209,9 @@ public class BroadcastsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call broadcastsCancelAsync(@javax.annotation.Nonnull String broadcastId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call broadcastsCancelAsync(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = broadcastsCancelValidateBeforeCall(broadcastId, _callback);
+        okhttp3.Call localVarCall = broadcastsCancelValidateBeforeCall(broadcastId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -210,6 +219,7 @@ public class BroadcastsApi {
     /**
      * Build call for broadcastsCreate
      * @param broadcastsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -221,7 +231,7 @@ public class BroadcastsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call broadcastsCreateCall(@javax.annotation.Nonnull BroadcastsCreateRequest broadcastsCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call broadcastsCreateCall(@javax.annotation.Nonnull BroadcastsCreateRequest broadcastsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -262,18 +272,23 @@ public class BroadcastsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call broadcastsCreateValidateBeforeCall(@javax.annotation.Nonnull BroadcastsCreateRequest broadcastsCreateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call broadcastsCreateValidateBeforeCall(@javax.annotation.Nonnull BroadcastsCreateRequest broadcastsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'broadcastsCreateRequest' is set
         if (broadcastsCreateRequest == null) {
             throw new ApiException("Missing the required parameter 'broadcastsCreateRequest' when calling broadcastsCreate(Async)");
         }
 
-        return broadcastsCreateCall(broadcastsCreateRequest, _callback);
+        return broadcastsCreateCall(broadcastsCreateRequest, idempotencyKey, _callback);
 
     }
 
@@ -281,6 +296,7 @@ public class BroadcastsApi {
      * Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
      * 
      * @param broadcastsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -291,8 +307,8 @@ public class BroadcastsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object broadcastsCreate(@javax.annotation.Nonnull BroadcastsCreateRequest broadcastsCreateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = broadcastsCreateWithHttpInfo(broadcastsCreateRequest);
+    public Object broadcastsCreate(@javax.annotation.Nonnull BroadcastsCreateRequest broadcastsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = broadcastsCreateWithHttpInfo(broadcastsCreateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -300,6 +316,7 @@ public class BroadcastsApi {
      * Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
      * 
      * @param broadcastsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -310,8 +327,8 @@ public class BroadcastsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> broadcastsCreateWithHttpInfo(@javax.annotation.Nonnull BroadcastsCreateRequest broadcastsCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = broadcastsCreateValidateBeforeCall(broadcastsCreateRequest, null);
+    public ApiResponse<Object> broadcastsCreateWithHttpInfo(@javax.annotation.Nonnull BroadcastsCreateRequest broadcastsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = broadcastsCreateValidateBeforeCall(broadcastsCreateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -320,6 +337,7 @@ public class BroadcastsApi {
      * Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled. (asynchronously)
      * 
      * @param broadcastsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -331,9 +349,9 @@ public class BroadcastsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call broadcastsCreateAsync(@javax.annotation.Nonnull BroadcastsCreateRequest broadcastsCreateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call broadcastsCreateAsync(@javax.annotation.Nonnull BroadcastsCreateRequest broadcastsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = broadcastsCreateValidateBeforeCall(broadcastsCreateRequest, _callback);
+        okhttp3.Call localVarCall = broadcastsCreateValidateBeforeCall(broadcastsCreateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -594,6 +612,7 @@ public class BroadcastsApi {
      * Build call for broadcastsSchedule
      * @param broadcastId  (required)
      * @param broadcastsScheduleRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -605,7 +624,7 @@ public class BroadcastsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call broadcastsScheduleCall(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nonnull BroadcastsScheduleRequest broadcastsScheduleRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call broadcastsScheduleCall(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nonnull BroadcastsScheduleRequest broadcastsScheduleRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -647,12 +666,17 @@ public class BroadcastsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call broadcastsScheduleValidateBeforeCall(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nonnull BroadcastsScheduleRequest broadcastsScheduleRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call broadcastsScheduleValidateBeforeCall(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nonnull BroadcastsScheduleRequest broadcastsScheduleRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'broadcastId' is set
         if (broadcastId == null) {
             throw new ApiException("Missing the required parameter 'broadcastId' when calling broadcastsSchedule(Async)");
@@ -663,7 +687,7 @@ public class BroadcastsApi {
             throw new ApiException("Missing the required parameter 'broadcastsScheduleRequest' when calling broadcastsSchedule(Async)");
         }
 
-        return broadcastsScheduleCall(broadcastId, broadcastsScheduleRequest, _callback);
+        return broadcastsScheduleCall(broadcastId, broadcastsScheduleRequest, idempotencyKey, _callback);
 
     }
 
@@ -672,6 +696,7 @@ public class BroadcastsApi {
      * 
      * @param broadcastId  (required)
      * @param broadcastsScheduleRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -682,8 +707,8 @@ public class BroadcastsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object broadcastsSchedule(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nonnull BroadcastsScheduleRequest broadcastsScheduleRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = broadcastsScheduleWithHttpInfo(broadcastId, broadcastsScheduleRequest);
+    public Object broadcastsSchedule(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nonnull BroadcastsScheduleRequest broadcastsScheduleRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = broadcastsScheduleWithHttpInfo(broadcastId, broadcastsScheduleRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -692,6 +717,7 @@ public class BroadcastsApi {
      * 
      * @param broadcastId  (required)
      * @param broadcastsScheduleRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -702,8 +728,8 @@ public class BroadcastsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> broadcastsScheduleWithHttpInfo(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nonnull BroadcastsScheduleRequest broadcastsScheduleRequest) throws ApiException {
-        okhttp3.Call localVarCall = broadcastsScheduleValidateBeforeCall(broadcastId, broadcastsScheduleRequest, null);
+    public ApiResponse<Object> broadcastsScheduleWithHttpInfo(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nonnull BroadcastsScheduleRequest broadcastsScheduleRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = broadcastsScheduleValidateBeforeCall(broadcastId, broadcastsScheduleRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -713,6 +739,7 @@ public class BroadcastsApi {
      * 
      * @param broadcastId  (required)
      * @param broadcastsScheduleRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -724,9 +751,9 @@ public class BroadcastsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call broadcastsScheduleAsync(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nonnull BroadcastsScheduleRequest broadcastsScheduleRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call broadcastsScheduleAsync(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nonnull BroadcastsScheduleRequest broadcastsScheduleRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = broadcastsScheduleValidateBeforeCall(broadcastId, broadcastsScheduleRequest, _callback);
+        okhttp3.Call localVarCall = broadcastsScheduleValidateBeforeCall(broadcastId, broadcastsScheduleRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -734,6 +761,7 @@ public class BroadcastsApi {
     /**
      * Build call for broadcastsTest
      * @param broadcastId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -745,7 +773,7 @@ public class BroadcastsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call broadcastsTestCall(@javax.annotation.Nonnull String broadcastId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call broadcastsTestCall(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -786,18 +814,23 @@ public class BroadcastsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call broadcastsTestValidateBeforeCall(@javax.annotation.Nonnull String broadcastId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call broadcastsTestValidateBeforeCall(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'broadcastId' is set
         if (broadcastId == null) {
             throw new ApiException("Missing the required parameter 'broadcastId' when calling broadcastsTest(Async)");
         }
 
-        return broadcastsTestCall(broadcastId, _callback);
+        return broadcastsTestCall(broadcastId, idempotencyKey, _callback);
 
     }
 
@@ -805,6 +838,7 @@ public class BroadcastsApi {
      * Email a broadcast to the creator’s own address only, marked as a test.
      * 
      * @param broadcastId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -815,8 +849,8 @@ public class BroadcastsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object broadcastsTest(@javax.annotation.Nonnull String broadcastId) throws ApiException {
-        ApiResponse<Object> localVarResp = broadcastsTestWithHttpInfo(broadcastId);
+    public Object broadcastsTest(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = broadcastsTestWithHttpInfo(broadcastId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -824,6 +858,7 @@ public class BroadcastsApi {
      * Email a broadcast to the creator’s own address only, marked as a test.
      * 
      * @param broadcastId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -834,8 +869,8 @@ public class BroadcastsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> broadcastsTestWithHttpInfo(@javax.annotation.Nonnull String broadcastId) throws ApiException {
-        okhttp3.Call localVarCall = broadcastsTestValidateBeforeCall(broadcastId, null);
+    public ApiResponse<Object> broadcastsTestWithHttpInfo(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = broadcastsTestValidateBeforeCall(broadcastId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -844,6 +879,7 @@ public class BroadcastsApi {
      * Email a broadcast to the creator’s own address only, marked as a test. (asynchronously)
      * 
      * @param broadcastId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -855,9 +891,9 @@ public class BroadcastsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call broadcastsTestAsync(@javax.annotation.Nonnull String broadcastId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call broadcastsTestAsync(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = broadcastsTestValidateBeforeCall(broadcastId, _callback);
+        okhttp3.Call localVarCall = broadcastsTestValidateBeforeCall(broadcastId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -866,6 +902,7 @@ public class BroadcastsApi {
      * Build call for broadcastsUpdate
      * @param broadcastId  (required)
      * @param broadcastsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -877,7 +914,7 @@ public class BroadcastsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call broadcastsUpdateCall(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nonnull BroadcastsUpdateRequest broadcastsUpdateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call broadcastsUpdateCall(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nonnull BroadcastsUpdateRequest broadcastsUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -919,12 +956,17 @@ public class BroadcastsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call broadcastsUpdateValidateBeforeCall(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nonnull BroadcastsUpdateRequest broadcastsUpdateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call broadcastsUpdateValidateBeforeCall(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nonnull BroadcastsUpdateRequest broadcastsUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'broadcastId' is set
         if (broadcastId == null) {
             throw new ApiException("Missing the required parameter 'broadcastId' when calling broadcastsUpdate(Async)");
@@ -935,7 +977,7 @@ public class BroadcastsApi {
             throw new ApiException("Missing the required parameter 'broadcastsUpdateRequest' when calling broadcastsUpdate(Async)");
         }
 
-        return broadcastsUpdateCall(broadcastId, broadcastsUpdateRequest, _callback);
+        return broadcastsUpdateCall(broadcastId, broadcastsUpdateRequest, idempotencyKey, _callback);
 
     }
 
@@ -944,6 +986,7 @@ public class BroadcastsApi {
      * 
      * @param broadcastId  (required)
      * @param broadcastsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -954,8 +997,8 @@ public class BroadcastsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object broadcastsUpdate(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nonnull BroadcastsUpdateRequest broadcastsUpdateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = broadcastsUpdateWithHttpInfo(broadcastId, broadcastsUpdateRequest);
+    public Object broadcastsUpdate(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nonnull BroadcastsUpdateRequest broadcastsUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = broadcastsUpdateWithHttpInfo(broadcastId, broadcastsUpdateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -964,6 +1007,7 @@ public class BroadcastsApi {
      * 
      * @param broadcastId  (required)
      * @param broadcastsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -974,8 +1018,8 @@ public class BroadcastsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> broadcastsUpdateWithHttpInfo(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nonnull BroadcastsUpdateRequest broadcastsUpdateRequest) throws ApiException {
-        okhttp3.Call localVarCall = broadcastsUpdateValidateBeforeCall(broadcastId, broadcastsUpdateRequest, null);
+    public ApiResponse<Object> broadcastsUpdateWithHttpInfo(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nonnull BroadcastsUpdateRequest broadcastsUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = broadcastsUpdateValidateBeforeCall(broadcastId, broadcastsUpdateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -985,6 +1029,7 @@ public class BroadcastsApi {
      * 
      * @param broadcastId  (required)
      * @param broadcastsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -996,9 +1041,9 @@ public class BroadcastsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call broadcastsUpdateAsync(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nonnull BroadcastsUpdateRequest broadcastsUpdateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call broadcastsUpdateAsync(@javax.annotation.Nonnull String broadcastId, @javax.annotation.Nonnull BroadcastsUpdateRequest broadcastsUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = broadcastsUpdateValidateBeforeCall(broadcastId, broadcastsUpdateRequest, _callback);
+        okhttp3.Call localVarCall = broadcastsUpdateValidateBeforeCall(broadcastId, broadcastsUpdateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

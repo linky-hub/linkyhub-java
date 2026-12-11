@@ -76,6 +76,7 @@ public class AiApi {
     /**
      * Build call for aiBio
      * @param aiBioRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -87,7 +88,7 @@ public class AiApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call aiBioCall(@javax.annotation.Nonnull AiBioRequest aiBioRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call aiBioCall(@javax.annotation.Nonnull AiBioRequest aiBioRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -128,18 +129,23 @@ public class AiApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call aiBioValidateBeforeCall(@javax.annotation.Nonnull AiBioRequest aiBioRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call aiBioValidateBeforeCall(@javax.annotation.Nonnull AiBioRequest aiBioRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'aiBioRequest' is set
         if (aiBioRequest == null) {
             throw new ApiException("Missing the required parameter 'aiBioRequest' when calling aiBio(Async)");
         }
 
-        return aiBioCall(aiBioRequest, _callback);
+        return aiBioCall(aiBioRequest, idempotencyKey, _callback);
 
     }
 
@@ -147,6 +153,7 @@ public class AiApi {
      * Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
      * 
      * @param aiBioRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -157,8 +164,8 @@ public class AiApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object aiBio(@javax.annotation.Nonnull AiBioRequest aiBioRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = aiBioWithHttpInfo(aiBioRequest);
+    public Object aiBio(@javax.annotation.Nonnull AiBioRequest aiBioRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = aiBioWithHttpInfo(aiBioRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -166,6 +173,7 @@ public class AiApi {
      * Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
      * 
      * @param aiBioRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -176,8 +184,8 @@ public class AiApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> aiBioWithHttpInfo(@javax.annotation.Nonnull AiBioRequest aiBioRequest) throws ApiException {
-        okhttp3.Call localVarCall = aiBioValidateBeforeCall(aiBioRequest, null);
+    public ApiResponse<Object> aiBioWithHttpInfo(@javax.annotation.Nonnull AiBioRequest aiBioRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = aiBioValidateBeforeCall(aiBioRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -186,6 +194,7 @@ public class AiApi {
      * Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update. (asynchronously)
      * 
      * @param aiBioRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -197,15 +206,16 @@ public class AiApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call aiBioAsync(@javax.annotation.Nonnull AiBioRequest aiBioRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call aiBioAsync(@javax.annotation.Nonnull AiBioRequest aiBioRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = aiBioValidateBeforeCall(aiBioRequest, _callback);
+        okhttp3.Call localVarCall = aiBioValidateBeforeCall(aiBioRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for aiOptimize
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -217,7 +227,7 @@ public class AiApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call aiOptimizeCall(final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call aiOptimizeCall(@javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -257,19 +267,25 @@ public class AiApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call aiOptimizeValidateBeforeCall(final ApiCallback _callback) throws ApiException {
-        return aiOptimizeCall(_callback);
+    private okhttp3.Call aiOptimizeValidateBeforeCall(@javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        return aiOptimizeCall(idempotencyKey, _callback);
 
     }
 
     /**
      * Review the creator’s page and suggest improvements. Nothing is changed.
      * 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -280,14 +296,15 @@ public class AiApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object aiOptimize() throws ApiException {
-        ApiResponse<Object> localVarResp = aiOptimizeWithHttpInfo();
+    public Object aiOptimize(@javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = aiOptimizeWithHttpInfo(idempotencyKey);
         return localVarResp.getData();
     }
 
     /**
      * Review the creator’s page and suggest improvements. Nothing is changed.
      * 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -298,8 +315,8 @@ public class AiApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> aiOptimizeWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = aiOptimizeValidateBeforeCall(null);
+    public ApiResponse<Object> aiOptimizeWithHttpInfo(@javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = aiOptimizeValidateBeforeCall(idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -307,6 +324,7 @@ public class AiApi {
     /**
      * Review the creator’s page and suggest improvements. Nothing is changed. (asynchronously)
      * 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -318,9 +336,9 @@ public class AiApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call aiOptimizeAsync(final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call aiOptimizeAsync(@javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = aiOptimizeValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = aiOptimizeValidateBeforeCall(idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

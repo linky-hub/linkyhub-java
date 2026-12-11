@@ -12,7 +12,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="discountsCreate"></a>
 # **discountsCreate**
-> Object discountsCreate(discountsCreateRequest)
+> Object discountsCreate(discountsCreateRequest, idempotencyKey)
 
 Create a code buyers enter at checkout. Live immediately; it costs the creator real money.
 
@@ -41,8 +41,9 @@ public class Example {
 
     DiscountsApi apiInstance = new DiscountsApi(defaultClient);
     DiscountsCreateRequest discountsCreateRequest = new DiscountsCreateRequest(); // DiscountsCreateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.discountsCreate(discountsCreateRequest);
+      Object result = apiInstance.discountsCreate(discountsCreateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DiscountsApi#discountsCreate");
@@ -60,6 +61,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **discountsCreateRequest** | [**DiscountsCreateRequest**](DiscountsCreateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -82,7 +84,7 @@ public class Example {
 
 <a id="discountsDelete"></a>
 # **discountsDelete**
-> Object discountsDelete(discountId)
+> Object discountsDelete(discountId, idempotencyKey)
 
 Delete a code. Orders that used it keep their price.
 
@@ -111,8 +113,9 @@ public class Example {
 
     DiscountsApi apiInstance = new DiscountsApi(defaultClient);
     String discountId = "discountId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.discountsDelete(discountId);
+      Object result = apiInstance.discountsDelete(discountId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DiscountsApi#discountsDelete");
@@ -130,6 +133,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **discountId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -218,7 +222,7 @@ This endpoint does not need any parameter.
 
 <a id="discountsUpdate"></a>
 # **discountsUpdate**
-> Object discountsUpdate(discountId, discountsUpdateRequest)
+> Object discountsUpdate(discountId, discountsUpdateRequest, idempotencyKey)
 
 Switch a code on or off.
 
@@ -248,8 +252,9 @@ public class Example {
     DiscountsApi apiInstance = new DiscountsApi(defaultClient);
     String discountId = "discountId_example"; // String | 
     DiscountsUpdateRequest discountsUpdateRequest = new DiscountsUpdateRequest(); // DiscountsUpdateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.discountsUpdate(discountId, discountsUpdateRequest);
+      Object result = apiInstance.discountsUpdate(discountId, discountsUpdateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DiscountsApi#discountsUpdate");
@@ -268,6 +273,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **discountId** | **String**|  | |
 | **discountsUpdateRequest** | [**DiscountsUpdateRequest**](DiscountsUpdateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

@@ -78,6 +78,7 @@ public class LinksApi {
     /**
      * Build call for linksCreate
      * @param linksCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -89,7 +90,7 @@ public class LinksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call linksCreateCall(@javax.annotation.Nonnull LinksCreateRequest linksCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call linksCreateCall(@javax.annotation.Nonnull LinksCreateRequest linksCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -130,18 +131,23 @@ public class LinksApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call linksCreateValidateBeforeCall(@javax.annotation.Nonnull LinksCreateRequest linksCreateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call linksCreateValidateBeforeCall(@javax.annotation.Nonnull LinksCreateRequest linksCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'linksCreateRequest' is set
         if (linksCreateRequest == null) {
             throw new ApiException("Missing the required parameter 'linksCreateRequest' when calling linksCreate(Async)");
         }
 
-        return linksCreateCall(linksCreateRequest, _callback);
+        return linksCreateCall(linksCreateRequest, idempotencyKey, _callback);
 
     }
 
@@ -149,6 +155,7 @@ public class LinksApi {
      * Create a short link to a public URL. The slug is generated unless given.
      * 
      * @param linksCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -159,8 +166,8 @@ public class LinksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object linksCreate(@javax.annotation.Nonnull LinksCreateRequest linksCreateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = linksCreateWithHttpInfo(linksCreateRequest);
+    public Object linksCreate(@javax.annotation.Nonnull LinksCreateRequest linksCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = linksCreateWithHttpInfo(linksCreateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -168,6 +175,7 @@ public class LinksApi {
      * Create a short link to a public URL. The slug is generated unless given.
      * 
      * @param linksCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -178,8 +186,8 @@ public class LinksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> linksCreateWithHttpInfo(@javax.annotation.Nonnull LinksCreateRequest linksCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = linksCreateValidateBeforeCall(linksCreateRequest, null);
+    public ApiResponse<Object> linksCreateWithHttpInfo(@javax.annotation.Nonnull LinksCreateRequest linksCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = linksCreateValidateBeforeCall(linksCreateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -188,6 +196,7 @@ public class LinksApi {
      * Create a short link to a public URL. The slug is generated unless given. (asynchronously)
      * 
      * @param linksCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -199,9 +208,9 @@ public class LinksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call linksCreateAsync(@javax.annotation.Nonnull LinksCreateRequest linksCreateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call linksCreateAsync(@javax.annotation.Nonnull LinksCreateRequest linksCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = linksCreateValidateBeforeCall(linksCreateRequest, _callback);
+        okhttp3.Call localVarCall = linksCreateValidateBeforeCall(linksCreateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -209,6 +218,7 @@ public class LinksApi {
     /**
      * Build call for linksDelete
      * @param linkId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -220,7 +230,7 @@ public class LinksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call linksDeleteCall(@javax.annotation.Nonnull String linkId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call linksDeleteCall(@javax.annotation.Nonnull String linkId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -261,18 +271,23 @@ public class LinksApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call linksDeleteValidateBeforeCall(@javax.annotation.Nonnull String linkId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call linksDeleteValidateBeforeCall(@javax.annotation.Nonnull String linkId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'linkId' is set
         if (linkId == null) {
             throw new ApiException("Missing the required parameter 'linkId' when calling linksDelete(Async)");
         }
 
-        return linksDeleteCall(linkId, _callback);
+        return linksDeleteCall(linkId, idempotencyKey, _callback);
 
     }
 
@@ -280,6 +295,7 @@ public class LinksApi {
      * Delete a short link. Anyone following it afterwards gets a 404.
      * 
      * @param linkId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -290,8 +306,8 @@ public class LinksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object linksDelete(@javax.annotation.Nonnull String linkId) throws ApiException {
-        ApiResponse<Object> localVarResp = linksDeleteWithHttpInfo(linkId);
+    public Object linksDelete(@javax.annotation.Nonnull String linkId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = linksDeleteWithHttpInfo(linkId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -299,6 +315,7 @@ public class LinksApi {
      * Delete a short link. Anyone following it afterwards gets a 404.
      * 
      * @param linkId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -309,8 +326,8 @@ public class LinksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> linksDeleteWithHttpInfo(@javax.annotation.Nonnull String linkId) throws ApiException {
-        okhttp3.Call localVarCall = linksDeleteValidateBeforeCall(linkId, null);
+    public ApiResponse<Object> linksDeleteWithHttpInfo(@javax.annotation.Nonnull String linkId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = linksDeleteValidateBeforeCall(linkId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -319,6 +336,7 @@ public class LinksApi {
      * Delete a short link. Anyone following it afterwards gets a 404. (asynchronously)
      * 
      * @param linkId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -330,9 +348,9 @@ public class LinksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call linksDeleteAsync(@javax.annotation.Nonnull String linkId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call linksDeleteAsync(@javax.annotation.Nonnull String linkId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = linksDeleteValidateBeforeCall(linkId, _callback);
+        okhttp3.Call localVarCall = linksDeleteValidateBeforeCall(linkId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -462,6 +480,7 @@ public class LinksApi {
      * Build call for linksUpdate
      * @param linkId  (required)
      * @param linksUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -473,7 +492,7 @@ public class LinksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call linksUpdateCall(@javax.annotation.Nonnull String linkId, @javax.annotation.Nonnull LinksUpdateRequest linksUpdateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call linksUpdateCall(@javax.annotation.Nonnull String linkId, @javax.annotation.Nonnull LinksUpdateRequest linksUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -515,12 +534,17 @@ public class LinksApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call linksUpdateValidateBeforeCall(@javax.annotation.Nonnull String linkId, @javax.annotation.Nonnull LinksUpdateRequest linksUpdateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call linksUpdateValidateBeforeCall(@javax.annotation.Nonnull String linkId, @javax.annotation.Nonnull LinksUpdateRequest linksUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'linkId' is set
         if (linkId == null) {
             throw new ApiException("Missing the required parameter 'linkId' when calling linksUpdate(Async)");
@@ -531,7 +555,7 @@ public class LinksApi {
             throw new ApiException("Missing the required parameter 'linksUpdateRequest' when calling linksUpdate(Async)");
         }
 
-        return linksUpdateCall(linkId, linksUpdateRequest, _callback);
+        return linksUpdateCall(linkId, linksUpdateRequest, idempotencyKey, _callback);
 
     }
 
@@ -540,6 +564,7 @@ public class LinksApi {
      * 
      * @param linkId  (required)
      * @param linksUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -550,8 +575,8 @@ public class LinksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object linksUpdate(@javax.annotation.Nonnull String linkId, @javax.annotation.Nonnull LinksUpdateRequest linksUpdateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = linksUpdateWithHttpInfo(linkId, linksUpdateRequest);
+    public Object linksUpdate(@javax.annotation.Nonnull String linkId, @javax.annotation.Nonnull LinksUpdateRequest linksUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = linksUpdateWithHttpInfo(linkId, linksUpdateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -560,6 +585,7 @@ public class LinksApi {
      * 
      * @param linkId  (required)
      * @param linksUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -570,8 +596,8 @@ public class LinksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> linksUpdateWithHttpInfo(@javax.annotation.Nonnull String linkId, @javax.annotation.Nonnull LinksUpdateRequest linksUpdateRequest) throws ApiException {
-        okhttp3.Call localVarCall = linksUpdateValidateBeforeCall(linkId, linksUpdateRequest, null);
+    public ApiResponse<Object> linksUpdateWithHttpInfo(@javax.annotation.Nonnull String linkId, @javax.annotation.Nonnull LinksUpdateRequest linksUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = linksUpdateValidateBeforeCall(linkId, linksUpdateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -581,6 +607,7 @@ public class LinksApi {
      * 
      * @param linkId  (required)
      * @param linksUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -592,9 +619,9 @@ public class LinksApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call linksUpdateAsync(@javax.annotation.Nonnull String linkId, @javax.annotation.Nonnull LinksUpdateRequest linksUpdateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call linksUpdateAsync(@javax.annotation.Nonnull String linkId, @javax.annotation.Nonnull LinksUpdateRequest linksUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = linksUpdateValidateBeforeCall(linkId, linksUpdateRequest, _callback);
+        okhttp3.Call localVarCall = linksUpdateValidateBeforeCall(linkId, linksUpdateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

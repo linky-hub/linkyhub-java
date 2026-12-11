@@ -80,6 +80,7 @@ public class LessonsApi {
      * Build call for lessonsCreate
      * @param productId  (required)
      * @param lessonsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -91,7 +92,7 @@ public class LessonsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call lessonsCreateCall(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull LessonsCreateRequest lessonsCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call lessonsCreateCall(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull LessonsCreateRequest lessonsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -133,12 +134,17 @@ public class LessonsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call lessonsCreateValidateBeforeCall(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull LessonsCreateRequest lessonsCreateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call lessonsCreateValidateBeforeCall(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull LessonsCreateRequest lessonsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'productId' is set
         if (productId == null) {
             throw new ApiException("Missing the required parameter 'productId' when calling lessonsCreate(Async)");
@@ -149,7 +155,7 @@ public class LessonsApi {
             throw new ApiException("Missing the required parameter 'lessonsCreateRequest' when calling lessonsCreate(Async)");
         }
 
-        return lessonsCreateCall(productId, lessonsCreateRequest, _callback);
+        return lessonsCreateCall(productId, lessonsCreateRequest, idempotencyKey, _callback);
 
     }
 
@@ -158,6 +164,7 @@ public class LessonsApi {
      * 
      * @param productId  (required)
      * @param lessonsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -168,8 +175,8 @@ public class LessonsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object lessonsCreate(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull LessonsCreateRequest lessonsCreateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = lessonsCreateWithHttpInfo(productId, lessonsCreateRequest);
+    public Object lessonsCreate(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull LessonsCreateRequest lessonsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = lessonsCreateWithHttpInfo(productId, lessonsCreateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -178,6 +185,7 @@ public class LessonsApi {
      * 
      * @param productId  (required)
      * @param lessonsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -188,8 +196,8 @@ public class LessonsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> lessonsCreateWithHttpInfo(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull LessonsCreateRequest lessonsCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = lessonsCreateValidateBeforeCall(productId, lessonsCreateRequest, null);
+    public ApiResponse<Object> lessonsCreateWithHttpInfo(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull LessonsCreateRequest lessonsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = lessonsCreateValidateBeforeCall(productId, lessonsCreateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -199,6 +207,7 @@ public class LessonsApi {
      * 
      * @param productId  (required)
      * @param lessonsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -210,9 +219,9 @@ public class LessonsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call lessonsCreateAsync(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull LessonsCreateRequest lessonsCreateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call lessonsCreateAsync(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull LessonsCreateRequest lessonsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = lessonsCreateValidateBeforeCall(productId, lessonsCreateRequest, _callback);
+        okhttp3.Call localVarCall = lessonsCreateValidateBeforeCall(productId, lessonsCreateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -220,6 +229,7 @@ public class LessonsApi {
     /**
      * Build call for lessonsDelete
      * @param lessonId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -231,7 +241,7 @@ public class LessonsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call lessonsDeleteCall(@javax.annotation.Nonnull String lessonId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call lessonsDeleteCall(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -272,18 +282,23 @@ public class LessonsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call lessonsDeleteValidateBeforeCall(@javax.annotation.Nonnull String lessonId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call lessonsDeleteValidateBeforeCall(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'lessonId' is set
         if (lessonId == null) {
             throw new ApiException("Missing the required parameter 'lessonId' when calling lessonsDelete(Async)");
         }
 
-        return lessonsDeleteCall(lessonId, _callback);
+        return lessonsDeleteCall(lessonId, idempotencyKey, _callback);
 
     }
 
@@ -291,6 +306,7 @@ public class LessonsApi {
      * Delete a lesson.
      * 
      * @param lessonId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -301,8 +317,8 @@ public class LessonsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object lessonsDelete(@javax.annotation.Nonnull String lessonId) throws ApiException {
-        ApiResponse<Object> localVarResp = lessonsDeleteWithHttpInfo(lessonId);
+    public Object lessonsDelete(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = lessonsDeleteWithHttpInfo(lessonId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -310,6 +326,7 @@ public class LessonsApi {
      * Delete a lesson.
      * 
      * @param lessonId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -320,8 +337,8 @@ public class LessonsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> lessonsDeleteWithHttpInfo(@javax.annotation.Nonnull String lessonId) throws ApiException {
-        okhttp3.Call localVarCall = lessonsDeleteValidateBeforeCall(lessonId, null);
+    public ApiResponse<Object> lessonsDeleteWithHttpInfo(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = lessonsDeleteValidateBeforeCall(lessonId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -330,6 +347,7 @@ public class LessonsApi {
      * Delete a lesson. (asynchronously)
      * 
      * @param lessonId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -341,9 +359,9 @@ public class LessonsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call lessonsDeleteAsync(@javax.annotation.Nonnull String lessonId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call lessonsDeleteAsync(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = lessonsDeleteValidateBeforeCall(lessonId, _callback);
+        okhttp3.Call localVarCall = lessonsDeleteValidateBeforeCall(lessonId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -483,6 +501,7 @@ public class LessonsApi {
      * Build call for lessonsMove
      * @param lessonId  (required)
      * @param lessonsMoveRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -494,7 +513,7 @@ public class LessonsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call lessonsMoveCall(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nonnull LessonsMoveRequest lessonsMoveRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call lessonsMoveCall(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nonnull LessonsMoveRequest lessonsMoveRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -536,12 +555,17 @@ public class LessonsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call lessonsMoveValidateBeforeCall(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nonnull LessonsMoveRequest lessonsMoveRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call lessonsMoveValidateBeforeCall(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nonnull LessonsMoveRequest lessonsMoveRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'lessonId' is set
         if (lessonId == null) {
             throw new ApiException("Missing the required parameter 'lessonId' when calling lessonsMove(Async)");
@@ -552,7 +576,7 @@ public class LessonsApi {
             throw new ApiException("Missing the required parameter 'lessonsMoveRequest' when calling lessonsMove(Async)");
         }
 
-        return lessonsMoveCall(lessonId, lessonsMoveRequest, _callback);
+        return lessonsMoveCall(lessonId, lessonsMoveRequest, idempotencyKey, _callback);
 
     }
 
@@ -561,6 +585,7 @@ public class LessonsApi {
      * 
      * @param lessonId  (required)
      * @param lessonsMoveRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -571,8 +596,8 @@ public class LessonsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object lessonsMove(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nonnull LessonsMoveRequest lessonsMoveRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = lessonsMoveWithHttpInfo(lessonId, lessonsMoveRequest);
+    public Object lessonsMove(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nonnull LessonsMoveRequest lessonsMoveRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = lessonsMoveWithHttpInfo(lessonId, lessonsMoveRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -581,6 +606,7 @@ public class LessonsApi {
      * 
      * @param lessonId  (required)
      * @param lessonsMoveRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -591,8 +617,8 @@ public class LessonsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> lessonsMoveWithHttpInfo(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nonnull LessonsMoveRequest lessonsMoveRequest) throws ApiException {
-        okhttp3.Call localVarCall = lessonsMoveValidateBeforeCall(lessonId, lessonsMoveRequest, null);
+    public ApiResponse<Object> lessonsMoveWithHttpInfo(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nonnull LessonsMoveRequest lessonsMoveRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = lessonsMoveValidateBeforeCall(lessonId, lessonsMoveRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -602,6 +628,7 @@ public class LessonsApi {
      * 
      * @param lessonId  (required)
      * @param lessonsMoveRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -613,9 +640,9 @@ public class LessonsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call lessonsMoveAsync(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nonnull LessonsMoveRequest lessonsMoveRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call lessonsMoveAsync(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nonnull LessonsMoveRequest lessonsMoveRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = lessonsMoveValidateBeforeCall(lessonId, lessonsMoveRequest, _callback);
+        okhttp3.Call localVarCall = lessonsMoveValidateBeforeCall(lessonId, lessonsMoveRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -624,6 +651,7 @@ public class LessonsApi {
      * Build call for lessonsUpdate
      * @param lessonId  (required)
      * @param lessonsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -635,7 +663,7 @@ public class LessonsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call lessonsUpdateCall(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nonnull LessonsUpdateRequest lessonsUpdateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call lessonsUpdateCall(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nonnull LessonsUpdateRequest lessonsUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -677,12 +705,17 @@ public class LessonsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call lessonsUpdateValidateBeforeCall(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nonnull LessonsUpdateRequest lessonsUpdateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call lessonsUpdateValidateBeforeCall(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nonnull LessonsUpdateRequest lessonsUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'lessonId' is set
         if (lessonId == null) {
             throw new ApiException("Missing the required parameter 'lessonId' when calling lessonsUpdate(Async)");
@@ -693,7 +726,7 @@ public class LessonsApi {
             throw new ApiException("Missing the required parameter 'lessonsUpdateRequest' when calling lessonsUpdate(Async)");
         }
 
-        return lessonsUpdateCall(lessonId, lessonsUpdateRequest, _callback);
+        return lessonsUpdateCall(lessonId, lessonsUpdateRequest, idempotencyKey, _callback);
 
     }
 
@@ -702,6 +735,7 @@ public class LessonsApi {
      * 
      * @param lessonId  (required)
      * @param lessonsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -712,8 +746,8 @@ public class LessonsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object lessonsUpdate(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nonnull LessonsUpdateRequest lessonsUpdateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = lessonsUpdateWithHttpInfo(lessonId, lessonsUpdateRequest);
+    public Object lessonsUpdate(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nonnull LessonsUpdateRequest lessonsUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = lessonsUpdateWithHttpInfo(lessonId, lessonsUpdateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -722,6 +756,7 @@ public class LessonsApi {
      * 
      * @param lessonId  (required)
      * @param lessonsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -732,8 +767,8 @@ public class LessonsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> lessonsUpdateWithHttpInfo(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nonnull LessonsUpdateRequest lessonsUpdateRequest) throws ApiException {
-        okhttp3.Call localVarCall = lessonsUpdateValidateBeforeCall(lessonId, lessonsUpdateRequest, null);
+    public ApiResponse<Object> lessonsUpdateWithHttpInfo(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nonnull LessonsUpdateRequest lessonsUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = lessonsUpdateValidateBeforeCall(lessonId, lessonsUpdateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -743,6 +778,7 @@ public class LessonsApi {
      * 
      * @param lessonId  (required)
      * @param lessonsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -754,9 +790,9 @@ public class LessonsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call lessonsUpdateAsync(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nonnull LessonsUpdateRequest lessonsUpdateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call lessonsUpdateAsync(@javax.annotation.Nonnull String lessonId, @javax.annotation.Nonnull LessonsUpdateRequest lessonsUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = lessonsUpdateValidateBeforeCall(lessonId, lessonsUpdateRequest, _callback);
+        okhttp3.Call localVarCall = lessonsUpdateValidateBeforeCall(lessonId, lessonsUpdateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

@@ -80,6 +80,7 @@ public class TextsApi {
     /**
      * Build call for textsCreate
      * @param textsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -91,7 +92,7 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call textsCreateCall(@javax.annotation.Nonnull TextsCreateRequest textsCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call textsCreateCall(@javax.annotation.Nonnull TextsCreateRequest textsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -132,18 +133,23 @@ public class TextsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call textsCreateValidateBeforeCall(@javax.annotation.Nonnull TextsCreateRequest textsCreateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call textsCreateValidateBeforeCall(@javax.annotation.Nonnull TextsCreateRequest textsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'textsCreateRequest' is set
         if (textsCreateRequest == null) {
             throw new ApiException("Missing the required parameter 'textsCreateRequest' when calling textsCreate(Async)");
         }
 
-        return textsCreateCall(textsCreateRequest, _callback);
+        return textsCreateCall(textsCreateRequest, idempotencyKey, _callback);
 
     }
 
@@ -151,6 +157,7 @@ public class TextsApi {
      * Draft a text broadcast to the text list.
      * 
      * @param textsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -161,8 +168,8 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object textsCreate(@javax.annotation.Nonnull TextsCreateRequest textsCreateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = textsCreateWithHttpInfo(textsCreateRequest);
+    public Object textsCreate(@javax.annotation.Nonnull TextsCreateRequest textsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = textsCreateWithHttpInfo(textsCreateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -170,6 +177,7 @@ public class TextsApi {
      * Draft a text broadcast to the text list.
      * 
      * @param textsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -180,8 +188,8 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> textsCreateWithHttpInfo(@javax.annotation.Nonnull TextsCreateRequest textsCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = textsCreateValidateBeforeCall(textsCreateRequest, null);
+    public ApiResponse<Object> textsCreateWithHttpInfo(@javax.annotation.Nonnull TextsCreateRequest textsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = textsCreateValidateBeforeCall(textsCreateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -190,6 +198,7 @@ public class TextsApi {
      * Draft a text broadcast to the text list. (asynchronously)
      * 
      * @param textsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -201,9 +210,9 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call textsCreateAsync(@javax.annotation.Nonnull TextsCreateRequest textsCreateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call textsCreateAsync(@javax.annotation.Nonnull TextsCreateRequest textsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = textsCreateValidateBeforeCall(textsCreateRequest, _callback);
+        okhttp3.Call localVarCall = textsCreateValidateBeforeCall(textsCreateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -211,6 +220,7 @@ public class TextsApi {
     /**
      * Build call for textsDelete
      * @param textId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -222,7 +232,7 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call textsDeleteCall(@javax.annotation.Nonnull String textId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call textsDeleteCall(@javax.annotation.Nonnull String textId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -263,18 +273,23 @@ public class TextsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call textsDeleteValidateBeforeCall(@javax.annotation.Nonnull String textId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call textsDeleteValidateBeforeCall(@javax.annotation.Nonnull String textId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'textId' is set
         if (textId == null) {
             throw new ApiException("Missing the required parameter 'textId' when calling textsDelete(Async)");
         }
 
-        return textsDeleteCall(textId, _callback);
+        return textsDeleteCall(textId, idempotencyKey, _callback);
 
     }
 
@@ -282,6 +297,7 @@ public class TextsApi {
      * Delete a text broadcast that has not been sent. Sent ones stay as a record.
      * 
      * @param textId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -292,8 +308,8 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object textsDelete(@javax.annotation.Nonnull String textId) throws ApiException {
-        ApiResponse<Object> localVarResp = textsDeleteWithHttpInfo(textId);
+    public Object textsDelete(@javax.annotation.Nonnull String textId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = textsDeleteWithHttpInfo(textId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -301,6 +317,7 @@ public class TextsApi {
      * Delete a text broadcast that has not been sent. Sent ones stay as a record.
      * 
      * @param textId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -311,8 +328,8 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> textsDeleteWithHttpInfo(@javax.annotation.Nonnull String textId) throws ApiException {
-        okhttp3.Call localVarCall = textsDeleteValidateBeforeCall(textId, null);
+    public ApiResponse<Object> textsDeleteWithHttpInfo(@javax.annotation.Nonnull String textId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = textsDeleteValidateBeforeCall(textId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -321,6 +338,7 @@ public class TextsApi {
      * Delete a text broadcast that has not been sent. Sent ones stay as a record. (asynchronously)
      * 
      * @param textId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -332,9 +350,9 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call textsDeleteAsync(@javax.annotation.Nonnull String textId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call textsDeleteAsync(@javax.annotation.Nonnull String textId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = textsDeleteValidateBeforeCall(textId, _callback);
+        okhttp3.Call localVarCall = textsDeleteValidateBeforeCall(textId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -463,6 +481,7 @@ public class TextsApi {
     /**
      * Build call for textsMeasure
      * @param textsMeasureRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -474,7 +493,7 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call textsMeasureCall(@javax.annotation.Nonnull TextsMeasureRequest textsMeasureRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call textsMeasureCall(@javax.annotation.Nonnull TextsMeasureRequest textsMeasureRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -515,18 +534,23 @@ public class TextsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call textsMeasureValidateBeforeCall(@javax.annotation.Nonnull TextsMeasureRequest textsMeasureRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call textsMeasureValidateBeforeCall(@javax.annotation.Nonnull TextsMeasureRequest textsMeasureRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'textsMeasureRequest' is set
         if (textsMeasureRequest == null) {
             throw new ApiException("Missing the required parameter 'textsMeasureRequest' when calling textsMeasure(Async)");
         }
 
-        return textsMeasureCall(textsMeasureRequest, _callback);
+        return textsMeasureCall(textsMeasureRequest, idempotencyKey, _callback);
 
     }
 
@@ -534,6 +558,7 @@ public class TextsApi {
      * How many SMS segments a message takes, before anything is saved.
      * 
      * @param textsMeasureRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -544,8 +569,8 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object textsMeasure(@javax.annotation.Nonnull TextsMeasureRequest textsMeasureRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = textsMeasureWithHttpInfo(textsMeasureRequest);
+    public Object textsMeasure(@javax.annotation.Nonnull TextsMeasureRequest textsMeasureRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = textsMeasureWithHttpInfo(textsMeasureRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -553,6 +578,7 @@ public class TextsApi {
      * How many SMS segments a message takes, before anything is saved.
      * 
      * @param textsMeasureRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -563,8 +589,8 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> textsMeasureWithHttpInfo(@javax.annotation.Nonnull TextsMeasureRequest textsMeasureRequest) throws ApiException {
-        okhttp3.Call localVarCall = textsMeasureValidateBeforeCall(textsMeasureRequest, null);
+    public ApiResponse<Object> textsMeasureWithHttpInfo(@javax.annotation.Nonnull TextsMeasureRequest textsMeasureRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = textsMeasureValidateBeforeCall(textsMeasureRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -573,6 +599,7 @@ public class TextsApi {
      * How many SMS segments a message takes, before anything is saved. (asynchronously)
      * 
      * @param textsMeasureRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -584,9 +611,9 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call textsMeasureAsync(@javax.annotation.Nonnull TextsMeasureRequest textsMeasureRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call textsMeasureAsync(@javax.annotation.Nonnull TextsMeasureRequest textsMeasureRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = textsMeasureValidateBeforeCall(textsMeasureRequest, _callback);
+        okhttp3.Call localVarCall = textsMeasureValidateBeforeCall(textsMeasureRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -594,6 +621,7 @@ public class TextsApi {
     /**
      * Build call for textsSend
      * @param textId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -605,7 +633,7 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call textsSendCall(@javax.annotation.Nonnull String textId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call textsSendCall(@javax.annotation.Nonnull String textId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -646,18 +674,23 @@ public class TextsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call textsSendValidateBeforeCall(@javax.annotation.Nonnull String textId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call textsSendValidateBeforeCall(@javax.annotation.Nonnull String textId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'textId' is set
         if (textId == null) {
             throw new ApiException("Missing the required parameter 'textId' when calling textsSend(Async)");
         }
 
-        return textsSendCall(textId, _callback);
+        return textsSendCall(textId, idempotencyKey, _callback);
 
     }
 
@@ -665,6 +698,7 @@ public class TextsApi {
      * Send a drafted text broadcast through Hermetica.
      * 
      * @param textId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -675,8 +709,8 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object textsSend(@javax.annotation.Nonnull String textId) throws ApiException {
-        ApiResponse<Object> localVarResp = textsSendWithHttpInfo(textId);
+    public Object textsSend(@javax.annotation.Nonnull String textId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = textsSendWithHttpInfo(textId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -684,6 +718,7 @@ public class TextsApi {
      * Send a drafted text broadcast through Hermetica.
      * 
      * @param textId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -694,8 +729,8 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> textsSendWithHttpInfo(@javax.annotation.Nonnull String textId) throws ApiException {
-        okhttp3.Call localVarCall = textsSendValidateBeforeCall(textId, null);
+    public ApiResponse<Object> textsSendWithHttpInfo(@javax.annotation.Nonnull String textId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = textsSendValidateBeforeCall(textId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -704,6 +739,7 @@ public class TextsApi {
      * Send a drafted text broadcast through Hermetica. (asynchronously)
      * 
      * @param textId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -715,9 +751,9 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call textsSendAsync(@javax.annotation.Nonnull String textId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call textsSendAsync(@javax.annotation.Nonnull String textId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = textsSendValidateBeforeCall(textId, _callback);
+        okhttp3.Call localVarCall = textsSendValidateBeforeCall(textId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -725,6 +761,7 @@ public class TextsApi {
     /**
      * Build call for textsSubscribersCreate
      * @param textsSubscribersCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -736,7 +773,7 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call textsSubscribersCreateCall(@javax.annotation.Nonnull TextsSubscribersCreateRequest textsSubscribersCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call textsSubscribersCreateCall(@javax.annotation.Nonnull TextsSubscribersCreateRequest textsSubscribersCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -777,18 +814,23 @@ public class TextsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call textsSubscribersCreateValidateBeforeCall(@javax.annotation.Nonnull TextsSubscribersCreateRequest textsSubscribersCreateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call textsSubscribersCreateValidateBeforeCall(@javax.annotation.Nonnull TextsSubscribersCreateRequest textsSubscribersCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'textsSubscribersCreateRequest' is set
         if (textsSubscribersCreateRequest == null) {
             throw new ApiException("Missing the required parameter 'textsSubscribersCreateRequest' when calling textsSubscribersCreate(Async)");
         }
 
-        return textsSubscribersCreateCall(textsSubscribersCreateRequest, _callback);
+        return textsSubscribersCreateCall(textsSubscribersCreateRequest, idempotencyKey, _callback);
 
     }
 
@@ -796,6 +838,7 @@ public class TextsApi {
      * Add a phone number to the text list, recording the consent wording the person agreed to.
      * 
      * @param textsSubscribersCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -806,8 +849,8 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object textsSubscribersCreate(@javax.annotation.Nonnull TextsSubscribersCreateRequest textsSubscribersCreateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = textsSubscribersCreateWithHttpInfo(textsSubscribersCreateRequest);
+    public Object textsSubscribersCreate(@javax.annotation.Nonnull TextsSubscribersCreateRequest textsSubscribersCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = textsSubscribersCreateWithHttpInfo(textsSubscribersCreateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -815,6 +858,7 @@ public class TextsApi {
      * Add a phone number to the text list, recording the consent wording the person agreed to.
      * 
      * @param textsSubscribersCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -825,8 +869,8 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> textsSubscribersCreateWithHttpInfo(@javax.annotation.Nonnull TextsSubscribersCreateRequest textsSubscribersCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = textsSubscribersCreateValidateBeforeCall(textsSubscribersCreateRequest, null);
+    public ApiResponse<Object> textsSubscribersCreateWithHttpInfo(@javax.annotation.Nonnull TextsSubscribersCreateRequest textsSubscribersCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = textsSubscribersCreateValidateBeforeCall(textsSubscribersCreateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -835,6 +879,7 @@ public class TextsApi {
      * Add a phone number to the text list, recording the consent wording the person agreed to. (asynchronously)
      * 
      * @param textsSubscribersCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -846,9 +891,9 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call textsSubscribersCreateAsync(@javax.annotation.Nonnull TextsSubscribersCreateRequest textsSubscribersCreateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call textsSubscribersCreateAsync(@javax.annotation.Nonnull TextsSubscribersCreateRequest textsSubscribersCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = textsSubscribersCreateValidateBeforeCall(textsSubscribersCreateRequest, _callback);
+        okhttp3.Call localVarCall = textsSubscribersCreateValidateBeforeCall(textsSubscribersCreateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -977,6 +1022,7 @@ public class TextsApi {
     /**
      * Build call for textsSubscribersOptOut
      * @param textsSubscribersOptOutRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -988,7 +1034,7 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call textsSubscribersOptOutCall(@javax.annotation.Nonnull TextsSubscribersOptOutRequest textsSubscribersOptOutRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call textsSubscribersOptOutCall(@javax.annotation.Nonnull TextsSubscribersOptOutRequest textsSubscribersOptOutRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1029,18 +1075,23 @@ public class TextsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call textsSubscribersOptOutValidateBeforeCall(@javax.annotation.Nonnull TextsSubscribersOptOutRequest textsSubscribersOptOutRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call textsSubscribersOptOutValidateBeforeCall(@javax.annotation.Nonnull TextsSubscribersOptOutRequest textsSubscribersOptOutRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'textsSubscribersOptOutRequest' is set
         if (textsSubscribersOptOutRequest == null) {
             throw new ApiException("Missing the required parameter 'textsSubscribersOptOutRequest' when calling textsSubscribersOptOut(Async)");
         }
 
-        return textsSubscribersOptOutCall(textsSubscribersOptOutRequest, _callback);
+        return textsSubscribersOptOutCall(textsSubscribersOptOutRequest, idempotencyKey, _callback);
 
     }
 
@@ -1048,6 +1099,7 @@ public class TextsApi {
      * Stop texting a number. Idempotent; the consent record is kept.
      * 
      * @param textsSubscribersOptOutRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1058,8 +1110,8 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object textsSubscribersOptOut(@javax.annotation.Nonnull TextsSubscribersOptOutRequest textsSubscribersOptOutRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = textsSubscribersOptOutWithHttpInfo(textsSubscribersOptOutRequest);
+    public Object textsSubscribersOptOut(@javax.annotation.Nonnull TextsSubscribersOptOutRequest textsSubscribersOptOutRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = textsSubscribersOptOutWithHttpInfo(textsSubscribersOptOutRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -1067,6 +1119,7 @@ public class TextsApi {
      * Stop texting a number. Idempotent; the consent record is kept.
      * 
      * @param textsSubscribersOptOutRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1077,8 +1130,8 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> textsSubscribersOptOutWithHttpInfo(@javax.annotation.Nonnull TextsSubscribersOptOutRequest textsSubscribersOptOutRequest) throws ApiException {
-        okhttp3.Call localVarCall = textsSubscribersOptOutValidateBeforeCall(textsSubscribersOptOutRequest, null);
+    public ApiResponse<Object> textsSubscribersOptOutWithHttpInfo(@javax.annotation.Nonnull TextsSubscribersOptOutRequest textsSubscribersOptOutRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = textsSubscribersOptOutValidateBeforeCall(textsSubscribersOptOutRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1087,6 +1140,7 @@ public class TextsApi {
      * Stop texting a number. Idempotent; the consent record is kept. (asynchronously)
      * 
      * @param textsSubscribersOptOutRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1098,9 +1152,9 @@ public class TextsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call textsSubscribersOptOutAsync(@javax.annotation.Nonnull TextsSubscribersOptOutRequest textsSubscribersOptOutRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call textsSubscribersOptOutAsync(@javax.annotation.Nonnull TextsSubscribersOptOutRequest textsSubscribersOptOutRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = textsSubscribersOptOutValidateBeforeCall(textsSubscribersOptOutRequest, _callback);
+        okhttp3.Call localVarCall = textsSubscribersOptOutValidateBeforeCall(textsSubscribersOptOutRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

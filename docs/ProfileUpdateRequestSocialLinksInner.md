@@ -31,6 +31,7 @@
 | PINTEREST | &quot;PINTEREST&quot; |
 | REDDIT | &quot;REDDIT&quot; |
 | TUMBLR | &quot;TUMBLR&quot; |
+| DAILYMOTION | &quot;DAILYMOTION&quot; |
 | BLUESKY | &quot;BLUESKY&quot; |
 | MASTODON | &quot;MASTODON&quot; |
 | WHATSAPP | &quot;WHATSAPP&quot; |
@@ -53,6 +54,12 @@
 | SHOPIFY | &quot;SHOPIFY&quot; |
 | AMAZON | &quot;AMAZON&quot; |
 | KICKSTARTER | &quot;KICKSTARTER&quot; |
+| EBAY | &quot;EBAY&quot; |
+| POSHMARK | &quot;POSHMARK&quot; |
+| MERCARI | &quot;MERCARI&quot; |
+| DEPOP | &quot;DEPOP&quot; |
+| GRAILED | &quot;GRAILED&quot; |
+| VINTED | &quot;VINTED&quot; |
 | VIMEO | &quot;VIMEO&quot; |
 | RUMBLE | &quot;RUMBLE&quot; |
 | KICK | &quot;KICK&quot; |
@@ -65,6 +72,12 @@
 | IMDB | &quot;IMDB&quot; |
 | CAMEO | &quot;CAMEO&quot; |
 | CALENDLY | &quot;CALENDLY&quot; |
+| WHOP | &quot;WHOP&quot; |
+| APP_STORE | &quot;APP_STORE&quot; |
+| GOOGLE_PLAY | &quot;GOOGLE_PLAY&quot; |
+| CHROME_EXTENSION | &quot;CHROME_EXTENSION&quot; |
+| EDGE_ADDON | &quot;EDGE_ADDON&quot; |
+| FIREFOX_ADDON | &quot;FIREFOX_ADDON&quot; |
 | EMAIL | &quot;EMAIL&quot; |
 | PHONE | &quot;PHONE&quot; |
 | WEBSITE | &quot;WEBSITE&quot; |

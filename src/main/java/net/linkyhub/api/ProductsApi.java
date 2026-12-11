@@ -220,6 +220,7 @@ public class ProductsApi {
     /**
      * Build call for productsDelete
      * @param productId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -231,7 +232,7 @@ public class ProductsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call productsDeleteCall(@javax.annotation.Nonnull String productId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call productsDeleteCall(@javax.annotation.Nonnull String productId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -272,18 +273,23 @@ public class ProductsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call productsDeleteValidateBeforeCall(@javax.annotation.Nonnull String productId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call productsDeleteValidateBeforeCall(@javax.annotation.Nonnull String productId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'productId' is set
         if (productId == null) {
             throw new ApiException("Missing the required parameter 'productId' when calling productsDelete(Async)");
         }
 
-        return productsDeleteCall(productId, _callback);
+        return productsDeleteCall(productId, idempotencyKey, _callback);
 
     }
 
@@ -291,6 +297,7 @@ public class ProductsApi {
      * Delete a product that has never sold, and its block. Sold products can only be deactivated.
      * 
      * @param productId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -301,8 +308,8 @@ public class ProductsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object productsDelete(@javax.annotation.Nonnull String productId) throws ApiException {
-        ApiResponse<Object> localVarResp = productsDeleteWithHttpInfo(productId);
+    public Object productsDelete(@javax.annotation.Nonnull String productId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = productsDeleteWithHttpInfo(productId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -310,6 +317,7 @@ public class ProductsApi {
      * Delete a product that has never sold, and its block. Sold products can only be deactivated.
      * 
      * @param productId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -320,8 +328,8 @@ public class ProductsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> productsDeleteWithHttpInfo(@javax.annotation.Nonnull String productId) throws ApiException {
-        okhttp3.Call localVarCall = productsDeleteValidateBeforeCall(productId, null);
+    public ApiResponse<Object> productsDeleteWithHttpInfo(@javax.annotation.Nonnull String productId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = productsDeleteValidateBeforeCall(productId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -330,6 +338,7 @@ public class ProductsApi {
      * Delete a product that has never sold, and its block. Sold products can only be deactivated. (asynchronously)
      * 
      * @param productId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -341,9 +350,9 @@ public class ProductsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call productsDeleteAsync(@javax.annotation.Nonnull String productId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call productsDeleteAsync(@javax.annotation.Nonnull String productId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = productsDeleteValidateBeforeCall(productId, _callback);
+        okhttp3.Call localVarCall = productsDeleteValidateBeforeCall(productId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -352,6 +361,7 @@ public class ProductsApi {
      * Build call for productsFilesAdd
      * @param productId  (required)
      * @param _file  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -363,7 +373,7 @@ public class ProductsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call productsFilesAddCall(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull String _file, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call productsFilesAddCall(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull String _file, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -409,12 +419,17 @@ public class ProductsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call productsFilesAddValidateBeforeCall(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull String _file, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call productsFilesAddValidateBeforeCall(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull String _file, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'productId' is set
         if (productId == null) {
             throw new ApiException("Missing the required parameter 'productId' when calling productsFilesAdd(Async)");
@@ -425,7 +440,7 @@ public class ProductsApi {
             throw new ApiException("Missing the required parameter '_file' when calling productsFilesAdd(Async)");
         }
 
-        return productsFilesAddCall(productId, _file, _callback);
+        return productsFilesAddCall(productId, _file, idempotencyKey, _callback);
 
     }
 
@@ -434,6 +449,7 @@ public class ProductsApi {
      * 
      * @param productId  (required)
      * @param _file  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -444,8 +460,8 @@ public class ProductsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object productsFilesAdd(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull String _file) throws ApiException {
-        ApiResponse<Object> localVarResp = productsFilesAddWithHttpInfo(productId, _file);
+    public Object productsFilesAdd(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull String _file, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = productsFilesAddWithHttpInfo(productId, _file, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -454,6 +470,7 @@ public class ProductsApi {
      * 
      * @param productId  (required)
      * @param _file  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -464,8 +481,8 @@ public class ProductsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> productsFilesAddWithHttpInfo(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull String _file) throws ApiException {
-        okhttp3.Call localVarCall = productsFilesAddValidateBeforeCall(productId, _file, null);
+    public ApiResponse<Object> productsFilesAddWithHttpInfo(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull String _file, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = productsFilesAddValidateBeforeCall(productId, _file, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -475,6 +492,7 @@ public class ProductsApi {
      * 
      * @param productId  (required)
      * @param _file  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -486,9 +504,9 @@ public class ProductsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call productsFilesAddAsync(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull String _file, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call productsFilesAddAsync(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull String _file, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = productsFilesAddValidateBeforeCall(productId, _file, _callback);
+        okhttp3.Call localVarCall = productsFilesAddValidateBeforeCall(productId, _file, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -497,6 +515,7 @@ public class ProductsApi {
      * Build call for productsFilesDelete
      * @param productId  (required)
      * @param assetId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -508,7 +527,7 @@ public class ProductsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call productsFilesDeleteCall(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull String assetId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call productsFilesDeleteCall(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull String assetId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -550,12 +569,17 @@ public class ProductsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call productsFilesDeleteValidateBeforeCall(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull String assetId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call productsFilesDeleteValidateBeforeCall(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull String assetId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'productId' is set
         if (productId == null) {
             throw new ApiException("Missing the required parameter 'productId' when calling productsFilesDelete(Async)");
@@ -566,7 +590,7 @@ public class ProductsApi {
             throw new ApiException("Missing the required parameter 'assetId' when calling productsFilesDelete(Async)");
         }
 
-        return productsFilesDeleteCall(productId, assetId, _callback);
+        return productsFilesDeleteCall(productId, assetId, idempotencyKey, _callback);
 
     }
 
@@ -575,6 +599,7 @@ public class ProductsApi {
      * 
      * @param productId  (required)
      * @param assetId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -585,8 +610,8 @@ public class ProductsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object productsFilesDelete(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull String assetId) throws ApiException {
-        ApiResponse<Object> localVarResp = productsFilesDeleteWithHttpInfo(productId, assetId);
+    public Object productsFilesDelete(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull String assetId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = productsFilesDeleteWithHttpInfo(productId, assetId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -595,6 +620,7 @@ public class ProductsApi {
      * 
      * @param productId  (required)
      * @param assetId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -605,8 +631,8 @@ public class ProductsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> productsFilesDeleteWithHttpInfo(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull String assetId) throws ApiException {
-        okhttp3.Call localVarCall = productsFilesDeleteValidateBeforeCall(productId, assetId, null);
+    public ApiResponse<Object> productsFilesDeleteWithHttpInfo(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull String assetId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = productsFilesDeleteValidateBeforeCall(productId, assetId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -616,6 +642,7 @@ public class ProductsApi {
      * 
      * @param productId  (required)
      * @param assetId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -627,9 +654,9 @@ public class ProductsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call productsFilesDeleteAsync(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull String assetId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call productsFilesDeleteAsync(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull String assetId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = productsFilesDeleteValidateBeforeCall(productId, assetId, _callback);
+        okhttp3.Call localVarCall = productsFilesDeleteValidateBeforeCall(productId, assetId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -921,6 +948,7 @@ public class ProductsApi {
     /**
      * Build call for productsMakeCourse
      * @param productId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -932,7 +960,7 @@ public class ProductsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call productsMakeCourseCall(@javax.annotation.Nonnull String productId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call productsMakeCourseCall(@javax.annotation.Nonnull String productId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -973,18 +1001,23 @@ public class ProductsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call productsMakeCourseValidateBeforeCall(@javax.annotation.Nonnull String productId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call productsMakeCourseValidateBeforeCall(@javax.annotation.Nonnull String productId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'productId' is set
         if (productId == null) {
             throw new ApiException("Missing the required parameter 'productId' when calling productsMakeCourse(Async)");
         }
 
-        return productsMakeCourseCall(productId, _callback);
+        return productsMakeCourseCall(productId, idempotencyKey, _callback);
 
     }
 
@@ -992,6 +1025,7 @@ public class ProductsApi {
      * Turn a product into a course, so buyers get its lessons.
      * 
      * @param productId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1002,8 +1036,8 @@ public class ProductsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object productsMakeCourse(@javax.annotation.Nonnull String productId) throws ApiException {
-        ApiResponse<Object> localVarResp = productsMakeCourseWithHttpInfo(productId);
+    public Object productsMakeCourse(@javax.annotation.Nonnull String productId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = productsMakeCourseWithHttpInfo(productId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -1011,6 +1045,7 @@ public class ProductsApi {
      * Turn a product into a course, so buyers get its lessons.
      * 
      * @param productId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1021,8 +1056,8 @@ public class ProductsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> productsMakeCourseWithHttpInfo(@javax.annotation.Nonnull String productId) throws ApiException {
-        okhttp3.Call localVarCall = productsMakeCourseValidateBeforeCall(productId, null);
+    public ApiResponse<Object> productsMakeCourseWithHttpInfo(@javax.annotation.Nonnull String productId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = productsMakeCourseValidateBeforeCall(productId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1031,6 +1066,7 @@ public class ProductsApi {
      * Turn a product into a course, so buyers get its lessons. (asynchronously)
      * 
      * @param productId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1042,9 +1078,9 @@ public class ProductsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call productsMakeCourseAsync(@javax.annotation.Nonnull String productId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call productsMakeCourseAsync(@javax.annotation.Nonnull String productId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = productsMakeCourseValidateBeforeCall(productId, _callback);
+        okhttp3.Call localVarCall = productsMakeCourseValidateBeforeCall(productId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1053,6 +1089,7 @@ public class ProductsApi {
      * Build call for productsUpdate
      * @param productId  (required)
      * @param productsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1064,7 +1101,7 @@ public class ProductsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call productsUpdateCall(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull ProductsUpdateRequest productsUpdateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call productsUpdateCall(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull ProductsUpdateRequest productsUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1106,12 +1143,17 @@ public class ProductsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call productsUpdateValidateBeforeCall(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull ProductsUpdateRequest productsUpdateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call productsUpdateValidateBeforeCall(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull ProductsUpdateRequest productsUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'productId' is set
         if (productId == null) {
             throw new ApiException("Missing the required parameter 'productId' when calling productsUpdate(Async)");
@@ -1122,7 +1164,7 @@ public class ProductsApi {
             throw new ApiException("Missing the required parameter 'productsUpdateRequest' when calling productsUpdate(Async)");
         }
 
-        return productsUpdateCall(productId, productsUpdateRequest, _callback);
+        return productsUpdateCall(productId, productsUpdateRequest, idempotencyKey, _callback);
 
     }
 
@@ -1131,6 +1173,7 @@ public class ProductsApi {
      * 
      * @param productId  (required)
      * @param productsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ProductsList200ResponseDataInner
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1141,8 +1184,8 @@ public class ProductsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ProductsList200ResponseDataInner productsUpdate(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull ProductsUpdateRequest productsUpdateRequest) throws ApiException {
-        ApiResponse<ProductsList200ResponseDataInner> localVarResp = productsUpdateWithHttpInfo(productId, productsUpdateRequest);
+    public ProductsList200ResponseDataInner productsUpdate(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull ProductsUpdateRequest productsUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<ProductsList200ResponseDataInner> localVarResp = productsUpdateWithHttpInfo(productId, productsUpdateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -1151,6 +1194,7 @@ public class ProductsApi {
      * 
      * @param productId  (required)
      * @param productsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;ProductsList200ResponseDataInner&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1161,8 +1205,8 @@ public class ProductsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<ProductsList200ResponseDataInner> productsUpdateWithHttpInfo(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull ProductsUpdateRequest productsUpdateRequest) throws ApiException {
-        okhttp3.Call localVarCall = productsUpdateValidateBeforeCall(productId, productsUpdateRequest, null);
+    public ApiResponse<ProductsList200ResponseDataInner> productsUpdateWithHttpInfo(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull ProductsUpdateRequest productsUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = productsUpdateValidateBeforeCall(productId, productsUpdateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<ProductsList200ResponseDataInner>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1172,6 +1216,7 @@ public class ProductsApi {
      * 
      * @param productId  (required)
      * @param productsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1183,9 +1228,9 @@ public class ProductsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call productsUpdateAsync(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull ProductsUpdateRequest productsUpdateRequest, final ApiCallback<ProductsList200ResponseDataInner> _callback) throws ApiException {
+    public okhttp3.Call productsUpdateAsync(@javax.annotation.Nonnull String productId, @javax.annotation.Nonnull ProductsUpdateRequest productsUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<ProductsList200ResponseDataInner> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = productsUpdateValidateBeforeCall(productId, productsUpdateRequest, _callback);
+        okhttp3.Call localVarCall = productsUpdateValidateBeforeCall(productId, productsUpdateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<ProductsList200ResponseDataInner>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

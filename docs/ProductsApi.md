@@ -88,7 +88,7 @@ public class Example {
 
 <a id="productsDelete"></a>
 # **productsDelete**
-> Object productsDelete(productId)
+> Object productsDelete(productId, idempotencyKey)
 
 Delete a product that has never sold, and its block. Sold products can only be deactivated.
 
@@ -117,8 +117,9 @@ public class Example {
 
     ProductsApi apiInstance = new ProductsApi(defaultClient);
     String productId = "productId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.productsDelete(productId);
+      Object result = apiInstance.productsDelete(productId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductsApi#productsDelete");
@@ -136,6 +137,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **productId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -158,7 +160,7 @@ public class Example {
 
 <a id="productsFilesAdd"></a>
 # **productsFilesAdd**
-> Object productsFilesAdd(productId, _file)
+> Object productsFilesAdd(productId, _file, idempotencyKey)
 
 Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;).
 
@@ -188,8 +190,9 @@ public class Example {
     ProductsApi apiInstance = new ProductsApi(defaultClient);
     String productId = "productId_example"; // String | 
     String _file = "_file_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.productsFilesAdd(productId, _file);
+      Object result = apiInstance.productsFilesAdd(productId, _file, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductsApi#productsFilesAdd");
@@ -208,6 +211,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **productId** | **String**|  | |
 | **_file** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -230,7 +234,7 @@ public class Example {
 
 <a id="productsFilesDelete"></a>
 # **productsFilesDelete**
-> Object productsFilesDelete(productId, assetId)
+> Object productsFilesDelete(productId, assetId, idempotencyKey)
 
 Remove a delivered file. Buyers who already downloaded it keep their copy.
 
@@ -260,8 +264,9 @@ public class Example {
     ProductsApi apiInstance = new ProductsApi(defaultClient);
     String productId = "productId_example"; // String | 
     String assetId = "assetId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.productsFilesDelete(productId, assetId);
+      Object result = apiInstance.productsFilesDelete(productId, assetId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductsApi#productsFilesDelete");
@@ -280,6 +285,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **productId** | **String**|  | |
 | **assetId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -448,7 +454,7 @@ public class Example {
 
 <a id="productsMakeCourse"></a>
 # **productsMakeCourse**
-> Object productsMakeCourse(productId)
+> Object productsMakeCourse(productId, idempotencyKey)
 
 Turn a product into a course, so buyers get its lessons.
 
@@ -477,8 +483,9 @@ public class Example {
 
     ProductsApi apiInstance = new ProductsApi(defaultClient);
     String productId = "productId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.productsMakeCourse(productId);
+      Object result = apiInstance.productsMakeCourse(productId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductsApi#productsMakeCourse");
@@ -496,6 +503,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **productId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -518,7 +526,7 @@ public class Example {
 
 <a id="productsUpdate"></a>
 # **productsUpdate**
-> ProductsList200ResponseDataInner productsUpdate(productId, productsUpdateRequest)
+> ProductsList200ResponseDataInner productsUpdate(productId, productsUpdateRequest, idempotencyKey)
 
 Change a product. Only the fields sent change; images replace the whole gallery.
 
@@ -548,8 +556,9 @@ public class Example {
     ProductsApi apiInstance = new ProductsApi(defaultClient);
     String productId = "productId_example"; // String | 
     ProductsUpdateRequest productsUpdateRequest = new ProductsUpdateRequest(); // ProductsUpdateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      ProductsList200ResponseDataInner result = apiInstance.productsUpdate(productId, productsUpdateRequest);
+      ProductsList200ResponseDataInner result = apiInstance.productsUpdate(productId, productsUpdateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductsApi#productsUpdate");
@@ -568,6 +577,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **productId** | **String**|  | |
 | **productsUpdateRequest** | [**ProductsUpdateRequest**](ProductsUpdateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

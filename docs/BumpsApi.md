@@ -12,7 +12,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="bumpsCreate"></a>
 # **bumpsCreate**
-> Object bumpsCreate(bumpsCreateRequest)
+> Object bumpsCreate(bumpsCreateRequest, idempotencyKey)
 
 Offer one of the creator’s products as a checkout add-on.
 
@@ -41,8 +41,9 @@ public class Example {
 
     BumpsApi apiInstance = new BumpsApi(defaultClient);
     BumpsCreateRequest bumpsCreateRequest = new BumpsCreateRequest(); // BumpsCreateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.bumpsCreate(bumpsCreateRequest);
+      Object result = apiInstance.bumpsCreate(bumpsCreateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BumpsApi#bumpsCreate");
@@ -60,6 +61,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **bumpsCreateRequest** | [**BumpsCreateRequest**](BumpsCreateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -82,7 +84,7 @@ public class Example {
 
 <a id="bumpsDelete"></a>
 # **bumpsDelete**
-> Object bumpsDelete(bumpId)
+> Object bumpsDelete(bumpId, idempotencyKey)
 
 Delete an order bump.
 
@@ -111,8 +113,9 @@ public class Example {
 
     BumpsApi apiInstance = new BumpsApi(defaultClient);
     String bumpId = "bumpId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.bumpsDelete(bumpId);
+      Object result = apiInstance.bumpsDelete(bumpId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BumpsApi#bumpsDelete");
@@ -130,6 +133,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **bumpId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -218,7 +222,7 @@ This endpoint does not need any parameter.
 
 <a id="bumpsUpdate"></a>
 # **bumpsUpdate**
-> Object bumpsUpdate(bumpId, discountsUpdateRequest)
+> Object bumpsUpdate(bumpId, discountsUpdateRequest, idempotencyKey)
 
 Switch an order bump on or off.
 
@@ -248,8 +252,9 @@ public class Example {
     BumpsApi apiInstance = new BumpsApi(defaultClient);
     String bumpId = "bumpId_example"; // String | 
     DiscountsUpdateRequest discountsUpdateRequest = new DiscountsUpdateRequest(); // DiscountsUpdateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.bumpsUpdate(bumpId, discountsUpdateRequest);
+      Object result = apiInstance.bumpsUpdate(bumpId, discountsUpdateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BumpsApi#bumpsUpdate");
@@ -268,6 +273,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **bumpId** | **String**|  | |
 | **discountsUpdateRequest** | [**DiscountsUpdateRequest**](DiscountsUpdateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

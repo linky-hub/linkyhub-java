@@ -16,7 +16,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="eventsCancel"></a>
 # **eventsCancel**
-> Object eventsCancel(eventId)
+> Object eventsCancel(eventId, idempotencyKey)
 
 Mark an event cancelled. Use this instead of delete once people have registered.
 
@@ -45,8 +45,9 @@ public class Example {
 
     EventsApi apiInstance = new EventsApi(defaultClient);
     String eventId = "eventId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.eventsCancel(eventId);
+      Object result = apiInstance.eventsCancel(eventId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling EventsApi#eventsCancel");
@@ -64,6 +65,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **eventId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -86,7 +88,7 @@ public class Example {
 
 <a id="eventsCreate"></a>
 # **eventsCreate**
-> Object eventsCreate(eventsCreateRequest)
+> Object eventsCreate(eventsCreateRequest, idempotencyKey)
 
 Create an event. Drafts are private until published.
 
@@ -115,8 +117,9 @@ public class Example {
 
     EventsApi apiInstance = new EventsApi(defaultClient);
     EventsCreateRequest eventsCreateRequest = new EventsCreateRequest(); // EventsCreateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.eventsCreate(eventsCreateRequest);
+      Object result = apiInstance.eventsCreate(eventsCreateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling EventsApi#eventsCreate");
@@ -134,6 +137,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **eventsCreateRequest** | [**EventsCreateRequest**](EventsCreateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -156,7 +160,7 @@ public class Example {
 
 <a id="eventsDelete"></a>
 # **eventsDelete**
-> Object eventsDelete(eventId)
+> Object eventsDelete(eventId, idempotencyKey)
 
 Delete an event.
 
@@ -185,8 +189,9 @@ public class Example {
 
     EventsApi apiInstance = new EventsApi(defaultClient);
     String eventId = "eventId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.eventsDelete(eventId);
+      Object result = apiInstance.eventsDelete(eventId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling EventsApi#eventsDelete");
@@ -204,6 +209,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **eventId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -432,7 +438,7 @@ public class Example {
 
 <a id="eventsStatus"></a>
 # **eventsStatus**
-> Object eventsStatus(eventId, eventsStatusRequest)
+> Object eventsStatus(eventId, eventsStatusRequest, idempotencyKey)
 
 Publish, go live, end or cancel an event, without resending its details.
 
@@ -462,8 +468,9 @@ public class Example {
     EventsApi apiInstance = new EventsApi(defaultClient);
     String eventId = "eventId_example"; // String | 
     EventsStatusRequest eventsStatusRequest = new EventsStatusRequest(); // EventsStatusRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.eventsStatus(eventId, eventsStatusRequest);
+      Object result = apiInstance.eventsStatus(eventId, eventsStatusRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling EventsApi#eventsStatus");
@@ -482,6 +489,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **eventId** | **String**|  | |
 | **eventsStatusRequest** | [**EventsStatusRequest**](EventsStatusRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -504,7 +512,7 @@ public class Example {
 
 <a id="eventsUpdate"></a>
 # **eventsUpdate**
-> Object eventsUpdate(eventId, eventsCreateRequest)
+> Object eventsUpdate(eventId, eventsCreateRequest, idempotencyKey)
 
 Replace an event’s details. Registrants see the change immediately.
 
@@ -534,8 +542,9 @@ public class Example {
     EventsApi apiInstance = new EventsApi(defaultClient);
     String eventId = "eventId_example"; // String | 
     EventsCreateRequest eventsCreateRequest = new EventsCreateRequest(); // EventsCreateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.eventsUpdate(eventId, eventsCreateRequest);
+      Object result = apiInstance.eventsUpdate(eventId, eventsCreateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling EventsApi#eventsUpdate");
@@ -554,6 +563,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **eventId** | **String**|  | |
 | **eventsCreateRequest** | [**EventsCreateRequest**](EventsCreateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

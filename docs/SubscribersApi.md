@@ -11,7 +11,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="subscribersDelete"></a>
 # **subscribersDelete**
-> Object subscribersDelete(subscriberId)
+> Object subscribersDelete(subscriberId, idempotencyKey)
 
 Remove someone from the email list.
 
@@ -40,8 +40,9 @@ public class Example {
 
     SubscribersApi apiInstance = new SubscribersApi(defaultClient);
     String subscriberId = "subscriberId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.subscribersDelete(subscriberId);
+      Object result = apiInstance.subscribersDelete(subscriberId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SubscribersApi#subscribersDelete");
@@ -59,6 +60,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **subscriberId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

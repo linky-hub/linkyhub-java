@@ -15,7 +15,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="ordersFulfil"></a>
 # **ordersFulfil**
-> Object ordersFulfil(orderId, ordersFulfilRequest)
+> Object ordersFulfil(orderId, ordersFulfilRequest, idempotencyKey)
 
 Mark a paid order fulfilled (shipped), with optional tracking. Calling it again replaces the tracking.
 
@@ -45,8 +45,9 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String orderId = "orderId_example"; // String | 
     OrdersFulfilRequest ordersFulfilRequest = new OrdersFulfilRequest(); // OrdersFulfilRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.ordersFulfil(orderId, ordersFulfilRequest);
+      Object result = apiInstance.ordersFulfil(orderId, ordersFulfilRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#ordersFulfil");
@@ -65,6 +66,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **orderId** | **String**|  | |
 | **ordersFulfilRequest** | [**OrdersFulfilRequest**](OrdersFulfilRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -157,7 +159,7 @@ public class Example {
 
 <a id="ordersGrantDownloads"></a>
 # **ordersGrantDownloads**
-> Object ordersGrantDownloads(orderId, ordersGrantDownloadsRequest)
+> Object ordersGrantDownloads(orderId, ordersGrantDownloadsRequest, idempotencyKey)
 
 Give a buyer more downloads and a fresh 30-day window.
 
@@ -187,8 +189,9 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String orderId = "orderId_example"; // String | 
     OrdersGrantDownloadsRequest ordersGrantDownloadsRequest = new OrdersGrantDownloadsRequest(); // OrdersGrantDownloadsRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.ordersGrantDownloads(orderId, ordersGrantDownloadsRequest);
+      Object result = apiInstance.ordersGrantDownloads(orderId, ordersGrantDownloadsRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#ordersGrantDownloads");
@@ -207,6 +210,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **orderId** | **String**|  | |
 | **ordersGrantDownloadsRequest** | [**OrdersGrantDownloadsRequest**](OrdersGrantDownloadsRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -453,7 +457,7 @@ public class Example {
 
 <a id="ordersResendReceipt"></a>
 # **ordersResendReceipt**
-> Object ordersResendReceipt(orderId)
+> Object ordersResendReceipt(orderId, idempotencyKey)
 
 Email the buyer their receipt again.
 
@@ -482,8 +486,9 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String orderId = "orderId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.ordersResendReceipt(orderId);
+      Object result = apiInstance.ordersResendReceipt(orderId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#ordersResendReceipt");
@@ -501,6 +506,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **orderId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

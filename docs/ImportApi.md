@@ -10,7 +10,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="importApply"></a>
 # **importApply**
-> Object importApply(importApplyRequest)
+> Object importApply(importApplyRequest, idempotencyKey)
 
 Add reviewed links to the page as link blocks; replaceExisting first deletes every link block.
 
@@ -39,8 +39,9 @@ public class Example {
 
     ImportApi apiInstance = new ImportApi(defaultClient);
     ImportApplyRequest importApplyRequest = new ImportApplyRequest(); // ImportApplyRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.importApply(importApplyRequest);
+      Object result = apiInstance.importApply(importApplyRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ImportApi#importApply");
@@ -58,6 +59,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **importApplyRequest** | [**ImportApplyRequest**](ImportApplyRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -80,7 +82,7 @@ public class Example {
 
 <a id="importPreview"></a>
 # **importPreview**
-> Object importPreview(importPreviewRequest)
+> Object importPreview(importPreviewRequest, idempotencyKey)
 
 Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
 
@@ -109,8 +111,9 @@ public class Example {
 
     ImportApi apiInstance = new ImportApi(defaultClient);
     ImportPreviewRequest importPreviewRequest = new ImportPreviewRequest(); // ImportPreviewRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.importPreview(importPreviewRequest);
+      Object result = apiInstance.importPreview(importPreviewRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ImportApi#importPreview");
@@ -128,6 +131,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **importPreviewRequest** | [**ImportPreviewRequest**](ImportPreviewRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

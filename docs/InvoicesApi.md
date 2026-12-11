@@ -15,7 +15,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="invoicesCreate"></a>
 # **invoicesCreate**
-> Object invoicesCreate(invoicesCreateRequest)
+> Object invoicesCreate(invoicesCreateRequest, idempotencyKey)
 
 Create a one-line draft invoice.
 
@@ -44,8 +44,9 @@ public class Example {
 
     InvoicesApi apiInstance = new InvoicesApi(defaultClient);
     InvoicesCreateRequest invoicesCreateRequest = new InvoicesCreateRequest(); // InvoicesCreateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.invoicesCreate(invoicesCreateRequest);
+      Object result = apiInstance.invoicesCreate(invoicesCreateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling InvoicesApi#invoicesCreate");
@@ -63,6 +64,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **invoicesCreateRequest** | [**InvoicesCreateRequest**](InvoicesCreateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -85,7 +87,7 @@ public class Example {
 
 <a id="invoicesDelete"></a>
 # **invoicesDelete**
-> Object invoicesDelete(invoiceId)
+> Object invoicesDelete(invoiceId, idempotencyKey)
 
 Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
 
@@ -114,8 +116,9 @@ public class Example {
 
     InvoicesApi apiInstance = new InvoicesApi(defaultClient);
     String invoiceId = "invoiceId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.invoicesDelete(invoiceId);
+      Object result = apiInstance.invoicesDelete(invoiceId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling InvoicesApi#invoicesDelete");
@@ -133,6 +136,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **invoiceId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -291,7 +295,7 @@ This endpoint does not need any parameter.
 
 <a id="invoicesReplace"></a>
 # **invoicesReplace**
-> Object invoicesReplace(invoiceId, invoicesReplaceRequest)
+> Object invoicesReplace(invoiceId, invoicesReplaceRequest, idempotencyKey)
 
 Rewrite a draft or sent invoice: client, lines, tax, notes, due date. Paid and void ones are fixed.
 
@@ -321,8 +325,9 @@ public class Example {
     InvoicesApi apiInstance = new InvoicesApi(defaultClient);
     String invoiceId = "invoiceId_example"; // String | 
     InvoicesReplaceRequest invoicesReplaceRequest = new InvoicesReplaceRequest(); // InvoicesReplaceRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.invoicesReplace(invoiceId, invoicesReplaceRequest);
+      Object result = apiInstance.invoicesReplace(invoiceId, invoicesReplaceRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling InvoicesApi#invoicesReplace");
@@ -341,6 +346,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **invoiceId** | **String**|  | |
 | **invoicesReplaceRequest** | [**InvoicesReplaceRequest**](InvoicesReplaceRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -363,7 +369,7 @@ public class Example {
 
 <a id="invoicesSend"></a>
 # **invoicesSend**
-> Object invoicesSend(invoiceId)
+> Object invoicesSend(invoiceId, idempotencyKey)
 
 Mark an invoice sent and email the client its link.
 
@@ -392,8 +398,9 @@ public class Example {
 
     InvoicesApi apiInstance = new InvoicesApi(defaultClient);
     String invoiceId = "invoiceId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.invoicesSend(invoiceId);
+      Object result = apiInstance.invoicesSend(invoiceId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling InvoicesApi#invoicesSend");
@@ -411,6 +418,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **invoiceId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -433,7 +441,7 @@ public class Example {
 
 <a id="invoicesUpdate"></a>
 # **invoicesUpdate**
-> Object invoicesUpdate(invoiceId, invoicesUpdateRequest)
+> Object invoicesUpdate(invoiceId, invoicesUpdateRequest, idempotencyKey)
 
 Mark an invoice paid or void.
 
@@ -463,8 +471,9 @@ public class Example {
     InvoicesApi apiInstance = new InvoicesApi(defaultClient);
     String invoiceId = "invoiceId_example"; // String | 
     InvoicesUpdateRequest invoicesUpdateRequest = new InvoicesUpdateRequest(); // InvoicesUpdateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.invoicesUpdate(invoiceId, invoicesUpdateRequest);
+      Object result = apiInstance.invoicesUpdate(invoiceId, invoicesUpdateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling InvoicesApi#invoicesUpdate");
@@ -483,6 +492,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **invoiceId** | **String**|  | |
 | **invoicesUpdateRequest** | [**InvoicesUpdateRequest**](InvoicesUpdateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
