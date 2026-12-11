@@ -14,6 +14,7 @@
 |**secondaryColor** | **String** |  |  |
 |**fontFamily** | **String** |  |  |
 |**fontSource** | [**FontSourceEnum**](#FontSourceEnum) |  |  |
+|**typography** | [**PagesThemeRequestThemeTypography**](PagesThemeRequestThemeTypography.md) |  |  [optional] |
 |**layout** | [**LayoutEnum**](#LayoutEnum) |  |  |
 |**buttonStyle** | [**ButtonStyleEnum**](#ButtonStyleEnum) |  |  |
 |**buttonRadius** | **Integer** |  |  |
@@ -21,6 +22,9 @@
 |**backgroundImageUrl** | **URI** |  |  [optional] |
 |**backgroundVideoUrl** | **URI** |  |  [optional] |
 |**backgroundConfig** | **Object** |  |  [optional] |
+|**motion** | [**PagesThemeRequestThemeMotion**](PagesThemeRequestThemeMotion.md) |  |  [optional] |
+|**responsive** | [**PagesThemeRequestThemeResponsive**](PagesThemeRequestThemeResponsive.md) |  |  [optional] |
+|**components** | [**PagesThemeRequestThemeComponents**](PagesThemeRequestThemeComponents.md) |  |  [optional] |
 
 
 
@@ -30,6 +34,7 @@
 |---- | -----|
 | SYSTEM | &quot;system&quot; |
 | GOOGLE | &quot;google&quot; |
+| CUSTOM | &quot;custom&quot; |
 
 
 

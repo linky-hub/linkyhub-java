@@ -78,6 +78,7 @@ public class ProfileApi {
 
     /**
      * Build call for profileAvatarDelete
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -89,7 +90,7 @@ public class ProfileApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call profileAvatarDeleteCall(final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call profileAvatarDeleteCall(@javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -129,19 +130,25 @@ public class ProfileApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call profileAvatarDeleteValidateBeforeCall(final ApiCallback _callback) throws ApiException {
-        return profileAvatarDeleteCall(_callback);
+    private okhttp3.Call profileAvatarDeleteValidateBeforeCall(@javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        return profileAvatarDeleteCall(idempotencyKey, _callback);
 
     }
 
     /**
      * Remove the avatar.
      * 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -152,14 +159,15 @@ public class ProfileApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object profileAvatarDelete() throws ApiException {
-        ApiResponse<Object> localVarResp = profileAvatarDeleteWithHttpInfo();
+    public Object profileAvatarDelete(@javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = profileAvatarDeleteWithHttpInfo(idempotencyKey);
         return localVarResp.getData();
     }
 
     /**
      * Remove the avatar.
      * 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -170,8 +178,8 @@ public class ProfileApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> profileAvatarDeleteWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = profileAvatarDeleteValidateBeforeCall(null);
+    public ApiResponse<Object> profileAvatarDeleteWithHttpInfo(@javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = profileAvatarDeleteValidateBeforeCall(idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -179,6 +187,7 @@ public class ProfileApi {
     /**
      * Remove the avatar. (asynchronously)
      * 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -190,9 +199,9 @@ public class ProfileApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call profileAvatarDeleteAsync(final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call profileAvatarDeleteAsync(@javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = profileAvatarDeleteValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = profileAvatarDeleteValidateBeforeCall(idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -200,6 +209,7 @@ public class ProfileApi {
     /**
      * Build call for profileAvatarUpload
      * @param _file  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -211,7 +221,7 @@ public class ProfileApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call profileAvatarUploadCall(@javax.annotation.Nonnull String _file, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call profileAvatarUploadCall(@javax.annotation.Nonnull String _file, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -256,18 +266,23 @@ public class ProfileApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call profileAvatarUploadValidateBeforeCall(@javax.annotation.Nonnull String _file, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call profileAvatarUploadValidateBeforeCall(@javax.annotation.Nonnull String _file, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter '_file' is set
         if (_file == null) {
             throw new ApiException("Missing the required parameter '_file' when calling profileAvatarUpload(Async)");
         }
 
-        return profileAvatarUploadCall(_file, _callback);
+        return profileAvatarUploadCall(_file, idempotencyKey, _callback);
 
     }
 
@@ -275,6 +290,7 @@ public class ProfileApi {
      * Replace the avatar (multipart, part \&quot;file\&quot;).
      * 
      * @param _file  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -285,8 +301,8 @@ public class ProfileApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object profileAvatarUpload(@javax.annotation.Nonnull String _file) throws ApiException {
-        ApiResponse<Object> localVarResp = profileAvatarUploadWithHttpInfo(_file);
+    public Object profileAvatarUpload(@javax.annotation.Nonnull String _file, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = profileAvatarUploadWithHttpInfo(_file, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -294,6 +310,7 @@ public class ProfileApi {
      * Replace the avatar (multipart, part \&quot;file\&quot;).
      * 
      * @param _file  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -304,8 +321,8 @@ public class ProfileApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> profileAvatarUploadWithHttpInfo(@javax.annotation.Nonnull String _file) throws ApiException {
-        okhttp3.Call localVarCall = profileAvatarUploadValidateBeforeCall(_file, null);
+    public ApiResponse<Object> profileAvatarUploadWithHttpInfo(@javax.annotation.Nonnull String _file, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = profileAvatarUploadValidateBeforeCall(_file, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -314,6 +331,7 @@ public class ProfileApi {
      * Replace the avatar (multipart, part \&quot;file\&quot;). (asynchronously)
      * 
      * @param _file  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -325,9 +343,9 @@ public class ProfileApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call profileAvatarUploadAsync(@javax.annotation.Nonnull String _file, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call profileAvatarUploadAsync(@javax.annotation.Nonnull String _file, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = profileAvatarUploadValidateBeforeCall(_file, _callback);
+        okhttp3.Call localVarCall = profileAvatarUploadValidateBeforeCall(_file, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -577,6 +595,7 @@ public class ProfileApi {
     /**
      * Build call for profileSettingsUpdate
      * @param profileSettingsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -588,7 +607,7 @@ public class ProfileApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call profileSettingsUpdateCall(@javax.annotation.Nonnull ProfileSettingsUpdateRequest profileSettingsUpdateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call profileSettingsUpdateCall(@javax.annotation.Nonnull ProfileSettingsUpdateRequest profileSettingsUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -629,18 +648,23 @@ public class ProfileApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call profileSettingsUpdateValidateBeforeCall(@javax.annotation.Nonnull ProfileSettingsUpdateRequest profileSettingsUpdateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call profileSettingsUpdateValidateBeforeCall(@javax.annotation.Nonnull ProfileSettingsUpdateRequest profileSettingsUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'profileSettingsUpdateRequest' is set
         if (profileSettingsUpdateRequest == null) {
             throw new ApiException("Missing the required parameter 'profileSettingsUpdateRequest' when calling profileSettingsUpdate(Async)");
         }
 
-        return profileSettingsUpdateCall(profileSettingsUpdateRequest, _callback);
+        return profileSettingsUpdateCall(profileSettingsUpdateRequest, idempotencyKey, _callback);
 
     }
 
@@ -648,6 +672,7 @@ public class ProfileApi {
      * Change the timezone or language. Name, bio and social links are PATCH /me.
      * 
      * @param profileSettingsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -658,8 +683,8 @@ public class ProfileApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object profileSettingsUpdate(@javax.annotation.Nonnull ProfileSettingsUpdateRequest profileSettingsUpdateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = profileSettingsUpdateWithHttpInfo(profileSettingsUpdateRequest);
+    public Object profileSettingsUpdate(@javax.annotation.Nonnull ProfileSettingsUpdateRequest profileSettingsUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = profileSettingsUpdateWithHttpInfo(profileSettingsUpdateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -667,6 +692,7 @@ public class ProfileApi {
      * Change the timezone or language. Name, bio and social links are PATCH /me.
      * 
      * @param profileSettingsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -677,8 +703,8 @@ public class ProfileApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> profileSettingsUpdateWithHttpInfo(@javax.annotation.Nonnull ProfileSettingsUpdateRequest profileSettingsUpdateRequest) throws ApiException {
-        okhttp3.Call localVarCall = profileSettingsUpdateValidateBeforeCall(profileSettingsUpdateRequest, null);
+    public ApiResponse<Object> profileSettingsUpdateWithHttpInfo(@javax.annotation.Nonnull ProfileSettingsUpdateRequest profileSettingsUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = profileSettingsUpdateValidateBeforeCall(profileSettingsUpdateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -687,6 +713,7 @@ public class ProfileApi {
      * Change the timezone or language. Name, bio and social links are PATCH /me. (asynchronously)
      * 
      * @param profileSettingsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -698,9 +725,9 @@ public class ProfileApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call profileSettingsUpdateAsync(@javax.annotation.Nonnull ProfileSettingsUpdateRequest profileSettingsUpdateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call profileSettingsUpdateAsync(@javax.annotation.Nonnull ProfileSettingsUpdateRequest profileSettingsUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = profileSettingsUpdateValidateBeforeCall(profileSettingsUpdateRequest, _callback);
+        okhttp3.Call localVarCall = profileSettingsUpdateValidateBeforeCall(profileSettingsUpdateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -708,6 +735,7 @@ public class ProfileApi {
     /**
      * Build call for profileUpdate
      * @param profileUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -719,7 +747,7 @@ public class ProfileApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call profileUpdateCall(@javax.annotation.Nonnull ProfileUpdateRequest profileUpdateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call profileUpdateCall(@javax.annotation.Nonnull ProfileUpdateRequest profileUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -760,18 +788,23 @@ public class ProfileApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call profileUpdateValidateBeforeCall(@javax.annotation.Nonnull ProfileUpdateRequest profileUpdateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call profileUpdateValidateBeforeCall(@javax.annotation.Nonnull ProfileUpdateRequest profileUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'profileUpdateRequest' is set
         if (profileUpdateRequest == null) {
             throw new ApiException("Missing the required parameter 'profileUpdateRequest' when calling profileUpdate(Async)");
         }
 
-        return profileUpdateCall(profileUpdateRequest, _callback);
+        return profileUpdateCall(profileUpdateRequest, idempotencyKey, _callback);
 
     }
 
@@ -779,6 +812,7 @@ public class ProfileApi {
      * Change the display name, bio or social links. Social links replace the whole set.
      * 
      * @param profileUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -789,8 +823,8 @@ public class ProfileApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object profileUpdate(@javax.annotation.Nonnull ProfileUpdateRequest profileUpdateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = profileUpdateWithHttpInfo(profileUpdateRequest);
+    public Object profileUpdate(@javax.annotation.Nonnull ProfileUpdateRequest profileUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = profileUpdateWithHttpInfo(profileUpdateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -798,6 +832,7 @@ public class ProfileApi {
      * Change the display name, bio or social links. Social links replace the whole set.
      * 
      * @param profileUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -808,8 +843,8 @@ public class ProfileApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> profileUpdateWithHttpInfo(@javax.annotation.Nonnull ProfileUpdateRequest profileUpdateRequest) throws ApiException {
-        okhttp3.Call localVarCall = profileUpdateValidateBeforeCall(profileUpdateRequest, null);
+    public ApiResponse<Object> profileUpdateWithHttpInfo(@javax.annotation.Nonnull ProfileUpdateRequest profileUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = profileUpdateValidateBeforeCall(profileUpdateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -818,6 +853,7 @@ public class ProfileApi {
      * Change the display name, bio or social links. Social links replace the whole set. (asynchronously)
      * 
      * @param profileUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -829,9 +865,9 @@ public class ProfileApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call profileUpdateAsync(@javax.annotation.Nonnull ProfileUpdateRequest profileUpdateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call profileUpdateAsync(@javax.annotation.Nonnull ProfileUpdateRequest profileUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = profileUpdateValidateBeforeCall(profileUpdateRequest, _callback);
+        okhttp3.Call localVarCall = profileUpdateValidateBeforeCall(profileUpdateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -973,6 +1009,7 @@ public class ProfileApi {
     /**
      * Build call for profileUsernameUpdate
      * @param profileUsernameUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -984,7 +1021,7 @@ public class ProfileApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call profileUsernameUpdateCall(@javax.annotation.Nonnull ProfileUsernameUpdateRequest profileUsernameUpdateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call profileUsernameUpdateCall(@javax.annotation.Nonnull ProfileUsernameUpdateRequest profileUsernameUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1025,18 +1062,23 @@ public class ProfileApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call profileUsernameUpdateValidateBeforeCall(@javax.annotation.Nonnull ProfileUsernameUpdateRequest profileUsernameUpdateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call profileUsernameUpdateValidateBeforeCall(@javax.annotation.Nonnull ProfileUsernameUpdateRequest profileUsernameUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'profileUsernameUpdateRequest' is set
         if (profileUsernameUpdateRequest == null) {
             throw new ApiException("Missing the required parameter 'profileUsernameUpdateRequest' when calling profileUsernameUpdate(Async)");
         }
 
-        return profileUsernameUpdateCall(profileUsernameUpdateRequest, _callback);
+        return profileUsernameUpdateCall(profileUsernameUpdateRequest, idempotencyKey, _callback);
 
     }
 
@@ -1044,6 +1086,7 @@ public class ProfileApi {
      * Change the username. The page moves to the new address and old links to it stop working.
      * 
      * @param profileUsernameUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1054,8 +1097,8 @@ public class ProfileApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object profileUsernameUpdate(@javax.annotation.Nonnull ProfileUsernameUpdateRequest profileUsernameUpdateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = profileUsernameUpdateWithHttpInfo(profileUsernameUpdateRequest);
+    public Object profileUsernameUpdate(@javax.annotation.Nonnull ProfileUsernameUpdateRequest profileUsernameUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = profileUsernameUpdateWithHttpInfo(profileUsernameUpdateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -1063,6 +1106,7 @@ public class ProfileApi {
      * Change the username. The page moves to the new address and old links to it stop working.
      * 
      * @param profileUsernameUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1073,8 +1117,8 @@ public class ProfileApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> profileUsernameUpdateWithHttpInfo(@javax.annotation.Nonnull ProfileUsernameUpdateRequest profileUsernameUpdateRequest) throws ApiException {
-        okhttp3.Call localVarCall = profileUsernameUpdateValidateBeforeCall(profileUsernameUpdateRequest, null);
+    public ApiResponse<Object> profileUsernameUpdateWithHttpInfo(@javax.annotation.Nonnull ProfileUsernameUpdateRequest profileUsernameUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = profileUsernameUpdateValidateBeforeCall(profileUsernameUpdateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1083,6 +1127,7 @@ public class ProfileApi {
      * Change the username. The page moves to the new address and old links to it stop working. (asynchronously)
      * 
      * @param profileUsernameUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1094,9 +1139,9 @@ public class ProfileApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call profileUsernameUpdateAsync(@javax.annotation.Nonnull ProfileUsernameUpdateRequest profileUsernameUpdateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call profileUsernameUpdateAsync(@javax.annotation.Nonnull ProfileUsernameUpdateRequest profileUsernameUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = profileUsernameUpdateValidateBeforeCall(profileUsernameUpdateRequest, _callback);
+        okhttp3.Call localVarCall = profileUsernameUpdateValidateBeforeCall(profileUsernameUpdateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

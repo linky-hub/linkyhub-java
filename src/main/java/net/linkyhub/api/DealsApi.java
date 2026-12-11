@@ -80,6 +80,7 @@ public class DealsApi {
     /**
      * Build call for dealsCreate
      * @param dealsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -91,7 +92,7 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call dealsCreateCall(@javax.annotation.Nonnull DealsCreateRequest dealsCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call dealsCreateCall(@javax.annotation.Nonnull DealsCreateRequest dealsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -132,18 +133,23 @@ public class DealsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call dealsCreateValidateBeforeCall(@javax.annotation.Nonnull DealsCreateRequest dealsCreateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call dealsCreateValidateBeforeCall(@javax.annotation.Nonnull DealsCreateRequest dealsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'dealsCreateRequest' is set
         if (dealsCreateRequest == null) {
             throw new ApiException("Missing the required parameter 'dealsCreateRequest' when calling dealsCreate(Async)");
         }
 
-        return dealsCreateCall(dealsCreateRequest, _callback);
+        return dealsCreateCall(dealsCreateRequest, idempotencyKey, _callback);
 
     }
 
@@ -151,6 +157,7 @@ public class DealsApi {
      * Start tracking a brand deal.
      * 
      * @param dealsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -161,8 +168,8 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object dealsCreate(@javax.annotation.Nonnull DealsCreateRequest dealsCreateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = dealsCreateWithHttpInfo(dealsCreateRequest);
+    public Object dealsCreate(@javax.annotation.Nonnull DealsCreateRequest dealsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = dealsCreateWithHttpInfo(dealsCreateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -170,6 +177,7 @@ public class DealsApi {
      * Start tracking a brand deal.
      * 
      * @param dealsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -180,8 +188,8 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> dealsCreateWithHttpInfo(@javax.annotation.Nonnull DealsCreateRequest dealsCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = dealsCreateValidateBeforeCall(dealsCreateRequest, null);
+    public ApiResponse<Object> dealsCreateWithHttpInfo(@javax.annotation.Nonnull DealsCreateRequest dealsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = dealsCreateValidateBeforeCall(dealsCreateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -190,6 +198,7 @@ public class DealsApi {
      * Start tracking a brand deal. (asynchronously)
      * 
      * @param dealsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -201,9 +210,9 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call dealsCreateAsync(@javax.annotation.Nonnull DealsCreateRequest dealsCreateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call dealsCreateAsync(@javax.annotation.Nonnull DealsCreateRequest dealsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = dealsCreateValidateBeforeCall(dealsCreateRequest, _callback);
+        okhttp3.Call localVarCall = dealsCreateValidateBeforeCall(dealsCreateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -211,6 +220,7 @@ public class DealsApi {
     /**
      * Build call for dealsDelete
      * @param dealId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -222,7 +232,7 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call dealsDeleteCall(@javax.annotation.Nonnull String dealId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call dealsDeleteCall(@javax.annotation.Nonnull String dealId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -263,18 +273,23 @@ public class DealsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call dealsDeleteValidateBeforeCall(@javax.annotation.Nonnull String dealId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call dealsDeleteValidateBeforeCall(@javax.annotation.Nonnull String dealId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'dealId' is set
         if (dealId == null) {
             throw new ApiException("Missing the required parameter 'dealId' when calling dealsDelete(Async)");
         }
 
-        return dealsDeleteCall(dealId, _callback);
+        return dealsDeleteCall(dealId, idempotencyKey, _callback);
 
     }
 
@@ -282,6 +297,7 @@ public class DealsApi {
      * Delete a deal. An invoice raised from it stays.
      * 
      * @param dealId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -292,8 +308,8 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object dealsDelete(@javax.annotation.Nonnull String dealId) throws ApiException {
-        ApiResponse<Object> localVarResp = dealsDeleteWithHttpInfo(dealId);
+    public Object dealsDelete(@javax.annotation.Nonnull String dealId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = dealsDeleteWithHttpInfo(dealId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -301,6 +317,7 @@ public class DealsApi {
      * Delete a deal. An invoice raised from it stays.
      * 
      * @param dealId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -311,8 +328,8 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> dealsDeleteWithHttpInfo(@javax.annotation.Nonnull String dealId) throws ApiException {
-        okhttp3.Call localVarCall = dealsDeleteValidateBeforeCall(dealId, null);
+    public ApiResponse<Object> dealsDeleteWithHttpInfo(@javax.annotation.Nonnull String dealId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = dealsDeleteValidateBeforeCall(dealId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -321,6 +338,7 @@ public class DealsApi {
      * Delete a deal. An invoice raised from it stays. (asynchronously)
      * 
      * @param dealId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -332,9 +350,9 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call dealsDeleteAsync(@javax.annotation.Nonnull String dealId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call dealsDeleteAsync(@javax.annotation.Nonnull String dealId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = dealsDeleteValidateBeforeCall(dealId, _callback);
+        okhttp3.Call localVarCall = dealsDeleteValidateBeforeCall(dealId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -473,6 +491,7 @@ public class DealsApi {
     /**
      * Build call for dealsInvoice
      * @param dealId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -484,7 +503,7 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call dealsInvoiceCall(@javax.annotation.Nonnull String dealId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call dealsInvoiceCall(@javax.annotation.Nonnull String dealId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -525,18 +544,23 @@ public class DealsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call dealsInvoiceValidateBeforeCall(@javax.annotation.Nonnull String dealId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call dealsInvoiceValidateBeforeCall(@javax.annotation.Nonnull String dealId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'dealId' is set
         if (dealId == null) {
             throw new ApiException("Missing the required parameter 'dealId' when calling dealsInvoice(Async)");
         }
 
-        return dealsInvoiceCall(dealId, _callback);
+        return dealsInvoiceCall(dealId, idempotencyKey, _callback);
 
     }
 
@@ -544,6 +568,7 @@ public class DealsApi {
      * Raise a draft invoice from a deal’s brand, contact, value and deliverables. Once per deal.
      * 
      * @param dealId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -554,8 +579,8 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object dealsInvoice(@javax.annotation.Nonnull String dealId) throws ApiException {
-        ApiResponse<Object> localVarResp = dealsInvoiceWithHttpInfo(dealId);
+    public Object dealsInvoice(@javax.annotation.Nonnull String dealId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = dealsInvoiceWithHttpInfo(dealId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -563,6 +588,7 @@ public class DealsApi {
      * Raise a draft invoice from a deal’s brand, contact, value and deliverables. Once per deal.
      * 
      * @param dealId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -573,8 +599,8 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> dealsInvoiceWithHttpInfo(@javax.annotation.Nonnull String dealId) throws ApiException {
-        okhttp3.Call localVarCall = dealsInvoiceValidateBeforeCall(dealId, null);
+    public ApiResponse<Object> dealsInvoiceWithHttpInfo(@javax.annotation.Nonnull String dealId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = dealsInvoiceValidateBeforeCall(dealId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -583,6 +609,7 @@ public class DealsApi {
      * Raise a draft invoice from a deal’s brand, contact, value and deliverables. Once per deal. (asynchronously)
      * 
      * @param dealId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -594,9 +621,9 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call dealsInvoiceAsync(@javax.annotation.Nonnull String dealId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call dealsInvoiceAsync(@javax.annotation.Nonnull String dealId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = dealsInvoiceValidateBeforeCall(dealId, _callback);
+        okhttp3.Call localVarCall = dealsInvoiceValidateBeforeCall(dealId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -726,6 +753,7 @@ public class DealsApi {
      * Build call for dealsNotesCreate
      * @param dealId  (required)
      * @param dealsNotesCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -737,7 +765,7 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call dealsNotesCreateCall(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsNotesCreateRequest dealsNotesCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call dealsNotesCreateCall(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsNotesCreateRequest dealsNotesCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -779,12 +807,17 @@ public class DealsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call dealsNotesCreateValidateBeforeCall(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsNotesCreateRequest dealsNotesCreateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call dealsNotesCreateValidateBeforeCall(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsNotesCreateRequest dealsNotesCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'dealId' is set
         if (dealId == null) {
             throw new ApiException("Missing the required parameter 'dealId' when calling dealsNotesCreate(Async)");
@@ -795,7 +828,7 @@ public class DealsApi {
             throw new ApiException("Missing the required parameter 'dealsNotesCreateRequest' when calling dealsNotesCreate(Async)");
         }
 
-        return dealsNotesCreateCall(dealId, dealsNotesCreateRequest, _callback);
+        return dealsNotesCreateCall(dealId, dealsNotesCreateRequest, idempotencyKey, _callback);
 
     }
 
@@ -804,6 +837,7 @@ public class DealsApi {
      * 
      * @param dealId  (required)
      * @param dealsNotesCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -814,8 +848,8 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object dealsNotesCreate(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsNotesCreateRequest dealsNotesCreateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = dealsNotesCreateWithHttpInfo(dealId, dealsNotesCreateRequest);
+    public Object dealsNotesCreate(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsNotesCreateRequest dealsNotesCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = dealsNotesCreateWithHttpInfo(dealId, dealsNotesCreateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -824,6 +858,7 @@ public class DealsApi {
      * 
      * @param dealId  (required)
      * @param dealsNotesCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -834,8 +869,8 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> dealsNotesCreateWithHttpInfo(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsNotesCreateRequest dealsNotesCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = dealsNotesCreateValidateBeforeCall(dealId, dealsNotesCreateRequest, null);
+    public ApiResponse<Object> dealsNotesCreateWithHttpInfo(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsNotesCreateRequest dealsNotesCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = dealsNotesCreateValidateBeforeCall(dealId, dealsNotesCreateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -845,6 +880,7 @@ public class DealsApi {
      * 
      * @param dealId  (required)
      * @param dealsNotesCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -856,9 +892,9 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call dealsNotesCreateAsync(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsNotesCreateRequest dealsNotesCreateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call dealsNotesCreateAsync(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsNotesCreateRequest dealsNotesCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = dealsNotesCreateValidateBeforeCall(dealId, dealsNotesCreateRequest, _callback);
+        okhttp3.Call localVarCall = dealsNotesCreateValidateBeforeCall(dealId, dealsNotesCreateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -867,6 +903,7 @@ public class DealsApi {
      * Build call for dealsReplace
      * @param dealId  (required)
      * @param dealsReplaceRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -878,7 +915,7 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call dealsReplaceCall(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsReplaceRequest dealsReplaceRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call dealsReplaceCall(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsReplaceRequest dealsReplaceRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -920,12 +957,17 @@ public class DealsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call dealsReplaceValidateBeforeCall(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsReplaceRequest dealsReplaceRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call dealsReplaceValidateBeforeCall(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsReplaceRequest dealsReplaceRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'dealId' is set
         if (dealId == null) {
             throw new ApiException("Missing the required parameter 'dealId' when calling dealsReplace(Async)");
@@ -936,7 +978,7 @@ public class DealsApi {
             throw new ApiException("Missing the required parameter 'dealsReplaceRequest' when calling dealsReplace(Async)");
         }
 
-        return dealsReplaceCall(dealId, dealsReplaceRequest, _callback);
+        return dealsReplaceCall(dealId, dealsReplaceRequest, idempotencyKey, _callback);
 
     }
 
@@ -945,6 +987,7 @@ public class DealsApi {
      * 
      * @param dealId  (required)
      * @param dealsReplaceRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -955,8 +998,8 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object dealsReplace(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsReplaceRequest dealsReplaceRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = dealsReplaceWithHttpInfo(dealId, dealsReplaceRequest);
+    public Object dealsReplace(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsReplaceRequest dealsReplaceRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = dealsReplaceWithHttpInfo(dealId, dealsReplaceRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -965,6 +1008,7 @@ public class DealsApi {
      * 
      * @param dealId  (required)
      * @param dealsReplaceRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -975,8 +1019,8 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> dealsReplaceWithHttpInfo(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsReplaceRequest dealsReplaceRequest) throws ApiException {
-        okhttp3.Call localVarCall = dealsReplaceValidateBeforeCall(dealId, dealsReplaceRequest, null);
+    public ApiResponse<Object> dealsReplaceWithHttpInfo(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsReplaceRequest dealsReplaceRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = dealsReplaceValidateBeforeCall(dealId, dealsReplaceRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -986,6 +1030,7 @@ public class DealsApi {
      * 
      * @param dealId  (required)
      * @param dealsReplaceRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -997,9 +1042,9 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call dealsReplaceAsync(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsReplaceRequest dealsReplaceRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call dealsReplaceAsync(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsReplaceRequest dealsReplaceRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = dealsReplaceValidateBeforeCall(dealId, dealsReplaceRequest, _callback);
+        okhttp3.Call localVarCall = dealsReplaceValidateBeforeCall(dealId, dealsReplaceRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1008,6 +1053,7 @@ public class DealsApi {
      * Build call for dealsUpdate
      * @param dealId  (required)
      * @param dealsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1019,7 +1065,7 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call dealsUpdateCall(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsUpdateRequest dealsUpdateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call dealsUpdateCall(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsUpdateRequest dealsUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1061,12 +1107,17 @@ public class DealsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call dealsUpdateValidateBeforeCall(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsUpdateRequest dealsUpdateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call dealsUpdateValidateBeforeCall(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsUpdateRequest dealsUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'dealId' is set
         if (dealId == null) {
             throw new ApiException("Missing the required parameter 'dealId' when calling dealsUpdate(Async)");
@@ -1077,7 +1128,7 @@ public class DealsApi {
             throw new ApiException("Missing the required parameter 'dealsUpdateRequest' when calling dealsUpdate(Async)");
         }
 
-        return dealsUpdateCall(dealId, dealsUpdateRequest, _callback);
+        return dealsUpdateCall(dealId, dealsUpdateRequest, idempotencyKey, _callback);
 
     }
 
@@ -1086,6 +1137,7 @@ public class DealsApi {
      * 
      * @param dealId  (required)
      * @param dealsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1096,8 +1148,8 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object dealsUpdate(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsUpdateRequest dealsUpdateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = dealsUpdateWithHttpInfo(dealId, dealsUpdateRequest);
+    public Object dealsUpdate(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsUpdateRequest dealsUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = dealsUpdateWithHttpInfo(dealId, dealsUpdateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -1106,6 +1158,7 @@ public class DealsApi {
      * 
      * @param dealId  (required)
      * @param dealsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1116,8 +1169,8 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> dealsUpdateWithHttpInfo(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsUpdateRequest dealsUpdateRequest) throws ApiException {
-        okhttp3.Call localVarCall = dealsUpdateValidateBeforeCall(dealId, dealsUpdateRequest, null);
+    public ApiResponse<Object> dealsUpdateWithHttpInfo(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsUpdateRequest dealsUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = dealsUpdateValidateBeforeCall(dealId, dealsUpdateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1127,6 +1180,7 @@ public class DealsApi {
      * 
      * @param dealId  (required)
      * @param dealsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1138,9 +1192,9 @@ public class DealsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call dealsUpdateAsync(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsUpdateRequest dealsUpdateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call dealsUpdateAsync(@javax.annotation.Nonnull String dealId, @javax.annotation.Nonnull DealsUpdateRequest dealsUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = dealsUpdateValidateBeforeCall(dealId, dealsUpdateRequest, _callback);
+        okhttp3.Call localVarCall = dealsUpdateValidateBeforeCall(dealId, dealsUpdateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

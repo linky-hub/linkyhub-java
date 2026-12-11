@@ -78,6 +78,7 @@ public class EventsApi {
     /**
      * Build call for eventsCancel
      * @param eventId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -89,7 +90,7 @@ public class EventsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsCancelCall(@javax.annotation.Nonnull String eventId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call eventsCancelCall(@javax.annotation.Nonnull String eventId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -130,18 +131,23 @@ public class EventsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call eventsCancelValidateBeforeCall(@javax.annotation.Nonnull String eventId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call eventsCancelValidateBeforeCall(@javax.annotation.Nonnull String eventId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'eventId' is set
         if (eventId == null) {
             throw new ApiException("Missing the required parameter 'eventId' when calling eventsCancel(Async)");
         }
 
-        return eventsCancelCall(eventId, _callback);
+        return eventsCancelCall(eventId, idempotencyKey, _callback);
 
     }
 
@@ -149,6 +155,7 @@ public class EventsApi {
      * Mark an event cancelled. Use this instead of delete once people have registered.
      * 
      * @param eventId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -159,8 +166,8 @@ public class EventsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object eventsCancel(@javax.annotation.Nonnull String eventId) throws ApiException {
-        ApiResponse<Object> localVarResp = eventsCancelWithHttpInfo(eventId);
+    public Object eventsCancel(@javax.annotation.Nonnull String eventId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = eventsCancelWithHttpInfo(eventId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -168,6 +175,7 @@ public class EventsApi {
      * Mark an event cancelled. Use this instead of delete once people have registered.
      * 
      * @param eventId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -178,8 +186,8 @@ public class EventsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> eventsCancelWithHttpInfo(@javax.annotation.Nonnull String eventId) throws ApiException {
-        okhttp3.Call localVarCall = eventsCancelValidateBeforeCall(eventId, null);
+    public ApiResponse<Object> eventsCancelWithHttpInfo(@javax.annotation.Nonnull String eventId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = eventsCancelValidateBeforeCall(eventId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -188,6 +196,7 @@ public class EventsApi {
      * Mark an event cancelled. Use this instead of delete once people have registered. (asynchronously)
      * 
      * @param eventId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -199,9 +208,9 @@ public class EventsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsCancelAsync(@javax.annotation.Nonnull String eventId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call eventsCancelAsync(@javax.annotation.Nonnull String eventId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = eventsCancelValidateBeforeCall(eventId, _callback);
+        okhttp3.Call localVarCall = eventsCancelValidateBeforeCall(eventId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -209,6 +218,7 @@ public class EventsApi {
     /**
      * Build call for eventsCreate
      * @param eventsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -220,7 +230,7 @@ public class EventsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsCreateCall(@javax.annotation.Nonnull EventsCreateRequest eventsCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call eventsCreateCall(@javax.annotation.Nonnull EventsCreateRequest eventsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -261,18 +271,23 @@ public class EventsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call eventsCreateValidateBeforeCall(@javax.annotation.Nonnull EventsCreateRequest eventsCreateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call eventsCreateValidateBeforeCall(@javax.annotation.Nonnull EventsCreateRequest eventsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'eventsCreateRequest' is set
         if (eventsCreateRequest == null) {
             throw new ApiException("Missing the required parameter 'eventsCreateRequest' when calling eventsCreate(Async)");
         }
 
-        return eventsCreateCall(eventsCreateRequest, _callback);
+        return eventsCreateCall(eventsCreateRequest, idempotencyKey, _callback);
 
     }
 
@@ -280,6 +295,7 @@ public class EventsApi {
      * Create an event. Drafts are private until published.
      * 
      * @param eventsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -290,8 +306,8 @@ public class EventsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object eventsCreate(@javax.annotation.Nonnull EventsCreateRequest eventsCreateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = eventsCreateWithHttpInfo(eventsCreateRequest);
+    public Object eventsCreate(@javax.annotation.Nonnull EventsCreateRequest eventsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = eventsCreateWithHttpInfo(eventsCreateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -299,6 +315,7 @@ public class EventsApi {
      * Create an event. Drafts are private until published.
      * 
      * @param eventsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -309,8 +326,8 @@ public class EventsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> eventsCreateWithHttpInfo(@javax.annotation.Nonnull EventsCreateRequest eventsCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = eventsCreateValidateBeforeCall(eventsCreateRequest, null);
+    public ApiResponse<Object> eventsCreateWithHttpInfo(@javax.annotation.Nonnull EventsCreateRequest eventsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = eventsCreateValidateBeforeCall(eventsCreateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -319,6 +336,7 @@ public class EventsApi {
      * Create an event. Drafts are private until published. (asynchronously)
      * 
      * @param eventsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -330,9 +348,9 @@ public class EventsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsCreateAsync(@javax.annotation.Nonnull EventsCreateRequest eventsCreateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call eventsCreateAsync(@javax.annotation.Nonnull EventsCreateRequest eventsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = eventsCreateValidateBeforeCall(eventsCreateRequest, _callback);
+        okhttp3.Call localVarCall = eventsCreateValidateBeforeCall(eventsCreateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -340,6 +358,7 @@ public class EventsApi {
     /**
      * Build call for eventsDelete
      * @param eventId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -351,7 +370,7 @@ public class EventsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsDeleteCall(@javax.annotation.Nonnull String eventId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call eventsDeleteCall(@javax.annotation.Nonnull String eventId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -392,18 +411,23 @@ public class EventsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call eventsDeleteValidateBeforeCall(@javax.annotation.Nonnull String eventId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call eventsDeleteValidateBeforeCall(@javax.annotation.Nonnull String eventId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'eventId' is set
         if (eventId == null) {
             throw new ApiException("Missing the required parameter 'eventId' when calling eventsDelete(Async)");
         }
 
-        return eventsDeleteCall(eventId, _callback);
+        return eventsDeleteCall(eventId, idempotencyKey, _callback);
 
     }
 
@@ -411,6 +435,7 @@ public class EventsApi {
      * Delete an event.
      * 
      * @param eventId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -421,8 +446,8 @@ public class EventsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object eventsDelete(@javax.annotation.Nonnull String eventId) throws ApiException {
-        ApiResponse<Object> localVarResp = eventsDeleteWithHttpInfo(eventId);
+    public Object eventsDelete(@javax.annotation.Nonnull String eventId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = eventsDeleteWithHttpInfo(eventId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -430,6 +455,7 @@ public class EventsApi {
      * Delete an event.
      * 
      * @param eventId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -440,8 +466,8 @@ public class EventsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> eventsDeleteWithHttpInfo(@javax.annotation.Nonnull String eventId) throws ApiException {
-        okhttp3.Call localVarCall = eventsDeleteValidateBeforeCall(eventId, null);
+    public ApiResponse<Object> eventsDeleteWithHttpInfo(@javax.annotation.Nonnull String eventId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = eventsDeleteValidateBeforeCall(eventId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -450,6 +476,7 @@ public class EventsApi {
      * Delete an event. (asynchronously)
      * 
      * @param eventId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -461,9 +488,9 @@ public class EventsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsDeleteAsync(@javax.annotation.Nonnull String eventId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call eventsDeleteAsync(@javax.annotation.Nonnull String eventId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = eventsDeleteValidateBeforeCall(eventId, _callback);
+        okhttp3.Call localVarCall = eventsDeleteValidateBeforeCall(eventId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -855,6 +882,7 @@ public class EventsApi {
      * Build call for eventsStatus
      * @param eventId  (required)
      * @param eventsStatusRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -866,7 +894,7 @@ public class EventsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsStatusCall(@javax.annotation.Nonnull String eventId, @javax.annotation.Nonnull EventsStatusRequest eventsStatusRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call eventsStatusCall(@javax.annotation.Nonnull String eventId, @javax.annotation.Nonnull EventsStatusRequest eventsStatusRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -908,12 +936,17 @@ public class EventsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call eventsStatusValidateBeforeCall(@javax.annotation.Nonnull String eventId, @javax.annotation.Nonnull EventsStatusRequest eventsStatusRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call eventsStatusValidateBeforeCall(@javax.annotation.Nonnull String eventId, @javax.annotation.Nonnull EventsStatusRequest eventsStatusRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'eventId' is set
         if (eventId == null) {
             throw new ApiException("Missing the required parameter 'eventId' when calling eventsStatus(Async)");
@@ -924,7 +957,7 @@ public class EventsApi {
             throw new ApiException("Missing the required parameter 'eventsStatusRequest' when calling eventsStatus(Async)");
         }
 
-        return eventsStatusCall(eventId, eventsStatusRequest, _callback);
+        return eventsStatusCall(eventId, eventsStatusRequest, idempotencyKey, _callback);
 
     }
 
@@ -933,6 +966,7 @@ public class EventsApi {
      * 
      * @param eventId  (required)
      * @param eventsStatusRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -943,8 +977,8 @@ public class EventsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object eventsStatus(@javax.annotation.Nonnull String eventId, @javax.annotation.Nonnull EventsStatusRequest eventsStatusRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = eventsStatusWithHttpInfo(eventId, eventsStatusRequest);
+    public Object eventsStatus(@javax.annotation.Nonnull String eventId, @javax.annotation.Nonnull EventsStatusRequest eventsStatusRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = eventsStatusWithHttpInfo(eventId, eventsStatusRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -953,6 +987,7 @@ public class EventsApi {
      * 
      * @param eventId  (required)
      * @param eventsStatusRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -963,8 +998,8 @@ public class EventsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> eventsStatusWithHttpInfo(@javax.annotation.Nonnull String eventId, @javax.annotation.Nonnull EventsStatusRequest eventsStatusRequest) throws ApiException {
-        okhttp3.Call localVarCall = eventsStatusValidateBeforeCall(eventId, eventsStatusRequest, null);
+    public ApiResponse<Object> eventsStatusWithHttpInfo(@javax.annotation.Nonnull String eventId, @javax.annotation.Nonnull EventsStatusRequest eventsStatusRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = eventsStatusValidateBeforeCall(eventId, eventsStatusRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -974,6 +1009,7 @@ public class EventsApi {
      * 
      * @param eventId  (required)
      * @param eventsStatusRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -985,9 +1021,9 @@ public class EventsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsStatusAsync(@javax.annotation.Nonnull String eventId, @javax.annotation.Nonnull EventsStatusRequest eventsStatusRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call eventsStatusAsync(@javax.annotation.Nonnull String eventId, @javax.annotation.Nonnull EventsStatusRequest eventsStatusRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = eventsStatusValidateBeforeCall(eventId, eventsStatusRequest, _callback);
+        okhttp3.Call localVarCall = eventsStatusValidateBeforeCall(eventId, eventsStatusRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -996,6 +1032,7 @@ public class EventsApi {
      * Build call for eventsUpdate
      * @param eventId  (required)
      * @param eventsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1007,7 +1044,7 @@ public class EventsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsUpdateCall(@javax.annotation.Nonnull String eventId, @javax.annotation.Nonnull EventsCreateRequest eventsCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call eventsUpdateCall(@javax.annotation.Nonnull String eventId, @javax.annotation.Nonnull EventsCreateRequest eventsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1049,12 +1086,17 @@ public class EventsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call eventsUpdateValidateBeforeCall(@javax.annotation.Nonnull String eventId, @javax.annotation.Nonnull EventsCreateRequest eventsCreateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call eventsUpdateValidateBeforeCall(@javax.annotation.Nonnull String eventId, @javax.annotation.Nonnull EventsCreateRequest eventsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'eventId' is set
         if (eventId == null) {
             throw new ApiException("Missing the required parameter 'eventId' when calling eventsUpdate(Async)");
@@ -1065,7 +1107,7 @@ public class EventsApi {
             throw new ApiException("Missing the required parameter 'eventsCreateRequest' when calling eventsUpdate(Async)");
         }
 
-        return eventsUpdateCall(eventId, eventsCreateRequest, _callback);
+        return eventsUpdateCall(eventId, eventsCreateRequest, idempotencyKey, _callback);
 
     }
 
@@ -1074,6 +1116,7 @@ public class EventsApi {
      * 
      * @param eventId  (required)
      * @param eventsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1084,8 +1127,8 @@ public class EventsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object eventsUpdate(@javax.annotation.Nonnull String eventId, @javax.annotation.Nonnull EventsCreateRequest eventsCreateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = eventsUpdateWithHttpInfo(eventId, eventsCreateRequest);
+    public Object eventsUpdate(@javax.annotation.Nonnull String eventId, @javax.annotation.Nonnull EventsCreateRequest eventsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = eventsUpdateWithHttpInfo(eventId, eventsCreateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -1094,6 +1137,7 @@ public class EventsApi {
      * 
      * @param eventId  (required)
      * @param eventsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1104,8 +1148,8 @@ public class EventsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> eventsUpdateWithHttpInfo(@javax.annotation.Nonnull String eventId, @javax.annotation.Nonnull EventsCreateRequest eventsCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = eventsUpdateValidateBeforeCall(eventId, eventsCreateRequest, null);
+    public ApiResponse<Object> eventsUpdateWithHttpInfo(@javax.annotation.Nonnull String eventId, @javax.annotation.Nonnull EventsCreateRequest eventsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = eventsUpdateValidateBeforeCall(eventId, eventsCreateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1115,6 +1159,7 @@ public class EventsApi {
      * 
      * @param eventId  (required)
      * @param eventsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1126,9 +1171,9 @@ public class EventsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsUpdateAsync(@javax.annotation.Nonnull String eventId, @javax.annotation.Nonnull EventsCreateRequest eventsCreateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call eventsUpdateAsync(@javax.annotation.Nonnull String eventId, @javax.annotation.Nonnull EventsCreateRequest eventsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = eventsUpdateValidateBeforeCall(eventId, eventsCreateRequest, _callback);
+        okhttp3.Call localVarCall = eventsUpdateValidateBeforeCall(eventId, eventsCreateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

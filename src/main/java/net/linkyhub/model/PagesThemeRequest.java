@@ -58,6 +58,11 @@ public class PagesThemeRequest {
   @javax.annotation.Nonnull
   private PagesThemeRequestTheme theme;
 
+  public static final String SERIALIZED_NAME_DRAFT = "draft";
+  @SerializedName(SERIALIZED_NAME_DRAFT)
+  @javax.annotation.Nullable
+  private Boolean draft;
+
   public PagesThemeRequest() {
   }
 
@@ -77,6 +82,25 @@ public class PagesThemeRequest {
 
   public void setTheme(@javax.annotation.Nonnull PagesThemeRequestTheme theme) {
     this.theme = theme;
+  }
+
+
+  public PagesThemeRequest draft(@javax.annotation.Nullable Boolean draft) {
+    this.draft = draft;
+    return this;
+  }
+
+  /**
+   * Write the theme into the page’s draft instead of the live page; see drafts.publish.
+   * @return draft
+   */
+  @javax.annotation.Nullable
+  public Boolean getDraft() {
+    return draft;
+  }
+
+  public void setDraft(@javax.annotation.Nullable Boolean draft) {
+    this.draft = draft;
   }
 
   /**
@@ -134,13 +158,14 @@ public class PagesThemeRequest {
       return false;
     }
     PagesThemeRequest pagesThemeRequest = (PagesThemeRequest) o;
-    return Objects.equals(this.theme, pagesThemeRequest.theme)&&
+    return Objects.equals(this.theme, pagesThemeRequest.theme) &&
+        Objects.equals(this.draft, pagesThemeRequest.draft)&&
         Objects.equals(this.additionalProperties, pagesThemeRequest.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(theme, additionalProperties);
+    return Objects.hash(theme, draft, additionalProperties);
   }
 
   @Override
@@ -148,6 +173,7 @@ public class PagesThemeRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class PagesThemeRequest {\n");
     sb.append("    theme: ").append(toIndentedString(theme)).append("\n");
+    sb.append("    draft: ").append(toIndentedString(draft)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -170,7 +196,7 @@ public class PagesThemeRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("theme"));
+    openapiFields = new HashSet<String>(Arrays.asList("theme", "draft"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("theme"));

@@ -12,7 +12,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="socialConnect"></a>
 # **socialConnect**
-> Object socialConnect(socialConnectRequest)
+> Object socialConnect(socialConnectRequest, idempotencyKey)
 
 Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
 
@@ -41,8 +41,9 @@ public class Example {
 
     SocialApi apiInstance = new SocialApi(defaultClient);
     SocialConnectRequest socialConnectRequest = new SocialConnectRequest(); // SocialConnectRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.socialConnect(socialConnectRequest);
+      Object result = apiInstance.socialConnect(socialConnectRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SocialApi#socialConnect");
@@ -60,6 +61,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **socialConnectRequest** | [**SocialConnectRequest**](SocialConnectRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -82,7 +84,7 @@ public class Example {
 
 <a id="socialDisconnect"></a>
 # **socialDisconnect**
-> Object socialDisconnect(accountId)
+> Object socialDisconnect(accountId, idempotencyKey)
 
 Remove a connected account and its synced posts.
 
@@ -111,8 +113,9 @@ public class Example {
 
     SocialApi apiInstance = new SocialApi(defaultClient);
     String accountId = "accountId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.socialDisconnect(accountId);
+      Object result = apiInstance.socialDisconnect(accountId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SocialApi#socialDisconnect");
@@ -130,6 +133,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **accountId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -218,7 +222,7 @@ This endpoint does not need any parameter.
 
 <a id="socialSync"></a>
 # **socialSync**
-> Object socialSync(accountId)
+> Object socialSync(accountId, idempotencyKey)
 
 Refresh a connected account now. It also refreshes hourly on its own.
 
@@ -247,8 +251,9 @@ public class Example {
 
     SocialApi apiInstance = new SocialApi(defaultClient);
     String accountId = "accountId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.socialSync(accountId);
+      Object result = apiInstance.socialSync(accountId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SocialApi#socialSync");
@@ -266,6 +271,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **accountId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

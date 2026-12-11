@@ -77,7 +77,7 @@ This endpoint does not need any parameter.
 
 <a id="mediaKitRotateLink"></a>
 # **mediaKitRotateLink**
-> Object mediaKitRotateLink()
+> Object mediaKitRotateLink(idempotencyKey)
 
 Give the media kit a new private link. Links already sent stop working.
 
@@ -105,8 +105,9 @@ public class Example {
     atlas.setAccessToken("YOUR ACCESS TOKEN");
 
     MediaKitApi apiInstance = new MediaKitApi(defaultClient);
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.mediaKitRotateLink();
+      Object result = apiInstance.mediaKitRotateLink(idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling MediaKitApi#mediaKitRotateLink");
@@ -120,7 +121,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -143,7 +147,7 @@ This endpoint does not need any parameter.
 
 <a id="mediaKitUpdate"></a>
 # **mediaKitUpdate**
-> Object mediaKitUpdate(mediaKitUpdateRequest)
+> Object mediaKitUpdate(mediaKitUpdateRequest, idempotencyKey)
 
 Replace the media kit’s copy and switches. Publishing it needs a paid plan.
 
@@ -172,8 +176,9 @@ public class Example {
 
     MediaKitApi apiInstance = new MediaKitApi(defaultClient);
     MediaKitUpdateRequest mediaKitUpdateRequest = new MediaKitUpdateRequest(); // MediaKitUpdateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.mediaKitUpdate(mediaKitUpdateRequest);
+      Object result = apiInstance.mediaKitUpdate(mediaKitUpdateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling MediaKitApi#mediaKitUpdate");
@@ -191,6 +196,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **mediaKitUpdateRequest** | [**MediaKitUpdateRequest**](MediaKitUpdateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

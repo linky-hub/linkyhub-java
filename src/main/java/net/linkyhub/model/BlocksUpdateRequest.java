@@ -23,6 +23,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
+import net.linkyhub.model.BlocksUpdateRequestStyle;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -64,6 +65,11 @@ public class BlocksUpdateRequest {
   @javax.annotation.Nullable
   private Boolean hidden;
 
+  public static final String SERIALIZED_NAME_STYLE = "style";
+  @SerializedName(SERIALIZED_NAME_STYLE)
+  @javax.annotation.Nullable
+  private BlocksUpdateRequestStyle style;
+
   public static final String SERIALIZED_NAME_VISIBLE_FROM = "visibleFrom";
   @SerializedName(SERIALIZED_NAME_VISIBLE_FROM)
   @javax.annotation.Nullable
@@ -73,6 +79,16 @@ public class BlocksUpdateRequest {
   @SerializedName(SERIALIZED_NAME_VISIBLE_UNTIL)
   @javax.annotation.Nullable
   private OffsetDateTime visibleUntil;
+
+  public static final String SERIALIZED_NAME_DRY_RUN = "dryRun";
+  @SerializedName(SERIALIZED_NAME_DRY_RUN)
+  @javax.annotation.Nullable
+  private Boolean dryRun;
+
+  public static final String SERIALIZED_NAME_ALLOW_EMPTY = "allowEmpty";
+  @SerializedName(SERIALIZED_NAME_ALLOW_EMPTY)
+  @javax.annotation.Nullable
+  private Boolean allowEmpty;
 
   public BlocksUpdateRequest() {
   }
@@ -115,6 +131,25 @@ public class BlocksUpdateRequest {
   }
 
 
+  public BlocksUpdateRequest style(@javax.annotation.Nullable BlocksUpdateRequestStyle style) {
+    this.style = style;
+    return this;
+  }
+
+  /**
+   * Get style
+   * @return style
+   */
+  @javax.annotation.Nullable
+  public BlocksUpdateRequestStyle getStyle() {
+    return style;
+  }
+
+  public void setStyle(@javax.annotation.Nullable BlocksUpdateRequestStyle style) {
+    this.style = style;
+  }
+
+
   public BlocksUpdateRequest visibleFrom(@javax.annotation.Nullable OffsetDateTime visibleFrom) {
     this.visibleFrom = visibleFrom;
     return this;
@@ -150,6 +185,44 @@ public class BlocksUpdateRequest {
 
   public void setVisibleUntil(@javax.annotation.Nullable OffsetDateTime visibleUntil) {
     this.visibleUntil = visibleUntil;
+  }
+
+
+  public BlocksUpdateRequest dryRun(@javax.annotation.Nullable Boolean dryRun) {
+    this.dryRun = dryRun;
+    return this;
+  }
+
+  /**
+   * Validate the settings only; changes nothing.
+   * @return dryRun
+   */
+  @javax.annotation.Nullable
+  public Boolean getDryRun() {
+    return dryRun;
+  }
+
+  public void setDryRun(@javax.annotation.Nullable Boolean dryRun) {
+    this.dryRun = dryRun;
+  }
+
+
+  public BlocksUpdateRequest allowEmpty(@javax.annotation.Nullable Boolean allowEmpty) {
+    this.allowEmpty = allowEmpty;
+    return this;
+  }
+
+  /**
+   * Allow emptying the type’s required content (see blocks.create).
+   * @return allowEmpty
+   */
+  @javax.annotation.Nullable
+  public Boolean getAllowEmpty() {
+    return allowEmpty;
+  }
+
+  public void setAllowEmpty(@javax.annotation.Nullable Boolean allowEmpty) {
+    this.allowEmpty = allowEmpty;
   }
 
   /**
@@ -209,8 +282,11 @@ public class BlocksUpdateRequest {
     BlocksUpdateRequest blocksUpdateRequest = (BlocksUpdateRequest) o;
     return Objects.equals(this.settings, blocksUpdateRequest.settings) &&
         Objects.equals(this.hidden, blocksUpdateRequest.hidden) &&
+        Objects.equals(this.style, blocksUpdateRequest.style) &&
         Objects.equals(this.visibleFrom, blocksUpdateRequest.visibleFrom) &&
-        Objects.equals(this.visibleUntil, blocksUpdateRequest.visibleUntil)&&
+        Objects.equals(this.visibleUntil, blocksUpdateRequest.visibleUntil) &&
+        Objects.equals(this.dryRun, blocksUpdateRequest.dryRun) &&
+        Objects.equals(this.allowEmpty, blocksUpdateRequest.allowEmpty)&&
         Objects.equals(this.additionalProperties, blocksUpdateRequest.additionalProperties);
   }
 
@@ -220,7 +296,7 @@ public class BlocksUpdateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(settings, hidden, visibleFrom, visibleUntil, additionalProperties);
+    return Objects.hash(settings, hidden, style, visibleFrom, visibleUntil, dryRun, allowEmpty, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -236,8 +312,11 @@ public class BlocksUpdateRequest {
     sb.append("class BlocksUpdateRequest {\n");
     sb.append("    settings: ").append(toIndentedString(settings)).append("\n");
     sb.append("    hidden: ").append(toIndentedString(hidden)).append("\n");
+    sb.append("    style: ").append(toIndentedString(style)).append("\n");
     sb.append("    visibleFrom: ").append(toIndentedString(visibleFrom)).append("\n");
     sb.append("    visibleUntil: ").append(toIndentedString(visibleUntil)).append("\n");
+    sb.append("    dryRun: ").append(toIndentedString(dryRun)).append("\n");
+    sb.append("    allowEmpty: ").append(toIndentedString(allowEmpty)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -260,7 +339,7 @@ public class BlocksUpdateRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("settings", "hidden", "visibleFrom", "visibleUntil"));
+    openapiFields = new HashSet<String>(Arrays.asList("settings", "hidden", "style", "visibleFrom", "visibleUntil", "dryRun", "allowEmpty"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -279,6 +358,10 @@ public class BlocksUpdateRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the optional field `style`
+      if (jsonObj.get("style") != null && !jsonObj.get("style").isJsonNull()) {
+        BlocksUpdateRequestStyle.validateJsonElement(jsonObj.get("style"));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

@@ -78,6 +78,7 @@ public class BumpsApi {
     /**
      * Build call for bumpsCreate
      * @param bumpsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -89,7 +90,7 @@ public class BumpsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call bumpsCreateCall(@javax.annotation.Nonnull BumpsCreateRequest bumpsCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call bumpsCreateCall(@javax.annotation.Nonnull BumpsCreateRequest bumpsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -130,18 +131,23 @@ public class BumpsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call bumpsCreateValidateBeforeCall(@javax.annotation.Nonnull BumpsCreateRequest bumpsCreateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call bumpsCreateValidateBeforeCall(@javax.annotation.Nonnull BumpsCreateRequest bumpsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'bumpsCreateRequest' is set
         if (bumpsCreateRequest == null) {
             throw new ApiException("Missing the required parameter 'bumpsCreateRequest' when calling bumpsCreate(Async)");
         }
 
-        return bumpsCreateCall(bumpsCreateRequest, _callback);
+        return bumpsCreateCall(bumpsCreateRequest, idempotencyKey, _callback);
 
     }
 
@@ -149,6 +155,7 @@ public class BumpsApi {
      * Offer one of the creator’s products as a checkout add-on.
      * 
      * @param bumpsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -159,8 +166,8 @@ public class BumpsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object bumpsCreate(@javax.annotation.Nonnull BumpsCreateRequest bumpsCreateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = bumpsCreateWithHttpInfo(bumpsCreateRequest);
+    public Object bumpsCreate(@javax.annotation.Nonnull BumpsCreateRequest bumpsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = bumpsCreateWithHttpInfo(bumpsCreateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -168,6 +175,7 @@ public class BumpsApi {
      * Offer one of the creator’s products as a checkout add-on.
      * 
      * @param bumpsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -178,8 +186,8 @@ public class BumpsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> bumpsCreateWithHttpInfo(@javax.annotation.Nonnull BumpsCreateRequest bumpsCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = bumpsCreateValidateBeforeCall(bumpsCreateRequest, null);
+    public ApiResponse<Object> bumpsCreateWithHttpInfo(@javax.annotation.Nonnull BumpsCreateRequest bumpsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = bumpsCreateValidateBeforeCall(bumpsCreateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -188,6 +196,7 @@ public class BumpsApi {
      * Offer one of the creator’s products as a checkout add-on. (asynchronously)
      * 
      * @param bumpsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -199,9 +208,9 @@ public class BumpsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call bumpsCreateAsync(@javax.annotation.Nonnull BumpsCreateRequest bumpsCreateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call bumpsCreateAsync(@javax.annotation.Nonnull BumpsCreateRequest bumpsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = bumpsCreateValidateBeforeCall(bumpsCreateRequest, _callback);
+        okhttp3.Call localVarCall = bumpsCreateValidateBeforeCall(bumpsCreateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -209,6 +218,7 @@ public class BumpsApi {
     /**
      * Build call for bumpsDelete
      * @param bumpId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -220,7 +230,7 @@ public class BumpsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call bumpsDeleteCall(@javax.annotation.Nonnull String bumpId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call bumpsDeleteCall(@javax.annotation.Nonnull String bumpId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -261,18 +271,23 @@ public class BumpsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call bumpsDeleteValidateBeforeCall(@javax.annotation.Nonnull String bumpId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call bumpsDeleteValidateBeforeCall(@javax.annotation.Nonnull String bumpId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'bumpId' is set
         if (bumpId == null) {
             throw new ApiException("Missing the required parameter 'bumpId' when calling bumpsDelete(Async)");
         }
 
-        return bumpsDeleteCall(bumpId, _callback);
+        return bumpsDeleteCall(bumpId, idempotencyKey, _callback);
 
     }
 
@@ -280,6 +295,7 @@ public class BumpsApi {
      * Delete an order bump.
      * 
      * @param bumpId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -290,8 +306,8 @@ public class BumpsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object bumpsDelete(@javax.annotation.Nonnull String bumpId) throws ApiException {
-        ApiResponse<Object> localVarResp = bumpsDeleteWithHttpInfo(bumpId);
+    public Object bumpsDelete(@javax.annotation.Nonnull String bumpId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = bumpsDeleteWithHttpInfo(bumpId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -299,6 +315,7 @@ public class BumpsApi {
      * Delete an order bump.
      * 
      * @param bumpId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -309,8 +326,8 @@ public class BumpsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> bumpsDeleteWithHttpInfo(@javax.annotation.Nonnull String bumpId) throws ApiException {
-        okhttp3.Call localVarCall = bumpsDeleteValidateBeforeCall(bumpId, null);
+    public ApiResponse<Object> bumpsDeleteWithHttpInfo(@javax.annotation.Nonnull String bumpId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = bumpsDeleteValidateBeforeCall(bumpId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -319,6 +336,7 @@ public class BumpsApi {
      * Delete an order bump. (asynchronously)
      * 
      * @param bumpId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -330,9 +348,9 @@ public class BumpsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call bumpsDeleteAsync(@javax.annotation.Nonnull String bumpId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call bumpsDeleteAsync(@javax.annotation.Nonnull String bumpId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = bumpsDeleteValidateBeforeCall(bumpId, _callback);
+        okhttp3.Call localVarCall = bumpsDeleteValidateBeforeCall(bumpId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -462,6 +480,7 @@ public class BumpsApi {
      * Build call for bumpsUpdate
      * @param bumpId  (required)
      * @param discountsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -473,7 +492,7 @@ public class BumpsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call bumpsUpdateCall(@javax.annotation.Nonnull String bumpId, @javax.annotation.Nonnull DiscountsUpdateRequest discountsUpdateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call bumpsUpdateCall(@javax.annotation.Nonnull String bumpId, @javax.annotation.Nonnull DiscountsUpdateRequest discountsUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -515,12 +534,17 @@ public class BumpsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call bumpsUpdateValidateBeforeCall(@javax.annotation.Nonnull String bumpId, @javax.annotation.Nonnull DiscountsUpdateRequest discountsUpdateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call bumpsUpdateValidateBeforeCall(@javax.annotation.Nonnull String bumpId, @javax.annotation.Nonnull DiscountsUpdateRequest discountsUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'bumpId' is set
         if (bumpId == null) {
             throw new ApiException("Missing the required parameter 'bumpId' when calling bumpsUpdate(Async)");
@@ -531,7 +555,7 @@ public class BumpsApi {
             throw new ApiException("Missing the required parameter 'discountsUpdateRequest' when calling bumpsUpdate(Async)");
         }
 
-        return bumpsUpdateCall(bumpId, discountsUpdateRequest, _callback);
+        return bumpsUpdateCall(bumpId, discountsUpdateRequest, idempotencyKey, _callback);
 
     }
 
@@ -540,6 +564,7 @@ public class BumpsApi {
      * 
      * @param bumpId  (required)
      * @param discountsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -550,8 +575,8 @@ public class BumpsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object bumpsUpdate(@javax.annotation.Nonnull String bumpId, @javax.annotation.Nonnull DiscountsUpdateRequest discountsUpdateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = bumpsUpdateWithHttpInfo(bumpId, discountsUpdateRequest);
+    public Object bumpsUpdate(@javax.annotation.Nonnull String bumpId, @javax.annotation.Nonnull DiscountsUpdateRequest discountsUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = bumpsUpdateWithHttpInfo(bumpId, discountsUpdateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -560,6 +585,7 @@ public class BumpsApi {
      * 
      * @param bumpId  (required)
      * @param discountsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -570,8 +596,8 @@ public class BumpsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> bumpsUpdateWithHttpInfo(@javax.annotation.Nonnull String bumpId, @javax.annotation.Nonnull DiscountsUpdateRequest discountsUpdateRequest) throws ApiException {
-        okhttp3.Call localVarCall = bumpsUpdateValidateBeforeCall(bumpId, discountsUpdateRequest, null);
+    public ApiResponse<Object> bumpsUpdateWithHttpInfo(@javax.annotation.Nonnull String bumpId, @javax.annotation.Nonnull DiscountsUpdateRequest discountsUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = bumpsUpdateValidateBeforeCall(bumpId, discountsUpdateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -581,6 +607,7 @@ public class BumpsApi {
      * 
      * @param bumpId  (required)
      * @param discountsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -592,9 +619,9 @@ public class BumpsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call bumpsUpdateAsync(@javax.annotation.Nonnull String bumpId, @javax.annotation.Nonnull DiscountsUpdateRequest discountsUpdateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call bumpsUpdateAsync(@javax.annotation.Nonnull String bumpId, @javax.annotation.Nonnull DiscountsUpdateRequest discountsUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = bumpsUpdateValidateBeforeCall(bumpId, discountsUpdateRequest, _callback);
+        okhttp3.Call localVarCall = bumpsUpdateValidateBeforeCall(bumpId, discountsUpdateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

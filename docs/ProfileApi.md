@@ -16,7 +16,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="profileAvatarDelete"></a>
 # **profileAvatarDelete**
-> Object profileAvatarDelete()
+> Object profileAvatarDelete(idempotencyKey)
 
 Remove the avatar.
 
@@ -44,8 +44,9 @@ public class Example {
     atlas.setAccessToken("YOUR ACCESS TOKEN");
 
     ProfileApi apiInstance = new ProfileApi(defaultClient);
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.profileAvatarDelete();
+      Object result = apiInstance.profileAvatarDelete(idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProfileApi#profileAvatarDelete");
@@ -59,7 +60,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -82,7 +86,7 @@ This endpoint does not need any parameter.
 
 <a id="profileAvatarUpload"></a>
 # **profileAvatarUpload**
-> Object profileAvatarUpload(_file)
+> Object profileAvatarUpload(_file, idempotencyKey)
 
 Replace the avatar (multipart, part \&quot;file\&quot;).
 
@@ -111,8 +115,9 @@ public class Example {
 
     ProfileApi apiInstance = new ProfileApi(defaultClient);
     String _file = "_file_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.profileAvatarUpload(_file);
+      Object result = apiInstance.profileAvatarUpload(_file, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProfileApi#profileAvatarUpload");
@@ -130,6 +135,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **_file** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -284,7 +290,7 @@ This endpoint does not need any parameter.
 
 <a id="profileSettingsUpdate"></a>
 # **profileSettingsUpdate**
-> Object profileSettingsUpdate(profileSettingsUpdateRequest)
+> Object profileSettingsUpdate(profileSettingsUpdateRequest, idempotencyKey)
 
 Change the timezone or language. Name, bio and social links are PATCH /me.
 
@@ -313,8 +319,9 @@ public class Example {
 
     ProfileApi apiInstance = new ProfileApi(defaultClient);
     ProfileSettingsUpdateRequest profileSettingsUpdateRequest = new ProfileSettingsUpdateRequest(); // ProfileSettingsUpdateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.profileSettingsUpdate(profileSettingsUpdateRequest);
+      Object result = apiInstance.profileSettingsUpdate(profileSettingsUpdateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProfileApi#profileSettingsUpdate");
@@ -332,6 +339,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **profileSettingsUpdateRequest** | [**ProfileSettingsUpdateRequest**](ProfileSettingsUpdateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -354,7 +362,7 @@ public class Example {
 
 <a id="profileUpdate"></a>
 # **profileUpdate**
-> Object profileUpdate(profileUpdateRequest)
+> Object profileUpdate(profileUpdateRequest, idempotencyKey)
 
 Change the display name, bio or social links. Social links replace the whole set.
 
@@ -383,8 +391,9 @@ public class Example {
 
     ProfileApi apiInstance = new ProfileApi(defaultClient);
     ProfileUpdateRequest profileUpdateRequest = new ProfileUpdateRequest(); // ProfileUpdateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.profileUpdate(profileUpdateRequest);
+      Object result = apiInstance.profileUpdate(profileUpdateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProfileApi#profileUpdate");
@@ -402,6 +411,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **profileUpdateRequest** | [**ProfileUpdateRequest**](ProfileUpdateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -494,7 +504,7 @@ public class Example {
 
 <a id="profileUsernameUpdate"></a>
 # **profileUsernameUpdate**
-> Object profileUsernameUpdate(profileUsernameUpdateRequest)
+> Object profileUsernameUpdate(profileUsernameUpdateRequest, idempotencyKey)
 
 Change the username. The page moves to the new address and old links to it stop working.
 
@@ -523,8 +533,9 @@ public class Example {
 
     ProfileApi apiInstance = new ProfileApi(defaultClient);
     ProfileUsernameUpdateRequest profileUsernameUpdateRequest = new ProfileUsernameUpdateRequest(); // ProfileUsernameUpdateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.profileUsernameUpdate(profileUsernameUpdateRequest);
+      Object result = apiInstance.profileUsernameUpdate(profileUsernameUpdateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProfileApi#profileUsernameUpdate");
@@ -542,6 +553,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **profileUsernameUpdateRequest** | [**ProfileUsernameUpdateRequest**](ProfileUsernameUpdateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

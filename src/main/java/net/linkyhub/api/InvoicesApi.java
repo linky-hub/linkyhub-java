@@ -79,6 +79,7 @@ public class InvoicesApi {
     /**
      * Build call for invoicesCreate
      * @param invoicesCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -90,7 +91,7 @@ public class InvoicesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call invoicesCreateCall(@javax.annotation.Nonnull InvoicesCreateRequest invoicesCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call invoicesCreateCall(@javax.annotation.Nonnull InvoicesCreateRequest invoicesCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -131,18 +132,23 @@ public class InvoicesApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call invoicesCreateValidateBeforeCall(@javax.annotation.Nonnull InvoicesCreateRequest invoicesCreateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call invoicesCreateValidateBeforeCall(@javax.annotation.Nonnull InvoicesCreateRequest invoicesCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'invoicesCreateRequest' is set
         if (invoicesCreateRequest == null) {
             throw new ApiException("Missing the required parameter 'invoicesCreateRequest' when calling invoicesCreate(Async)");
         }
 
-        return invoicesCreateCall(invoicesCreateRequest, _callback);
+        return invoicesCreateCall(invoicesCreateRequest, idempotencyKey, _callback);
 
     }
 
@@ -150,6 +156,7 @@ public class InvoicesApi {
      * Create a one-line draft invoice.
      * 
      * @param invoicesCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -160,8 +167,8 @@ public class InvoicesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object invoicesCreate(@javax.annotation.Nonnull InvoicesCreateRequest invoicesCreateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = invoicesCreateWithHttpInfo(invoicesCreateRequest);
+    public Object invoicesCreate(@javax.annotation.Nonnull InvoicesCreateRequest invoicesCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = invoicesCreateWithHttpInfo(invoicesCreateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -169,6 +176,7 @@ public class InvoicesApi {
      * Create a one-line draft invoice.
      * 
      * @param invoicesCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -179,8 +187,8 @@ public class InvoicesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> invoicesCreateWithHttpInfo(@javax.annotation.Nonnull InvoicesCreateRequest invoicesCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = invoicesCreateValidateBeforeCall(invoicesCreateRequest, null);
+    public ApiResponse<Object> invoicesCreateWithHttpInfo(@javax.annotation.Nonnull InvoicesCreateRequest invoicesCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = invoicesCreateValidateBeforeCall(invoicesCreateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -189,6 +197,7 @@ public class InvoicesApi {
      * Create a one-line draft invoice. (asynchronously)
      * 
      * @param invoicesCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -200,9 +209,9 @@ public class InvoicesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call invoicesCreateAsync(@javax.annotation.Nonnull InvoicesCreateRequest invoicesCreateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call invoicesCreateAsync(@javax.annotation.Nonnull InvoicesCreateRequest invoicesCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = invoicesCreateValidateBeforeCall(invoicesCreateRequest, _callback);
+        okhttp3.Call localVarCall = invoicesCreateValidateBeforeCall(invoicesCreateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -210,6 +219,7 @@ public class InvoicesApi {
     /**
      * Build call for invoicesDelete
      * @param invoiceId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -221,7 +231,7 @@ public class InvoicesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call invoicesDeleteCall(@javax.annotation.Nonnull String invoiceId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call invoicesDeleteCall(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -262,18 +272,23 @@ public class InvoicesApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call invoicesDeleteValidateBeforeCall(@javax.annotation.Nonnull String invoiceId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call invoicesDeleteValidateBeforeCall(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'invoiceId' is set
         if (invoiceId == null) {
             throw new ApiException("Missing the required parameter 'invoiceId' when calling invoicesDelete(Async)");
         }
 
-        return invoicesDeleteCall(invoiceId, _callback);
+        return invoicesDeleteCall(invoiceId, idempotencyKey, _callback);
 
     }
 
@@ -281,6 +296,7 @@ public class InvoicesApi {
      * Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
      * 
      * @param invoiceId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -291,8 +307,8 @@ public class InvoicesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object invoicesDelete(@javax.annotation.Nonnull String invoiceId) throws ApiException {
-        ApiResponse<Object> localVarResp = invoicesDeleteWithHttpInfo(invoiceId);
+    public Object invoicesDelete(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = invoicesDeleteWithHttpInfo(invoiceId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -300,6 +316,7 @@ public class InvoicesApi {
      * Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
      * 
      * @param invoiceId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -310,8 +327,8 @@ public class InvoicesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> invoicesDeleteWithHttpInfo(@javax.annotation.Nonnull String invoiceId) throws ApiException {
-        okhttp3.Call localVarCall = invoicesDeleteValidateBeforeCall(invoiceId, null);
+    public ApiResponse<Object> invoicesDeleteWithHttpInfo(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = invoicesDeleteValidateBeforeCall(invoiceId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -320,6 +337,7 @@ public class InvoicesApi {
      * Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous. (asynchronously)
      * 
      * @param invoiceId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -331,9 +349,9 @@ public class InvoicesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call invoicesDeleteAsync(@javax.annotation.Nonnull String invoiceId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call invoicesDeleteAsync(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = invoicesDeleteValidateBeforeCall(invoiceId, _callback);
+        okhttp3.Call localVarCall = invoicesDeleteValidateBeforeCall(invoiceId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -594,6 +612,7 @@ public class InvoicesApi {
      * Build call for invoicesReplace
      * @param invoiceId  (required)
      * @param invoicesReplaceRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -605,7 +624,7 @@ public class InvoicesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call invoicesReplaceCall(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nonnull InvoicesReplaceRequest invoicesReplaceRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call invoicesReplaceCall(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nonnull InvoicesReplaceRequest invoicesReplaceRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -647,12 +666,17 @@ public class InvoicesApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call invoicesReplaceValidateBeforeCall(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nonnull InvoicesReplaceRequest invoicesReplaceRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call invoicesReplaceValidateBeforeCall(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nonnull InvoicesReplaceRequest invoicesReplaceRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'invoiceId' is set
         if (invoiceId == null) {
             throw new ApiException("Missing the required parameter 'invoiceId' when calling invoicesReplace(Async)");
@@ -663,7 +687,7 @@ public class InvoicesApi {
             throw new ApiException("Missing the required parameter 'invoicesReplaceRequest' when calling invoicesReplace(Async)");
         }
 
-        return invoicesReplaceCall(invoiceId, invoicesReplaceRequest, _callback);
+        return invoicesReplaceCall(invoiceId, invoicesReplaceRequest, idempotencyKey, _callback);
 
     }
 
@@ -672,6 +696,7 @@ public class InvoicesApi {
      * 
      * @param invoiceId  (required)
      * @param invoicesReplaceRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -682,8 +707,8 @@ public class InvoicesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object invoicesReplace(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nonnull InvoicesReplaceRequest invoicesReplaceRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = invoicesReplaceWithHttpInfo(invoiceId, invoicesReplaceRequest);
+    public Object invoicesReplace(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nonnull InvoicesReplaceRequest invoicesReplaceRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = invoicesReplaceWithHttpInfo(invoiceId, invoicesReplaceRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -692,6 +717,7 @@ public class InvoicesApi {
      * 
      * @param invoiceId  (required)
      * @param invoicesReplaceRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -702,8 +728,8 @@ public class InvoicesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> invoicesReplaceWithHttpInfo(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nonnull InvoicesReplaceRequest invoicesReplaceRequest) throws ApiException {
-        okhttp3.Call localVarCall = invoicesReplaceValidateBeforeCall(invoiceId, invoicesReplaceRequest, null);
+    public ApiResponse<Object> invoicesReplaceWithHttpInfo(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nonnull InvoicesReplaceRequest invoicesReplaceRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = invoicesReplaceValidateBeforeCall(invoiceId, invoicesReplaceRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -713,6 +739,7 @@ public class InvoicesApi {
      * 
      * @param invoiceId  (required)
      * @param invoicesReplaceRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -724,9 +751,9 @@ public class InvoicesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call invoicesReplaceAsync(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nonnull InvoicesReplaceRequest invoicesReplaceRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call invoicesReplaceAsync(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nonnull InvoicesReplaceRequest invoicesReplaceRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = invoicesReplaceValidateBeforeCall(invoiceId, invoicesReplaceRequest, _callback);
+        okhttp3.Call localVarCall = invoicesReplaceValidateBeforeCall(invoiceId, invoicesReplaceRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -734,6 +761,7 @@ public class InvoicesApi {
     /**
      * Build call for invoicesSend
      * @param invoiceId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -745,7 +773,7 @@ public class InvoicesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call invoicesSendCall(@javax.annotation.Nonnull String invoiceId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call invoicesSendCall(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -786,18 +814,23 @@ public class InvoicesApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call invoicesSendValidateBeforeCall(@javax.annotation.Nonnull String invoiceId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call invoicesSendValidateBeforeCall(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'invoiceId' is set
         if (invoiceId == null) {
             throw new ApiException("Missing the required parameter 'invoiceId' when calling invoicesSend(Async)");
         }
 
-        return invoicesSendCall(invoiceId, _callback);
+        return invoicesSendCall(invoiceId, idempotencyKey, _callback);
 
     }
 
@@ -805,6 +838,7 @@ public class InvoicesApi {
      * Mark an invoice sent and email the client its link.
      * 
      * @param invoiceId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -815,8 +849,8 @@ public class InvoicesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object invoicesSend(@javax.annotation.Nonnull String invoiceId) throws ApiException {
-        ApiResponse<Object> localVarResp = invoicesSendWithHttpInfo(invoiceId);
+    public Object invoicesSend(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = invoicesSendWithHttpInfo(invoiceId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -824,6 +858,7 @@ public class InvoicesApi {
      * Mark an invoice sent and email the client its link.
      * 
      * @param invoiceId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -834,8 +869,8 @@ public class InvoicesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> invoicesSendWithHttpInfo(@javax.annotation.Nonnull String invoiceId) throws ApiException {
-        okhttp3.Call localVarCall = invoicesSendValidateBeforeCall(invoiceId, null);
+    public ApiResponse<Object> invoicesSendWithHttpInfo(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = invoicesSendValidateBeforeCall(invoiceId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -844,6 +879,7 @@ public class InvoicesApi {
      * Mark an invoice sent and email the client its link. (asynchronously)
      * 
      * @param invoiceId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -855,9 +891,9 @@ public class InvoicesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call invoicesSendAsync(@javax.annotation.Nonnull String invoiceId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call invoicesSendAsync(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = invoicesSendValidateBeforeCall(invoiceId, _callback);
+        okhttp3.Call localVarCall = invoicesSendValidateBeforeCall(invoiceId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -866,6 +902,7 @@ public class InvoicesApi {
      * Build call for invoicesUpdate
      * @param invoiceId  (required)
      * @param invoicesUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -877,7 +914,7 @@ public class InvoicesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call invoicesUpdateCall(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nonnull InvoicesUpdateRequest invoicesUpdateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call invoicesUpdateCall(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nonnull InvoicesUpdateRequest invoicesUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -919,12 +956,17 @@ public class InvoicesApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call invoicesUpdateValidateBeforeCall(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nonnull InvoicesUpdateRequest invoicesUpdateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call invoicesUpdateValidateBeforeCall(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nonnull InvoicesUpdateRequest invoicesUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'invoiceId' is set
         if (invoiceId == null) {
             throw new ApiException("Missing the required parameter 'invoiceId' when calling invoicesUpdate(Async)");
@@ -935,7 +977,7 @@ public class InvoicesApi {
             throw new ApiException("Missing the required parameter 'invoicesUpdateRequest' when calling invoicesUpdate(Async)");
         }
 
-        return invoicesUpdateCall(invoiceId, invoicesUpdateRequest, _callback);
+        return invoicesUpdateCall(invoiceId, invoicesUpdateRequest, idempotencyKey, _callback);
 
     }
 
@@ -944,6 +986,7 @@ public class InvoicesApi {
      * 
      * @param invoiceId  (required)
      * @param invoicesUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -954,8 +997,8 @@ public class InvoicesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object invoicesUpdate(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nonnull InvoicesUpdateRequest invoicesUpdateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = invoicesUpdateWithHttpInfo(invoiceId, invoicesUpdateRequest);
+    public Object invoicesUpdate(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nonnull InvoicesUpdateRequest invoicesUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = invoicesUpdateWithHttpInfo(invoiceId, invoicesUpdateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -964,6 +1007,7 @@ public class InvoicesApi {
      * 
      * @param invoiceId  (required)
      * @param invoicesUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -974,8 +1018,8 @@ public class InvoicesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> invoicesUpdateWithHttpInfo(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nonnull InvoicesUpdateRequest invoicesUpdateRequest) throws ApiException {
-        okhttp3.Call localVarCall = invoicesUpdateValidateBeforeCall(invoiceId, invoicesUpdateRequest, null);
+    public ApiResponse<Object> invoicesUpdateWithHttpInfo(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nonnull InvoicesUpdateRequest invoicesUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = invoicesUpdateValidateBeforeCall(invoiceId, invoicesUpdateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -985,6 +1029,7 @@ public class InvoicesApi {
      * 
      * @param invoiceId  (required)
      * @param invoicesUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -996,9 +1041,9 @@ public class InvoicesApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call invoicesUpdateAsync(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nonnull InvoicesUpdateRequest invoicesUpdateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call invoicesUpdateAsync(@javax.annotation.Nonnull String invoiceId, @javax.annotation.Nonnull InvoicesUpdateRequest invoicesUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = invoicesUpdateValidateBeforeCall(invoiceId, invoicesUpdateRequest, _callback);
+        okhttp3.Call localVarCall = invoicesUpdateValidateBeforeCall(invoiceId, invoicesUpdateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

@@ -20,7 +20,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="appsCreate"></a>
 # **appsCreate**
-> Object appsCreate(appsCreateRequest)
+> Object appsCreate(appsCreateRequest, idempotencyKey)
 
 Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
 
@@ -45,8 +45,9 @@ public class Example {
 
     AppsApi apiInstance = new AppsApi(defaultClient);
     AppsCreateRequest appsCreateRequest = new AppsCreateRequest(); // AppsCreateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.appsCreate(appsCreateRequest);
+      Object result = apiInstance.appsCreate(appsCreateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppsApi#appsCreate");
@@ -64,6 +65,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **appsCreateRequest** | [**AppsCreateRequest**](AppsCreateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -86,7 +88,7 @@ public class Example {
 
 <a id="appsDelete"></a>
 # **appsDelete**
-> Object appsDelete(appId)
+> Object appsDelete(appId, idempotencyKey)
 
 Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
 
@@ -111,8 +113,9 @@ public class Example {
 
     AppsApi apiInstance = new AppsApi(defaultClient);
     String appId = "appId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.appsDelete(appId);
+      Object result = apiInstance.appsDelete(appId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppsApi#appsDelete");
@@ -130,6 +133,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **appId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -280,7 +284,7 @@ This endpoint does not need any parameter.
 
 <a id="appsRotateSecret"></a>
 # **appsRotateSecret**
-> Object appsRotateSecret(appId)
+> Object appsRotateSecret(appId, idempotencyKey)
 
 A new client secret, returned once. The old one keeps working for 24 hours.
 
@@ -305,8 +309,9 @@ public class Example {
 
     AppsApi apiInstance = new AppsApi(defaultClient);
     String appId = "appId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.appsRotateSecret(appId);
+      Object result = apiInstance.appsRotateSecret(appId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppsApi#appsRotateSecret");
@@ -324,6 +329,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **appId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -346,7 +352,7 @@ public class Example {
 
 <a id="appsSubmit"></a>
 # **appsSubmit**
-> Object appsSubmit(appId)
+> Object appsSubmit(appId, idempotencyKey)
 
 Ask Linky Hub to review the app. Once approved, any creator can connect it.
 
@@ -371,8 +377,9 @@ public class Example {
 
     AppsApi apiInstance = new AppsApi(defaultClient);
     String appId = "appId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.appsSubmit(appId);
+      Object result = apiInstance.appsSubmit(appId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppsApi#appsSubmit");
@@ -390,6 +397,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **appId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -412,7 +420,7 @@ public class Example {
 
 <a id="appsUpdate"></a>
 # **appsUpdate**
-> Object appsUpdate(appId, appsUpdateRequest)
+> Object appsUpdate(appId, appsUpdateRequest, idempotencyKey)
 
 Change an app’s listing and registration. Only the fields sent change; redirectUris and scopes replace the lists.
 
@@ -438,8 +446,9 @@ public class Example {
     AppsApi apiInstance = new AppsApi(defaultClient);
     String appId = "appId_example"; // String | 
     AppsUpdateRequest appsUpdateRequest = new AppsUpdateRequest(); // AppsUpdateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.appsUpdate(appId, appsUpdateRequest);
+      Object result = apiInstance.appsUpdate(appId, appsUpdateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppsApi#appsUpdate");
@@ -458,6 +467,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **appId** | **String**|  | |
 | **appsUpdateRequest** | [**AppsUpdateRequest**](AppsUpdateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -480,7 +490,7 @@ public class Example {
 
 <a id="appsWebhookDelete"></a>
 # **appsWebhookDelete**
-> Object appsWebhookDelete(appId)
+> Object appsWebhookDelete(appId, idempotencyKey)
 
 Remove the app’s webhook. Deliveries stop.
 
@@ -505,8 +515,9 @@ public class Example {
 
     AppsApi apiInstance = new AppsApi(defaultClient);
     String appId = "appId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.appsWebhookDelete(appId);
+      Object result = apiInstance.appsWebhookDelete(appId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppsApi#appsWebhookDelete");
@@ -524,6 +535,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **appId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -612,7 +624,7 @@ public class Example {
 
 <a id="appsWebhookRotateSecret"></a>
 # **appsWebhookRotateSecret**
-> Object appsWebhookRotateSecret(appId)
+> Object appsWebhookRotateSecret(appId, idempotencyKey)
 
 A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
 
@@ -637,8 +649,9 @@ public class Example {
 
     AppsApi apiInstance = new AppsApi(defaultClient);
     String appId = "appId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.appsWebhookRotateSecret(appId);
+      Object result = apiInstance.appsWebhookRotateSecret(appId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppsApi#appsWebhookRotateSecret");
@@ -656,6 +669,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **appId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -678,7 +692,7 @@ public class Example {
 
 <a id="appsWebhookSet"></a>
 # **appsWebhookSet**
-> Object appsWebhookSet(appId, appsWebhookSetRequest)
+> Object appsWebhookSet(appId, appsWebhookSetRequest, idempotencyKey)
 
 Set the app’s one webhook URL and events (https on a public host). The signing secret (whsec_…) is returned only when the webhook is first created; it is null on later calls.
 
@@ -704,8 +718,9 @@ public class Example {
     AppsApi apiInstance = new AppsApi(defaultClient);
     String appId = "appId_example"; // String | 
     AppsWebhookSetRequest appsWebhookSetRequest = new AppsWebhookSetRequest(); // AppsWebhookSetRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.appsWebhookSet(appId, appsWebhookSetRequest);
+      Object result = apiInstance.appsWebhookSet(appId, appsWebhookSetRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppsApi#appsWebhookSet");
@@ -724,6 +739,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **appId** | **String**|  | |
 | **appsWebhookSetRequest** | [**AppsWebhookSetRequest**](AppsWebhookSetRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -746,7 +762,7 @@ public class Example {
 
 <a id="appsWebhookTest"></a>
 # **appsWebhookTest**
-> Object appsWebhookTest(appId)
+> Object appsWebhookTest(appId, idempotencyKey)
 
 Send one signed &#x60;ping&#x60; event to the webhook URL, about your own account. The answer describes the delivery attempt.
 
@@ -771,8 +787,9 @@ public class Example {
 
     AppsApi apiInstance = new AppsApi(defaultClient);
     String appId = "appId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.appsWebhookTest(appId);
+      Object result = apiInstance.appsWebhookTest(appId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppsApi#appsWebhookTest");
@@ -790,6 +807,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **appId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

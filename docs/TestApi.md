@@ -10,7 +10,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="testOrdersCreate"></a>
 # **testOrdersCreate**
-> Object testOrdersCreate(testOrdersCreateRequest)
+> Object testOrdersCreate(testOrdersCreateRequest, idempotencyKey)
 
 Test mode: create a PAID order flagged test:true on the creator’s product and fire order.paid. Only for an app in development acting for its owner, or a personal API key. No money moves, the buyer is never emailed, and test orders are left out of earnings, analytics, payouts and salesCount.
 
@@ -39,8 +39,9 @@ public class Example {
 
     TestApi apiInstance = new TestApi(defaultClient);
     TestOrdersCreateRequest testOrdersCreateRequest = new TestOrdersCreateRequest(); // TestOrdersCreateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.testOrdersCreate(testOrdersCreateRequest);
+      Object result = apiInstance.testOrdersCreate(testOrdersCreateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TestApi#testOrdersCreate");
@@ -58,6 +59,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **testOrdersCreateRequest** | [**TestOrdersCreateRequest**](TestOrdersCreateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -80,7 +82,7 @@ public class Example {
 
 <a id="testOrdersRefund"></a>
 # **testOrdersRefund**
-> Object testOrdersRefund(orderId, ordersRefundRequest)
+> Object testOrdersRefund(orderId, ordersRefundRequest, idempotencyKey)
 
 Refund a test order in full or in part. Nothing goes through Stripe; the order is marked refunded and order.refunded fires. Idempotency-Key is optional here. Real orders use POST /orders/{orderId}/refunds.
 
@@ -110,8 +112,9 @@ public class Example {
     TestApi apiInstance = new TestApi(defaultClient);
     String orderId = "orderId_example"; // String | 
     OrdersRefundRequest ordersRefundRequest = new OrdersRefundRequest(); // OrdersRefundRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.testOrdersRefund(orderId, ordersRefundRequest);
+      Object result = apiInstance.testOrdersRefund(orderId, ordersRefundRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TestApi#testOrdersRefund");
@@ -130,6 +133,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **orderId** | **String**|  | |
 | **ordersRefundRequest** | [**OrdersRefundRequest**](OrdersRefundRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

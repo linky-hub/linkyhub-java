@@ -144,7 +144,7 @@ This endpoint does not need any parameter.
 
 <a id="templatesSubmit"></a>
 # **templatesSubmit**
-> Object templatesSubmit(templatesSubmitRequest)
+> Object templatesSubmit(templatesSubmitRequest, idempotencyKey)
 
 Submit the page’s layout and look to the template gallery. Links and text are stripped first.
 
@@ -173,8 +173,9 @@ public class Example {
 
     TemplatesApi apiInstance = new TemplatesApi(defaultClient);
     TemplatesSubmitRequest templatesSubmitRequest = new TemplatesSubmitRequest(); // TemplatesSubmitRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.templatesSubmit(templatesSubmitRequest);
+      Object result = apiInstance.templatesSubmit(templatesSubmitRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TemplatesApi#templatesSubmit");
@@ -192,6 +193,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **templatesSubmitRequest** | [**TemplatesSubmitRequest**](TemplatesSubmitRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -214,7 +216,7 @@ public class Example {
 
 <a id="templatesWithdraw"></a>
 # **templatesWithdraw**
-> Object templatesWithdraw(templateId)
+> Object templatesWithdraw(templateId, idempotencyKey)
 
 Withdraw a submission that is still waiting for review.
 
@@ -243,8 +245,9 @@ public class Example {
 
     TemplatesApi apiInstance = new TemplatesApi(defaultClient);
     String templateId = "templateId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.templatesWithdraw(templateId);
+      Object result = apiInstance.templatesWithdraw(templateId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TemplatesApi#templatesWithdraw");
@@ -262,6 +265,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **templateId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

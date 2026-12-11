@@ -78,6 +78,8 @@ public class AppsWebhookSetRequest {
     
     EVENT_REGISTRATION("event.registration"),
     
+    LINK_CLICKED("link.clicked"),
+    
     GRANT_REVOKED("grant.revoked"),
     
     USER_UPDATED("user.updated"),

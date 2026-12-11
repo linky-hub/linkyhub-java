@@ -87,6 +87,8 @@ public class ProfileUpdateRequestSocialLinksInner {
     
     TUMBLR("TUMBLR"),
     
+    DAILYMOTION("DAILYMOTION"),
+    
     BLUESKY("BLUESKY"),
     
     MASTODON("MASTODON"),
@@ -131,6 +133,18 @@ public class ProfileUpdateRequestSocialLinksInner {
     
     KICKSTARTER("KICKSTARTER"),
     
+    EBAY("EBAY"),
+    
+    POSHMARK("POSHMARK"),
+    
+    MERCARI("MERCARI"),
+    
+    DEPOP("DEPOP"),
+    
+    GRAILED("GRAILED"),
+    
+    VINTED("VINTED"),
+    
     VIMEO("VIMEO"),
     
     RUMBLE("RUMBLE"),
@@ -154,6 +168,18 @@ public class ProfileUpdateRequestSocialLinksInner {
     CAMEO("CAMEO"),
     
     CALENDLY("CALENDLY"),
+    
+    WHOP("WHOP"),
+    
+    APP_STORE("APP_STORE"),
+    
+    GOOGLE_PLAY("GOOGLE_PLAY"),
+    
+    CHROME_EXTENSION("CHROME_EXTENSION"),
+    
+    EDGE_ADDON("EDGE_ADDON"),
+    
+    FIREFOX_ADDON("FIREFOX_ADDON"),
     
     EMAIL("EMAIL"),
     

@@ -77,6 +77,7 @@ public class SocialApi {
     /**
      * Build call for socialConnect
      * @param socialConnectRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -88,7 +89,7 @@ public class SocialApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call socialConnectCall(@javax.annotation.Nonnull SocialConnectRequest socialConnectRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call socialConnectCall(@javax.annotation.Nonnull SocialConnectRequest socialConnectRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -129,18 +130,23 @@ public class SocialApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call socialConnectValidateBeforeCall(@javax.annotation.Nonnull SocialConnectRequest socialConnectRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call socialConnectValidateBeforeCall(@javax.annotation.Nonnull SocialConnectRequest socialConnectRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'socialConnectRequest' is set
         if (socialConnectRequest == null) {
             throw new ApiException("Missing the required parameter 'socialConnectRequest' when calling socialConnect(Async)");
         }
 
-        return socialConnectCall(socialConnectRequest, _callback);
+        return socialConnectCall(socialConnectRequest, idempotencyKey, _callback);
 
     }
 
@@ -148,6 +154,7 @@ public class SocialApi {
      * Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
      * 
      * @param socialConnectRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -158,8 +165,8 @@ public class SocialApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object socialConnect(@javax.annotation.Nonnull SocialConnectRequest socialConnectRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = socialConnectWithHttpInfo(socialConnectRequest);
+    public Object socialConnect(@javax.annotation.Nonnull SocialConnectRequest socialConnectRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = socialConnectWithHttpInfo(socialConnectRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -167,6 +174,7 @@ public class SocialApi {
      * Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
      * 
      * @param socialConnectRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -177,8 +185,8 @@ public class SocialApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> socialConnectWithHttpInfo(@javax.annotation.Nonnull SocialConnectRequest socialConnectRequest) throws ApiException {
-        okhttp3.Call localVarCall = socialConnectValidateBeforeCall(socialConnectRequest, null);
+    public ApiResponse<Object> socialConnectWithHttpInfo(@javax.annotation.Nonnull SocialConnectRequest socialConnectRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = socialConnectValidateBeforeCall(socialConnectRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -187,6 +195,7 @@ public class SocialApi {
      * Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused. (asynchronously)
      * 
      * @param socialConnectRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -198,9 +207,9 @@ public class SocialApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call socialConnectAsync(@javax.annotation.Nonnull SocialConnectRequest socialConnectRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call socialConnectAsync(@javax.annotation.Nonnull SocialConnectRequest socialConnectRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = socialConnectValidateBeforeCall(socialConnectRequest, _callback);
+        okhttp3.Call localVarCall = socialConnectValidateBeforeCall(socialConnectRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -208,6 +217,7 @@ public class SocialApi {
     /**
      * Build call for socialDisconnect
      * @param accountId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -219,7 +229,7 @@ public class SocialApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call socialDisconnectCall(@javax.annotation.Nonnull String accountId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call socialDisconnectCall(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -260,18 +270,23 @@ public class SocialApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call socialDisconnectValidateBeforeCall(@javax.annotation.Nonnull String accountId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call socialDisconnectValidateBeforeCall(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'accountId' is set
         if (accountId == null) {
             throw new ApiException("Missing the required parameter 'accountId' when calling socialDisconnect(Async)");
         }
 
-        return socialDisconnectCall(accountId, _callback);
+        return socialDisconnectCall(accountId, idempotencyKey, _callback);
 
     }
 
@@ -279,6 +294,7 @@ public class SocialApi {
      * Remove a connected account and its synced posts.
      * 
      * @param accountId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -289,8 +305,8 @@ public class SocialApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object socialDisconnect(@javax.annotation.Nonnull String accountId) throws ApiException {
-        ApiResponse<Object> localVarResp = socialDisconnectWithHttpInfo(accountId);
+    public Object socialDisconnect(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = socialDisconnectWithHttpInfo(accountId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -298,6 +314,7 @@ public class SocialApi {
      * Remove a connected account and its synced posts.
      * 
      * @param accountId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -308,8 +325,8 @@ public class SocialApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> socialDisconnectWithHttpInfo(@javax.annotation.Nonnull String accountId) throws ApiException {
-        okhttp3.Call localVarCall = socialDisconnectValidateBeforeCall(accountId, null);
+    public ApiResponse<Object> socialDisconnectWithHttpInfo(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = socialDisconnectValidateBeforeCall(accountId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -318,6 +335,7 @@ public class SocialApi {
      * Remove a connected account and its synced posts. (asynchronously)
      * 
      * @param accountId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -329,9 +347,9 @@ public class SocialApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call socialDisconnectAsync(@javax.annotation.Nonnull String accountId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call socialDisconnectAsync(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = socialDisconnectValidateBeforeCall(accountId, _callback);
+        okhttp3.Call localVarCall = socialDisconnectValidateBeforeCall(accountId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -460,6 +478,7 @@ public class SocialApi {
     /**
      * Build call for socialSync
      * @param accountId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -471,7 +490,7 @@ public class SocialApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call socialSyncCall(@javax.annotation.Nonnull String accountId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call socialSyncCall(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -512,18 +531,23 @@ public class SocialApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call socialSyncValidateBeforeCall(@javax.annotation.Nonnull String accountId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call socialSyncValidateBeforeCall(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'accountId' is set
         if (accountId == null) {
             throw new ApiException("Missing the required parameter 'accountId' when calling socialSync(Async)");
         }
 
-        return socialSyncCall(accountId, _callback);
+        return socialSyncCall(accountId, idempotencyKey, _callback);
 
     }
 
@@ -531,6 +555,7 @@ public class SocialApi {
      * Refresh a connected account now. It also refreshes hourly on its own.
      * 
      * @param accountId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -541,8 +566,8 @@ public class SocialApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object socialSync(@javax.annotation.Nonnull String accountId) throws ApiException {
-        ApiResponse<Object> localVarResp = socialSyncWithHttpInfo(accountId);
+    public Object socialSync(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = socialSyncWithHttpInfo(accountId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -550,6 +575,7 @@ public class SocialApi {
      * Refresh a connected account now. It also refreshes hourly on its own.
      * 
      * @param accountId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -560,8 +586,8 @@ public class SocialApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> socialSyncWithHttpInfo(@javax.annotation.Nonnull String accountId) throws ApiException {
-        okhttp3.Call localVarCall = socialSyncValidateBeforeCall(accountId, null);
+    public ApiResponse<Object> socialSyncWithHttpInfo(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = socialSyncValidateBeforeCall(accountId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -570,6 +596,7 @@ public class SocialApi {
      * Refresh a connected account now. It also refreshes hourly on its own. (asynchronously)
      * 
      * @param accountId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -581,9 +608,9 @@ public class SocialApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call socialSyncAsync(@javax.annotation.Nonnull String accountId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call socialSyncAsync(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = socialSyncValidateBeforeCall(accountId, _callback);
+        okhttp3.Call localVarCall = socialSyncValidateBeforeCall(accountId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

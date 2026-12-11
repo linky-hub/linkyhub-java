@@ -23,6 +23,10 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.net.URI;
 import java.util.Arrays;
+import net.linkyhub.model.PagesThemeRequestThemeComponents;
+import net.linkyhub.model.PagesThemeRequestThemeMotion;
+import net.linkyhub.model.PagesThemeRequestThemeResponsive;
+import net.linkyhub.model.PagesThemeRequestThemeTypography;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -91,7 +95,9 @@ public class PagesThemeRequestTheme {
   public enum FontSourceEnum {
     SYSTEM("system"),
     
-    GOOGLE("google");
+    GOOGLE("google"),
+    
+    CUSTOM("custom");
 
     private String value;
 
@@ -140,6 +146,11 @@ public class PagesThemeRequestTheme {
   @SerializedName(SERIALIZED_NAME_FONT_SOURCE)
   @javax.annotation.Nonnull
   private FontSourceEnum fontSource;
+
+  public static final String SERIALIZED_NAME_TYPOGRAPHY = "typography";
+  @SerializedName(SERIALIZED_NAME_TYPOGRAPHY)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeTypography typography;
 
   /**
    * Gets or Sets layout
@@ -350,6 +361,21 @@ public class PagesThemeRequestTheme {
   @javax.annotation.Nullable
   private Object backgroundConfig;
 
+  public static final String SERIALIZED_NAME_MOTION = "motion";
+  @SerializedName(SERIALIZED_NAME_MOTION)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeMotion motion;
+
+  public static final String SERIALIZED_NAME_RESPONSIVE = "responsive";
+  @SerializedName(SERIALIZED_NAME_RESPONSIVE)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeResponsive responsive;
+
+  public static final String SERIALIZED_NAME_COMPONENTS = "components";
+  @SerializedName(SERIALIZED_NAME_COMPONENTS)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeComponents components;
+
   public PagesThemeRequestTheme() {
   }
 
@@ -483,6 +509,25 @@ public class PagesThemeRequestTheme {
 
   public void setFontSource(@javax.annotation.Nonnull FontSourceEnum fontSource) {
     this.fontSource = fontSource;
+  }
+
+
+  public PagesThemeRequestTheme typography(@javax.annotation.Nullable PagesThemeRequestThemeTypography typography) {
+    this.typography = typography;
+    return this;
+  }
+
+  /**
+   * Get typography
+   * @return typography
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeTypography getTypography() {
+    return typography;
+  }
+
+  public void setTypography(@javax.annotation.Nullable PagesThemeRequestThemeTypography typography) {
+    this.typography = typography;
   }
 
 
@@ -620,6 +665,63 @@ public class PagesThemeRequestTheme {
     this.backgroundConfig = backgroundConfig;
   }
 
+
+  public PagesThemeRequestTheme motion(@javax.annotation.Nullable PagesThemeRequestThemeMotion motion) {
+    this.motion = motion;
+    return this;
+  }
+
+  /**
+   * Get motion
+   * @return motion
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeMotion getMotion() {
+    return motion;
+  }
+
+  public void setMotion(@javax.annotation.Nullable PagesThemeRequestThemeMotion motion) {
+    this.motion = motion;
+  }
+
+
+  public PagesThemeRequestTheme responsive(@javax.annotation.Nullable PagesThemeRequestThemeResponsive responsive) {
+    this.responsive = responsive;
+    return this;
+  }
+
+  /**
+   * Get responsive
+   * @return responsive
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeResponsive getResponsive() {
+    return responsive;
+  }
+
+  public void setResponsive(@javax.annotation.Nullable PagesThemeRequestThemeResponsive responsive) {
+    this.responsive = responsive;
+  }
+
+
+  public PagesThemeRequestTheme components(@javax.annotation.Nullable PagesThemeRequestThemeComponents components) {
+    this.components = components;
+    return this;
+  }
+
+  /**
+   * Get components
+   * @return components
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeComponents getComponents() {
+    return components;
+  }
+
+  public void setComponents(@javax.annotation.Nullable PagesThemeRequestThemeComponents components) {
+    this.components = components;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -682,13 +784,17 @@ public class PagesThemeRequestTheme {
         Objects.equals(this.secondaryColor, pagesThemeRequestTheme.secondaryColor) &&
         Objects.equals(this.fontFamily, pagesThemeRequestTheme.fontFamily) &&
         Objects.equals(this.fontSource, pagesThemeRequestTheme.fontSource) &&
+        Objects.equals(this.typography, pagesThemeRequestTheme.typography) &&
         Objects.equals(this.layout, pagesThemeRequestTheme.layout) &&
         Objects.equals(this.buttonStyle, pagesThemeRequestTheme.buttonStyle) &&
         Objects.equals(this.buttonRadius, pagesThemeRequestTheme.buttonRadius) &&
         Objects.equals(this.backgroundType, pagesThemeRequestTheme.backgroundType) &&
         Objects.equals(this.backgroundImageUrl, pagesThemeRequestTheme.backgroundImageUrl) &&
         Objects.equals(this.backgroundVideoUrl, pagesThemeRequestTheme.backgroundVideoUrl) &&
-        Objects.equals(this.backgroundConfig, pagesThemeRequestTheme.backgroundConfig)&&
+        Objects.equals(this.backgroundConfig, pagesThemeRequestTheme.backgroundConfig) &&
+        Objects.equals(this.motion, pagesThemeRequestTheme.motion) &&
+        Objects.equals(this.responsive, pagesThemeRequestTheme.responsive) &&
+        Objects.equals(this.components, pagesThemeRequestTheme.components)&&
         Objects.equals(this.additionalProperties, pagesThemeRequestTheme.additionalProperties);
   }
 
@@ -698,7 +804,7 @@ public class PagesThemeRequestTheme {
 
   @Override
   public int hashCode() {
-    return Objects.hash(backgroundColor, textColor, buttonColor, accentColor, secondaryColor, fontFamily, fontSource, layout, buttonStyle, buttonRadius, backgroundType, backgroundImageUrl, backgroundVideoUrl, backgroundConfig, additionalProperties);
+    return Objects.hash(backgroundColor, textColor, buttonColor, accentColor, secondaryColor, fontFamily, fontSource, typography, layout, buttonStyle, buttonRadius, backgroundType, backgroundImageUrl, backgroundVideoUrl, backgroundConfig, motion, responsive, components, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -719,6 +825,7 @@ public class PagesThemeRequestTheme {
     sb.append("    secondaryColor: ").append(toIndentedString(secondaryColor)).append("\n");
     sb.append("    fontFamily: ").append(toIndentedString(fontFamily)).append("\n");
     sb.append("    fontSource: ").append(toIndentedString(fontSource)).append("\n");
+    sb.append("    typography: ").append(toIndentedString(typography)).append("\n");
     sb.append("    layout: ").append(toIndentedString(layout)).append("\n");
     sb.append("    buttonStyle: ").append(toIndentedString(buttonStyle)).append("\n");
     sb.append("    buttonRadius: ").append(toIndentedString(buttonRadius)).append("\n");
@@ -726,6 +833,9 @@ public class PagesThemeRequestTheme {
     sb.append("    backgroundImageUrl: ").append(toIndentedString(backgroundImageUrl)).append("\n");
     sb.append("    backgroundVideoUrl: ").append(toIndentedString(backgroundVideoUrl)).append("\n");
     sb.append("    backgroundConfig: ").append(toIndentedString(backgroundConfig)).append("\n");
+    sb.append("    motion: ").append(toIndentedString(motion)).append("\n");
+    sb.append("    responsive: ").append(toIndentedString(responsive)).append("\n");
+    sb.append("    components: ").append(toIndentedString(components)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -748,7 +858,7 @@ public class PagesThemeRequestTheme {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("backgroundColor", "textColor", "buttonColor", "accentColor", "secondaryColor", "fontFamily", "fontSource", "layout", "buttonStyle", "buttonRadius", "backgroundType", "backgroundImageUrl", "backgroundVideoUrl", "backgroundConfig"));
+    openapiFields = new HashSet<String>(Arrays.asList("backgroundColor", "textColor", "buttonColor", "accentColor", "secondaryColor", "fontFamily", "fontSource", "typography", "layout", "buttonStyle", "buttonRadius", "backgroundType", "backgroundImageUrl", "backgroundVideoUrl", "backgroundConfig", "motion", "responsive", "components"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("backgroundColor", "textColor", "buttonColor", "accentColor", "secondaryColor", "fontFamily", "fontSource", "layout", "buttonStyle", "buttonRadius", "backgroundType"));
@@ -797,6 +907,10 @@ public class PagesThemeRequestTheme {
       }
       // validate the required field `fontSource`
       FontSourceEnum.validateJsonElement(jsonObj.get("fontSource"));
+      // validate the optional field `typography`
+      if (jsonObj.get("typography") != null && !jsonObj.get("typography").isJsonNull()) {
+        PagesThemeRequestThemeTypography.validateJsonElement(jsonObj.get("typography"));
+      }
       if (!jsonObj.get("layout").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `layout` to be a primitive type in the JSON string but got `%s`", jsonObj.get("layout").toString()));
       }
@@ -817,6 +931,18 @@ public class PagesThemeRequestTheme {
       }
       if ((jsonObj.get("backgroundVideoUrl") != null && !jsonObj.get("backgroundVideoUrl").isJsonNull()) && !jsonObj.get("backgroundVideoUrl").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `backgroundVideoUrl` to be a primitive type in the JSON string but got `%s`", jsonObj.get("backgroundVideoUrl").toString()));
+      }
+      // validate the optional field `motion`
+      if (jsonObj.get("motion") != null && !jsonObj.get("motion").isJsonNull()) {
+        PagesThemeRequestThemeMotion.validateJsonElement(jsonObj.get("motion"));
+      }
+      // validate the optional field `responsive`
+      if (jsonObj.get("responsive") != null && !jsonObj.get("responsive").isJsonNull()) {
+        PagesThemeRequestThemeResponsive.validateJsonElement(jsonObj.get("responsive"));
+      }
+      // validate the optional field `components`
+      if (jsonObj.get("components") != null && !jsonObj.get("components").isJsonNull()) {
+        PagesThemeRequestThemeComponents.validateJsonElement(jsonObj.get("components"));
       }
   }
 

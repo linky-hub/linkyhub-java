@@ -12,7 +12,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="linksCreate"></a>
 # **linksCreate**
-> Object linksCreate(linksCreateRequest)
+> Object linksCreate(linksCreateRequest, idempotencyKey)
 
 Create a short link to a public URL. The slug is generated unless given.
 
@@ -41,8 +41,9 @@ public class Example {
 
     LinksApi apiInstance = new LinksApi(defaultClient);
     LinksCreateRequest linksCreateRequest = new LinksCreateRequest(); // LinksCreateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.linksCreate(linksCreateRequest);
+      Object result = apiInstance.linksCreate(linksCreateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling LinksApi#linksCreate");
@@ -60,6 +61,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **linksCreateRequest** | [**LinksCreateRequest**](LinksCreateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -82,7 +84,7 @@ public class Example {
 
 <a id="linksDelete"></a>
 # **linksDelete**
-> Object linksDelete(linkId)
+> Object linksDelete(linkId, idempotencyKey)
 
 Delete a short link. Anyone following it afterwards gets a 404.
 
@@ -111,8 +113,9 @@ public class Example {
 
     LinksApi apiInstance = new LinksApi(defaultClient);
     String linkId = "linkId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.linksDelete(linkId);
+      Object result = apiInstance.linksDelete(linkId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling LinksApi#linksDelete");
@@ -130,6 +133,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **linkId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -218,7 +222,7 @@ This endpoint does not need any parameter.
 
 <a id="linksUpdate"></a>
 # **linksUpdate**
-> Object linksUpdate(linkId, linksUpdateRequest)
+> Object linksUpdate(linkId, linksUpdateRequest, idempotencyKey)
 
 Change where a short link points, its title, or switch it off.
 
@@ -248,8 +252,9 @@ public class Example {
     LinksApi apiInstance = new LinksApi(defaultClient);
     String linkId = "linkId_example"; // String | 
     LinksUpdateRequest linksUpdateRequest = new LinksUpdateRequest(); // LinksUpdateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.linksUpdate(linkId, linksUpdateRequest);
+      Object result = apiInstance.linksUpdate(linkId, linksUpdateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling LinksApi#linksUpdate");
@@ -268,6 +273,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **linkId** | **String**|  | |
 | **linksUpdateRequest** | [**LinksUpdateRequest**](LinksUpdateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

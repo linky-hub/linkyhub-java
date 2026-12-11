@@ -10,7 +10,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="aiBio"></a>
 # **aiBio**
-> Object aiBio(aiBioRequest)
+> Object aiBio(aiBioRequest, idempotencyKey)
 
 Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
 
@@ -39,8 +39,9 @@ public class Example {
 
     AiApi apiInstance = new AiApi(defaultClient);
     AiBioRequest aiBioRequest = new AiBioRequest(); // AiBioRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.aiBio(aiBioRequest);
+      Object result = apiInstance.aiBio(aiBioRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AiApi#aiBio");
@@ -58,6 +59,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **aiBioRequest** | [**AiBioRequest**](AiBioRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -80,7 +82,7 @@ public class Example {
 
 <a id="aiOptimize"></a>
 # **aiOptimize**
-> Object aiOptimize()
+> Object aiOptimize(idempotencyKey)
 
 Review the creator’s page and suggest improvements. Nothing is changed.
 
@@ -108,8 +110,9 @@ public class Example {
     atlas.setAccessToken("YOUR ACCESS TOKEN");
 
     AiApi apiInstance = new AiApi(defaultClient);
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.aiOptimize();
+      Object result = apiInstance.aiOptimize(idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AiApi#aiOptimize");
@@ -123,7 +126,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

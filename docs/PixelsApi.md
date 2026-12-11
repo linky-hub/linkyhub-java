@@ -11,7 +11,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="pixelsDelete"></a>
 # **pixelsDelete**
-> Object pixelsDelete(provider)
+> Object pixelsDelete(provider, idempotencyKey)
 
 Remove a provider’s pixel from the page.
 
@@ -40,8 +40,9 @@ public class Example {
 
     PixelsApi apiInstance = new PixelsApi(defaultClient);
     String provider = "META"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.pixelsDelete(provider);
+      Object result = apiInstance.pixelsDelete(provider, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PixelsApi#pixelsDelete");
@@ -59,6 +60,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **provider** | **String**|  | [enum: META, GA4, TIKTOK, PINTEREST, SNAP, LINKEDIN] |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -147,7 +149,7 @@ This endpoint does not need any parameter.
 
 <a id="pixelsSet"></a>
 # **pixelsSet**
-> Object pixelsSet(provider, pixelsSetRequest)
+> Object pixelsSet(provider, pixelsSetRequest, idempotencyKey)
 
 Add or change a provider’s pixel id (paid plans). An empty id removes it.
 
@@ -177,8 +179,9 @@ public class Example {
     PixelsApi apiInstance = new PixelsApi(defaultClient);
     String provider = "META"; // String | 
     PixelsSetRequest pixelsSetRequest = new PixelsSetRequest(); // PixelsSetRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.pixelsSet(provider, pixelsSetRequest);
+      Object result = apiInstance.pixelsSet(provider, pixelsSetRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PixelsApi#pixelsSet");
@@ -197,6 +200,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **provider** | **String**|  | [enum: META, GA4, TIKTOK, PINTEREST, SNAP, LINKEDIN] |
 | **pixelsSetRequest** | [**PixelsSetRequest**](PixelsSetRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

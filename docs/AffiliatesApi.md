@@ -79,7 +79,7 @@ This endpoint does not need any parameter.
 
 <a id="affiliatesMarkPaid"></a>
 # **affiliatesMarkPaid**
-> Object affiliatesMarkPaid(affiliateId)
+> Object affiliatesMarkPaid(affiliateId, idempotencyKey)
 
 Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
 
@@ -108,8 +108,9 @@ public class Example {
 
     AffiliatesApi apiInstance = new AffiliatesApi(defaultClient);
     String affiliateId = "affiliateId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.affiliatesMarkPaid(affiliateId);
+      Object result = apiInstance.affiliatesMarkPaid(affiliateId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AffiliatesApi#affiliatesMarkPaid");
@@ -127,6 +128,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **affiliateId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -215,7 +217,7 @@ This endpoint does not need any parameter.
 
 <a id="affiliatesProgramSet"></a>
 # **affiliatesProgramSet**
-> Object affiliatesProgramSet(affiliatesProgramSetRequest)
+> Object affiliatesProgramSet(affiliatesProgramSetRequest, idempotencyKey)
 
 Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
 
@@ -244,8 +246,9 @@ public class Example {
 
     AffiliatesApi apiInstance = new AffiliatesApi(defaultClient);
     AffiliatesProgramSetRequest affiliatesProgramSetRequest = new AffiliatesProgramSetRequest(); // AffiliatesProgramSetRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.affiliatesProgramSet(affiliatesProgramSetRequest);
+      Object result = apiInstance.affiliatesProgramSet(affiliatesProgramSetRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AffiliatesApi#affiliatesProgramSet");
@@ -263,6 +266,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **affiliatesProgramSetRequest** | [**AffiliatesProgramSetRequest**](AffiliatesProgramSetRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -285,7 +289,7 @@ public class Example {
 
 <a id="affiliatesUpdate"></a>
 # **affiliatesUpdate**
-> Object affiliatesUpdate(affiliateId, affiliatesUpdateRequest)
+> Object affiliatesUpdate(affiliateId, affiliatesUpdateRequest, idempotencyKey)
 
 Approve, reject or suspend an affiliate.
 
@@ -315,8 +319,9 @@ public class Example {
     AffiliatesApi apiInstance = new AffiliatesApi(defaultClient);
     String affiliateId = "affiliateId_example"; // String | 
     AffiliatesUpdateRequest affiliatesUpdateRequest = new AffiliatesUpdateRequest(); // AffiliatesUpdateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.affiliatesUpdate(affiliateId, affiliatesUpdateRequest);
+      Object result = apiInstance.affiliatesUpdate(affiliateId, affiliatesUpdateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AffiliatesApi#affiliatesUpdate");
@@ -335,6 +340,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **affiliateId** | **String**|  | |
 | **affiliatesUpdateRequest** | [**AffiliatesUpdateRequest**](AffiliatesUpdateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

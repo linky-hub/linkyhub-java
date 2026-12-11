@@ -79,6 +79,7 @@ public class AppsApi {
     /**
      * Build call for appsCreate
      * @param appsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -90,7 +91,7 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call appsCreateCall(@javax.annotation.Nonnull AppsCreateRequest appsCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call appsCreateCall(@javax.annotation.Nonnull AppsCreateRequest appsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -131,18 +132,23 @@ public class AppsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call appsCreateValidateBeforeCall(@javax.annotation.Nonnull AppsCreateRequest appsCreateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call appsCreateValidateBeforeCall(@javax.annotation.Nonnull AppsCreateRequest appsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'appsCreateRequest' is set
         if (appsCreateRequest == null) {
             throw new ApiException("Missing the required parameter 'appsCreateRequest' when calling appsCreate(Async)");
         }
 
-        return appsCreateCall(appsCreateRequest, _callback);
+        return appsCreateCall(appsCreateRequest, idempotencyKey, _callback);
 
     }
 
@@ -150,6 +156,7 @@ public class AppsApi {
      * Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
      * 
      * @param appsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -160,8 +167,8 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object appsCreate(@javax.annotation.Nonnull AppsCreateRequest appsCreateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = appsCreateWithHttpInfo(appsCreateRequest);
+    public Object appsCreate(@javax.annotation.Nonnull AppsCreateRequest appsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = appsCreateWithHttpInfo(appsCreateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -169,6 +176,7 @@ public class AppsApi {
      * Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
      * 
      * @param appsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -179,8 +187,8 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> appsCreateWithHttpInfo(@javax.annotation.Nonnull AppsCreateRequest appsCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = appsCreateValidateBeforeCall(appsCreateRequest, null);
+    public ApiResponse<Object> appsCreateWithHttpInfo(@javax.annotation.Nonnull AppsCreateRequest appsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = appsCreateValidateBeforeCall(appsCreateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -189,6 +197,7 @@ public class AppsApi {
      * Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once. (asynchronously)
      * 
      * @param appsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -200,9 +209,9 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call appsCreateAsync(@javax.annotation.Nonnull AppsCreateRequest appsCreateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call appsCreateAsync(@javax.annotation.Nonnull AppsCreateRequest appsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = appsCreateValidateBeforeCall(appsCreateRequest, _callback);
+        okhttp3.Call localVarCall = appsCreateValidateBeforeCall(appsCreateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -210,6 +219,7 @@ public class AppsApi {
     /**
      * Build call for appsDelete
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -221,7 +231,7 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call appsDeleteCall(@javax.annotation.Nonnull String appId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call appsDeleteCall(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -262,18 +272,23 @@ public class AppsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey" };
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call appsDeleteValidateBeforeCall(@javax.annotation.Nonnull String appId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call appsDeleteValidateBeforeCall(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'appId' is set
         if (appId == null) {
             throw new ApiException("Missing the required parameter 'appId' when calling appsDelete(Async)");
         }
 
-        return appsDeleteCall(appId, _callback);
+        return appsDeleteCall(appId, idempotencyKey, _callback);
 
     }
 
@@ -281,6 +296,7 @@ public class AppsApi {
      * Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
      * 
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -291,8 +307,8 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object appsDelete(@javax.annotation.Nonnull String appId) throws ApiException {
-        ApiResponse<Object> localVarResp = appsDeleteWithHttpInfo(appId);
+    public Object appsDelete(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = appsDeleteWithHttpInfo(appId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -300,6 +316,7 @@ public class AppsApi {
      * Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
      * 
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -310,8 +327,8 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> appsDeleteWithHttpInfo(@javax.annotation.Nonnull String appId) throws ApiException {
-        okhttp3.Call localVarCall = appsDeleteValidateBeforeCall(appId, null);
+    public ApiResponse<Object> appsDeleteWithHttpInfo(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = appsDeleteValidateBeforeCall(appId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -320,6 +337,7 @@ public class AppsApi {
      * Delete the app. Every token it holds stops working and every creator who connected it is disconnected. (asynchronously)
      * 
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -331,9 +349,9 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call appsDeleteAsync(@javax.annotation.Nonnull String appId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call appsDeleteAsync(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = appsDeleteValidateBeforeCall(appId, _callback);
+        okhttp3.Call localVarCall = appsDeleteValidateBeforeCall(appId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -593,6 +611,7 @@ public class AppsApi {
     /**
      * Build call for appsRotateSecret
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -604,7 +623,7 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call appsRotateSecretCall(@javax.annotation.Nonnull String appId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call appsRotateSecretCall(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -645,18 +664,23 @@ public class AppsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call appsRotateSecretValidateBeforeCall(@javax.annotation.Nonnull String appId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call appsRotateSecretValidateBeforeCall(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'appId' is set
         if (appId == null) {
             throw new ApiException("Missing the required parameter 'appId' when calling appsRotateSecret(Async)");
         }
 
-        return appsRotateSecretCall(appId, _callback);
+        return appsRotateSecretCall(appId, idempotencyKey, _callback);
 
     }
 
@@ -664,6 +688,7 @@ public class AppsApi {
      * A new client secret, returned once. The old one keeps working for 24 hours.
      * 
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -674,8 +699,8 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object appsRotateSecret(@javax.annotation.Nonnull String appId) throws ApiException {
-        ApiResponse<Object> localVarResp = appsRotateSecretWithHttpInfo(appId);
+    public Object appsRotateSecret(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = appsRotateSecretWithHttpInfo(appId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -683,6 +708,7 @@ public class AppsApi {
      * A new client secret, returned once. The old one keeps working for 24 hours.
      * 
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -693,8 +719,8 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> appsRotateSecretWithHttpInfo(@javax.annotation.Nonnull String appId) throws ApiException {
-        okhttp3.Call localVarCall = appsRotateSecretValidateBeforeCall(appId, null);
+    public ApiResponse<Object> appsRotateSecretWithHttpInfo(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = appsRotateSecretValidateBeforeCall(appId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -703,6 +729,7 @@ public class AppsApi {
      * A new client secret, returned once. The old one keeps working for 24 hours. (asynchronously)
      * 
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -714,9 +741,9 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call appsRotateSecretAsync(@javax.annotation.Nonnull String appId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call appsRotateSecretAsync(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = appsRotateSecretValidateBeforeCall(appId, _callback);
+        okhttp3.Call localVarCall = appsRotateSecretValidateBeforeCall(appId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -724,6 +751,7 @@ public class AppsApi {
     /**
      * Build call for appsSubmit
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -735,7 +763,7 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call appsSubmitCall(@javax.annotation.Nonnull String appId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call appsSubmitCall(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -776,18 +804,23 @@ public class AppsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call appsSubmitValidateBeforeCall(@javax.annotation.Nonnull String appId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call appsSubmitValidateBeforeCall(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'appId' is set
         if (appId == null) {
             throw new ApiException("Missing the required parameter 'appId' when calling appsSubmit(Async)");
         }
 
-        return appsSubmitCall(appId, _callback);
+        return appsSubmitCall(appId, idempotencyKey, _callback);
 
     }
 
@@ -795,6 +828,7 @@ public class AppsApi {
      * Ask Linky Hub to review the app. Once approved, any creator can connect it.
      * 
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -805,8 +839,8 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object appsSubmit(@javax.annotation.Nonnull String appId) throws ApiException {
-        ApiResponse<Object> localVarResp = appsSubmitWithHttpInfo(appId);
+    public Object appsSubmit(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = appsSubmitWithHttpInfo(appId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -814,6 +848,7 @@ public class AppsApi {
      * Ask Linky Hub to review the app. Once approved, any creator can connect it.
      * 
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -824,8 +859,8 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> appsSubmitWithHttpInfo(@javax.annotation.Nonnull String appId) throws ApiException {
-        okhttp3.Call localVarCall = appsSubmitValidateBeforeCall(appId, null);
+    public ApiResponse<Object> appsSubmitWithHttpInfo(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = appsSubmitValidateBeforeCall(appId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -834,6 +869,7 @@ public class AppsApi {
      * Ask Linky Hub to review the app. Once approved, any creator can connect it. (asynchronously)
      * 
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -845,9 +881,9 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call appsSubmitAsync(@javax.annotation.Nonnull String appId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call appsSubmitAsync(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = appsSubmitValidateBeforeCall(appId, _callback);
+        okhttp3.Call localVarCall = appsSubmitValidateBeforeCall(appId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -856,6 +892,7 @@ public class AppsApi {
      * Build call for appsUpdate
      * @param appId  (required)
      * @param appsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -867,7 +904,7 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call appsUpdateCall(@javax.annotation.Nonnull String appId, @javax.annotation.Nonnull AppsUpdateRequest appsUpdateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call appsUpdateCall(@javax.annotation.Nonnull String appId, @javax.annotation.Nonnull AppsUpdateRequest appsUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -909,12 +946,17 @@ public class AppsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call appsUpdateValidateBeforeCall(@javax.annotation.Nonnull String appId, @javax.annotation.Nonnull AppsUpdateRequest appsUpdateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call appsUpdateValidateBeforeCall(@javax.annotation.Nonnull String appId, @javax.annotation.Nonnull AppsUpdateRequest appsUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'appId' is set
         if (appId == null) {
             throw new ApiException("Missing the required parameter 'appId' when calling appsUpdate(Async)");
@@ -925,7 +967,7 @@ public class AppsApi {
             throw new ApiException("Missing the required parameter 'appsUpdateRequest' when calling appsUpdate(Async)");
         }
 
-        return appsUpdateCall(appId, appsUpdateRequest, _callback);
+        return appsUpdateCall(appId, appsUpdateRequest, idempotencyKey, _callback);
 
     }
 
@@ -934,6 +976,7 @@ public class AppsApi {
      * 
      * @param appId  (required)
      * @param appsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -944,8 +987,8 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object appsUpdate(@javax.annotation.Nonnull String appId, @javax.annotation.Nonnull AppsUpdateRequest appsUpdateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = appsUpdateWithHttpInfo(appId, appsUpdateRequest);
+    public Object appsUpdate(@javax.annotation.Nonnull String appId, @javax.annotation.Nonnull AppsUpdateRequest appsUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = appsUpdateWithHttpInfo(appId, appsUpdateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -954,6 +997,7 @@ public class AppsApi {
      * 
      * @param appId  (required)
      * @param appsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -964,8 +1008,8 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> appsUpdateWithHttpInfo(@javax.annotation.Nonnull String appId, @javax.annotation.Nonnull AppsUpdateRequest appsUpdateRequest) throws ApiException {
-        okhttp3.Call localVarCall = appsUpdateValidateBeforeCall(appId, appsUpdateRequest, null);
+    public ApiResponse<Object> appsUpdateWithHttpInfo(@javax.annotation.Nonnull String appId, @javax.annotation.Nonnull AppsUpdateRequest appsUpdateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = appsUpdateValidateBeforeCall(appId, appsUpdateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -975,6 +1019,7 @@ public class AppsApi {
      * 
      * @param appId  (required)
      * @param appsUpdateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -986,9 +1031,9 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call appsUpdateAsync(@javax.annotation.Nonnull String appId, @javax.annotation.Nonnull AppsUpdateRequest appsUpdateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call appsUpdateAsync(@javax.annotation.Nonnull String appId, @javax.annotation.Nonnull AppsUpdateRequest appsUpdateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = appsUpdateValidateBeforeCall(appId, appsUpdateRequest, _callback);
+        okhttp3.Call localVarCall = appsUpdateValidateBeforeCall(appId, appsUpdateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -996,6 +1041,7 @@ public class AppsApi {
     /**
      * Build call for appsWebhookDelete
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1007,7 +1053,7 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call appsWebhookDeleteCall(@javax.annotation.Nonnull String appId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call appsWebhookDeleteCall(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1048,18 +1094,23 @@ public class AppsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey" };
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call appsWebhookDeleteValidateBeforeCall(@javax.annotation.Nonnull String appId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call appsWebhookDeleteValidateBeforeCall(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'appId' is set
         if (appId == null) {
             throw new ApiException("Missing the required parameter 'appId' when calling appsWebhookDelete(Async)");
         }
 
-        return appsWebhookDeleteCall(appId, _callback);
+        return appsWebhookDeleteCall(appId, idempotencyKey, _callback);
 
     }
 
@@ -1067,6 +1118,7 @@ public class AppsApi {
      * Remove the app’s webhook. Deliveries stop.
      * 
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1077,8 +1129,8 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object appsWebhookDelete(@javax.annotation.Nonnull String appId) throws ApiException {
-        ApiResponse<Object> localVarResp = appsWebhookDeleteWithHttpInfo(appId);
+    public Object appsWebhookDelete(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = appsWebhookDeleteWithHttpInfo(appId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -1086,6 +1138,7 @@ public class AppsApi {
      * Remove the app’s webhook. Deliveries stop.
      * 
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1096,8 +1149,8 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> appsWebhookDeleteWithHttpInfo(@javax.annotation.Nonnull String appId) throws ApiException {
-        okhttp3.Call localVarCall = appsWebhookDeleteValidateBeforeCall(appId, null);
+    public ApiResponse<Object> appsWebhookDeleteWithHttpInfo(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = appsWebhookDeleteValidateBeforeCall(appId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1106,6 +1159,7 @@ public class AppsApi {
      * Remove the app’s webhook. Deliveries stop. (asynchronously)
      * 
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1117,9 +1171,9 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call appsWebhookDeleteAsync(@javax.annotation.Nonnull String appId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call appsWebhookDeleteAsync(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = appsWebhookDeleteValidateBeforeCall(appId, _callback);
+        okhttp3.Call localVarCall = appsWebhookDeleteValidateBeforeCall(appId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1258,6 +1312,7 @@ public class AppsApi {
     /**
      * Build call for appsWebhookRotateSecret
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1269,7 +1324,7 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call appsWebhookRotateSecretCall(@javax.annotation.Nonnull String appId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call appsWebhookRotateSecretCall(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1310,18 +1365,23 @@ public class AppsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call appsWebhookRotateSecretValidateBeforeCall(@javax.annotation.Nonnull String appId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call appsWebhookRotateSecretValidateBeforeCall(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'appId' is set
         if (appId == null) {
             throw new ApiException("Missing the required parameter 'appId' when calling appsWebhookRotateSecret(Async)");
         }
 
-        return appsWebhookRotateSecretCall(appId, _callback);
+        return appsWebhookRotateSecretCall(appId, idempotencyKey, _callback);
 
     }
 
@@ -1329,6 +1389,7 @@ public class AppsApi {
      * A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
      * 
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1339,8 +1400,8 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object appsWebhookRotateSecret(@javax.annotation.Nonnull String appId) throws ApiException {
-        ApiResponse<Object> localVarResp = appsWebhookRotateSecretWithHttpInfo(appId);
+    public Object appsWebhookRotateSecret(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = appsWebhookRotateSecretWithHttpInfo(appId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -1348,6 +1409,7 @@ public class AppsApi {
      * A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
      * 
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1358,8 +1420,8 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> appsWebhookRotateSecretWithHttpInfo(@javax.annotation.Nonnull String appId) throws ApiException {
-        okhttp3.Call localVarCall = appsWebhookRotateSecretValidateBeforeCall(appId, null);
+    public ApiResponse<Object> appsWebhookRotateSecretWithHttpInfo(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = appsWebhookRotateSecretValidateBeforeCall(appId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1368,6 +1430,7 @@ public class AppsApi {
      * A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours). (asynchronously)
      * 
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1379,9 +1442,9 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call appsWebhookRotateSecretAsync(@javax.annotation.Nonnull String appId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call appsWebhookRotateSecretAsync(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = appsWebhookRotateSecretValidateBeforeCall(appId, _callback);
+        okhttp3.Call localVarCall = appsWebhookRotateSecretValidateBeforeCall(appId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1390,6 +1453,7 @@ public class AppsApi {
      * Build call for appsWebhookSet
      * @param appId  (required)
      * @param appsWebhookSetRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1401,7 +1465,7 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call appsWebhookSetCall(@javax.annotation.Nonnull String appId, @javax.annotation.Nonnull AppsWebhookSetRequest appsWebhookSetRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call appsWebhookSetCall(@javax.annotation.Nonnull String appId, @javax.annotation.Nonnull AppsWebhookSetRequest appsWebhookSetRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1443,12 +1507,17 @@ public class AppsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call appsWebhookSetValidateBeforeCall(@javax.annotation.Nonnull String appId, @javax.annotation.Nonnull AppsWebhookSetRequest appsWebhookSetRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call appsWebhookSetValidateBeforeCall(@javax.annotation.Nonnull String appId, @javax.annotation.Nonnull AppsWebhookSetRequest appsWebhookSetRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'appId' is set
         if (appId == null) {
             throw new ApiException("Missing the required parameter 'appId' when calling appsWebhookSet(Async)");
@@ -1459,7 +1528,7 @@ public class AppsApi {
             throw new ApiException("Missing the required parameter 'appsWebhookSetRequest' when calling appsWebhookSet(Async)");
         }
 
-        return appsWebhookSetCall(appId, appsWebhookSetRequest, _callback);
+        return appsWebhookSetCall(appId, appsWebhookSetRequest, idempotencyKey, _callback);
 
     }
 
@@ -1468,6 +1537,7 @@ public class AppsApi {
      * 
      * @param appId  (required)
      * @param appsWebhookSetRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1478,8 +1548,8 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object appsWebhookSet(@javax.annotation.Nonnull String appId, @javax.annotation.Nonnull AppsWebhookSetRequest appsWebhookSetRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = appsWebhookSetWithHttpInfo(appId, appsWebhookSetRequest);
+    public Object appsWebhookSet(@javax.annotation.Nonnull String appId, @javax.annotation.Nonnull AppsWebhookSetRequest appsWebhookSetRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = appsWebhookSetWithHttpInfo(appId, appsWebhookSetRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -1488,6 +1558,7 @@ public class AppsApi {
      * 
      * @param appId  (required)
      * @param appsWebhookSetRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1498,8 +1569,8 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> appsWebhookSetWithHttpInfo(@javax.annotation.Nonnull String appId, @javax.annotation.Nonnull AppsWebhookSetRequest appsWebhookSetRequest) throws ApiException {
-        okhttp3.Call localVarCall = appsWebhookSetValidateBeforeCall(appId, appsWebhookSetRequest, null);
+    public ApiResponse<Object> appsWebhookSetWithHttpInfo(@javax.annotation.Nonnull String appId, @javax.annotation.Nonnull AppsWebhookSetRequest appsWebhookSetRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = appsWebhookSetValidateBeforeCall(appId, appsWebhookSetRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1509,6 +1580,7 @@ public class AppsApi {
      * 
      * @param appId  (required)
      * @param appsWebhookSetRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1520,9 +1592,9 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call appsWebhookSetAsync(@javax.annotation.Nonnull String appId, @javax.annotation.Nonnull AppsWebhookSetRequest appsWebhookSetRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call appsWebhookSetAsync(@javax.annotation.Nonnull String appId, @javax.annotation.Nonnull AppsWebhookSetRequest appsWebhookSetRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = appsWebhookSetValidateBeforeCall(appId, appsWebhookSetRequest, _callback);
+        okhttp3.Call localVarCall = appsWebhookSetValidateBeforeCall(appId, appsWebhookSetRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1530,6 +1602,7 @@ public class AppsApi {
     /**
      * Build call for appsWebhookTest
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1541,7 +1614,7 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call appsWebhookTestCall(@javax.annotation.Nonnull String appId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call appsWebhookTestCall(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1582,18 +1655,23 @@ public class AppsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call appsWebhookTestValidateBeforeCall(@javax.annotation.Nonnull String appId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call appsWebhookTestValidateBeforeCall(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'appId' is set
         if (appId == null) {
             throw new ApiException("Missing the required parameter 'appId' when calling appsWebhookTest(Async)");
         }
 
-        return appsWebhookTestCall(appId, _callback);
+        return appsWebhookTestCall(appId, idempotencyKey, _callback);
 
     }
 
@@ -1601,6 +1679,7 @@ public class AppsApi {
      * Send one signed &#x60;ping&#x60; event to the webhook URL, about your own account. The answer describes the delivery attempt.
      * 
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1611,8 +1690,8 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object appsWebhookTest(@javax.annotation.Nonnull String appId) throws ApiException {
-        ApiResponse<Object> localVarResp = appsWebhookTestWithHttpInfo(appId);
+    public Object appsWebhookTest(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = appsWebhookTestWithHttpInfo(appId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -1620,6 +1699,7 @@ public class AppsApi {
      * Send one signed &#x60;ping&#x60; event to the webhook URL, about your own account. The answer describes the delivery attempt.
      * 
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1630,8 +1710,8 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> appsWebhookTestWithHttpInfo(@javax.annotation.Nonnull String appId) throws ApiException {
-        okhttp3.Call localVarCall = appsWebhookTestValidateBeforeCall(appId, null);
+    public ApiResponse<Object> appsWebhookTestWithHttpInfo(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = appsWebhookTestValidateBeforeCall(appId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1640,6 +1720,7 @@ public class AppsApi {
      * Send one signed &#x60;ping&#x60; event to the webhook URL, about your own account. The answer describes the delivery attempt. (asynchronously)
      * 
      * @param appId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1651,9 +1732,9 @@ public class AppsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call appsWebhookTestAsync(@javax.annotation.Nonnull String appId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call appsWebhookTestAsync(@javax.annotation.Nonnull String appId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = appsWebhookTestValidateBeforeCall(appId, _callback);
+        okhttp3.Call localVarCall = appsWebhookTestValidateBeforeCall(appId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

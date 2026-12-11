@@ -9,7 +9,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="inventorySet"></a>
 # **inventorySet**
-> Object inventorySet(productId, inventorySetRequest)
+> Object inventorySet(productId, inventorySetRequest, idempotencyKey)
 
 Set a product’s stock. 0 marks it sold out; null means unlimited.
 
@@ -39,8 +39,9 @@ public class Example {
     InventoryApi apiInstance = new InventoryApi(defaultClient);
     String productId = "productId_example"; // String | 
     InventorySetRequest inventorySetRequest = new InventorySetRequest(); // InventorySetRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.inventorySet(productId, inventorySetRequest);
+      Object result = apiInstance.inventorySet(productId, inventorySetRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling InventoryApi#inventorySet");
@@ -59,6 +60,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **productId** | **String**|  | |
 | **inventorySetRequest** | [**InventorySetRequest**](InventorySetRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

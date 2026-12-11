@@ -79,6 +79,7 @@ public class ExperimentsApi {
     /**
      * Build call for experimentsCreate
      * @param experimentsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -90,7 +91,7 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call experimentsCreateCall(@javax.annotation.Nonnull ExperimentsCreateRequest experimentsCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call experimentsCreateCall(@javax.annotation.Nonnull ExperimentsCreateRequest experimentsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -131,18 +132,23 @@ public class ExperimentsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call experimentsCreateValidateBeforeCall(@javax.annotation.Nonnull ExperimentsCreateRequest experimentsCreateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call experimentsCreateValidateBeforeCall(@javax.annotation.Nonnull ExperimentsCreateRequest experimentsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'experimentsCreateRequest' is set
         if (experimentsCreateRequest == null) {
             throw new ApiException("Missing the required parameter 'experimentsCreateRequest' when calling experimentsCreate(Async)");
         }
 
-        return experimentsCreateCall(experimentsCreateRequest, _callback);
+        return experimentsCreateCall(experimentsCreateRequest, idempotencyKey, _callback);
 
     }
 
@@ -150,6 +156,7 @@ public class ExperimentsApi {
      * Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
      * 
      * @param experimentsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -160,8 +167,8 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object experimentsCreate(@javax.annotation.Nonnull ExperimentsCreateRequest experimentsCreateRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = experimentsCreateWithHttpInfo(experimentsCreateRequest);
+    public Object experimentsCreate(@javax.annotation.Nonnull ExperimentsCreateRequest experimentsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = experimentsCreateWithHttpInfo(experimentsCreateRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -169,6 +176,7 @@ public class ExperimentsApi {
      * Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
      * 
      * @param experimentsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -179,8 +187,8 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> experimentsCreateWithHttpInfo(@javax.annotation.Nonnull ExperimentsCreateRequest experimentsCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = experimentsCreateValidateBeforeCall(experimentsCreateRequest, null);
+    public ApiResponse<Object> experimentsCreateWithHttpInfo(@javax.annotation.Nonnull ExperimentsCreateRequest experimentsCreateRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = experimentsCreateValidateBeforeCall(experimentsCreateRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -189,6 +197,7 @@ public class ExperimentsApi {
      * Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings. (asynchronously)
      * 
      * @param experimentsCreateRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -200,9 +209,9 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call experimentsCreateAsync(@javax.annotation.Nonnull ExperimentsCreateRequest experimentsCreateRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call experimentsCreateAsync(@javax.annotation.Nonnull ExperimentsCreateRequest experimentsCreateRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = experimentsCreateValidateBeforeCall(experimentsCreateRequest, _callback);
+        okhttp3.Call localVarCall = experimentsCreateValidateBeforeCall(experimentsCreateRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -210,6 +219,7 @@ public class ExperimentsApi {
     /**
      * Build call for experimentsDelete
      * @param experimentId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -221,7 +231,7 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call experimentsDeleteCall(@javax.annotation.Nonnull String experimentId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call experimentsDeleteCall(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -262,18 +272,23 @@ public class ExperimentsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call experimentsDeleteValidateBeforeCall(@javax.annotation.Nonnull String experimentId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call experimentsDeleteValidateBeforeCall(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'experimentId' is set
         if (experimentId == null) {
             throw new ApiException("Missing the required parameter 'experimentId' when calling experimentsDelete(Async)");
         }
 
-        return experimentsDeleteCall(experimentId, _callback);
+        return experimentsDeleteCall(experimentId, idempotencyKey, _callback);
 
     }
 
@@ -281,6 +296,7 @@ public class ExperimentsApi {
      * Delete a test and its numbers. The block keeps its current settings.
      * 
      * @param experimentId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -291,8 +307,8 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object experimentsDelete(@javax.annotation.Nonnull String experimentId) throws ApiException {
-        ApiResponse<Object> localVarResp = experimentsDeleteWithHttpInfo(experimentId);
+    public Object experimentsDelete(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = experimentsDeleteWithHttpInfo(experimentId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -300,6 +316,7 @@ public class ExperimentsApi {
      * Delete a test and its numbers. The block keeps its current settings.
      * 
      * @param experimentId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -310,8 +327,8 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> experimentsDeleteWithHttpInfo(@javax.annotation.Nonnull String experimentId) throws ApiException {
-        okhttp3.Call localVarCall = experimentsDeleteValidateBeforeCall(experimentId, null);
+    public ApiResponse<Object> experimentsDeleteWithHttpInfo(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = experimentsDeleteValidateBeforeCall(experimentId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -320,6 +337,7 @@ public class ExperimentsApi {
      * Delete a test and its numbers. The block keeps its current settings. (asynchronously)
      * 
      * @param experimentId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -331,9 +349,9 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call experimentsDeleteAsync(@javax.annotation.Nonnull String experimentId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call experimentsDeleteAsync(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = experimentsDeleteValidateBeforeCall(experimentId, _callback);
+        okhttp3.Call localVarCall = experimentsDeleteValidateBeforeCall(experimentId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -463,6 +481,7 @@ public class ExperimentsApi {
      * Build call for experimentsPromote
      * @param experimentId  (required)
      * @param experimentsPromoteRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -474,7 +493,7 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call experimentsPromoteCall(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nonnull ExperimentsPromoteRequest experimentsPromoteRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call experimentsPromoteCall(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nonnull ExperimentsPromoteRequest experimentsPromoteRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -516,12 +535,17 @@ public class ExperimentsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call experimentsPromoteValidateBeforeCall(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nonnull ExperimentsPromoteRequest experimentsPromoteRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call experimentsPromoteValidateBeforeCall(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nonnull ExperimentsPromoteRequest experimentsPromoteRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'experimentId' is set
         if (experimentId == null) {
             throw new ApiException("Missing the required parameter 'experimentId' when calling experimentsPromote(Async)");
@@ -532,7 +556,7 @@ public class ExperimentsApi {
             throw new ApiException("Missing the required parameter 'experimentsPromoteRequest' when calling experimentsPromote(Async)");
         }
 
-        return experimentsPromoteCall(experimentId, experimentsPromoteRequest, _callback);
+        return experimentsPromoteCall(experimentId, experimentsPromoteRequest, idempotencyKey, _callback);
 
     }
 
@@ -541,6 +565,7 @@ public class ExperimentsApi {
      * 
      * @param experimentId  (required)
      * @param experimentsPromoteRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -551,8 +576,8 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object experimentsPromote(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nonnull ExperimentsPromoteRequest experimentsPromoteRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = experimentsPromoteWithHttpInfo(experimentId, experimentsPromoteRequest);
+    public Object experimentsPromote(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nonnull ExperimentsPromoteRequest experimentsPromoteRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = experimentsPromoteWithHttpInfo(experimentId, experimentsPromoteRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -561,6 +586,7 @@ public class ExperimentsApi {
      * 
      * @param experimentId  (required)
      * @param experimentsPromoteRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -571,8 +597,8 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> experimentsPromoteWithHttpInfo(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nonnull ExperimentsPromoteRequest experimentsPromoteRequest) throws ApiException {
-        okhttp3.Call localVarCall = experimentsPromoteValidateBeforeCall(experimentId, experimentsPromoteRequest, null);
+    public ApiResponse<Object> experimentsPromoteWithHttpInfo(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nonnull ExperimentsPromoteRequest experimentsPromoteRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = experimentsPromoteValidateBeforeCall(experimentId, experimentsPromoteRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -582,6 +608,7 @@ public class ExperimentsApi {
      * 
      * @param experimentId  (required)
      * @param experimentsPromoteRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -593,9 +620,9 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call experimentsPromoteAsync(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nonnull ExperimentsPromoteRequest experimentsPromoteRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call experimentsPromoteAsync(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nonnull ExperimentsPromoteRequest experimentsPromoteRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = experimentsPromoteValidateBeforeCall(experimentId, experimentsPromoteRequest, _callback);
+        okhttp3.Call localVarCall = experimentsPromoteValidateBeforeCall(experimentId, experimentsPromoteRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -603,6 +630,7 @@ public class ExperimentsApi {
     /**
      * Build call for experimentsStart
      * @param experimentId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -614,7 +642,7 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call experimentsStartCall(@javax.annotation.Nonnull String experimentId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call experimentsStartCall(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -655,18 +683,23 @@ public class ExperimentsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call experimentsStartValidateBeforeCall(@javax.annotation.Nonnull String experimentId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call experimentsStartValidateBeforeCall(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'experimentId' is set
         if (experimentId == null) {
             throw new ApiException("Missing the required parameter 'experimentId' when calling experimentsStart(Async)");
         }
 
-        return experimentsStartCall(experimentId, _callback);
+        return experimentsStartCall(experimentId, idempotencyKey, _callback);
 
     }
 
@@ -674,6 +707,7 @@ public class ExperimentsApi {
      * Start (or resume) showing the variants to visitors.
      * 
      * @param experimentId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -684,8 +718,8 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object experimentsStart(@javax.annotation.Nonnull String experimentId) throws ApiException {
-        ApiResponse<Object> localVarResp = experimentsStartWithHttpInfo(experimentId);
+    public Object experimentsStart(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = experimentsStartWithHttpInfo(experimentId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -693,6 +727,7 @@ public class ExperimentsApi {
      * Start (or resume) showing the variants to visitors.
      * 
      * @param experimentId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -703,8 +738,8 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> experimentsStartWithHttpInfo(@javax.annotation.Nonnull String experimentId) throws ApiException {
-        okhttp3.Call localVarCall = experimentsStartValidateBeforeCall(experimentId, null);
+    public ApiResponse<Object> experimentsStartWithHttpInfo(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = experimentsStartValidateBeforeCall(experimentId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -713,6 +748,7 @@ public class ExperimentsApi {
      * Start (or resume) showing the variants to visitors. (asynchronously)
      * 
      * @param experimentId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -724,9 +760,9 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call experimentsStartAsync(@javax.annotation.Nonnull String experimentId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call experimentsStartAsync(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = experimentsStartValidateBeforeCall(experimentId, _callback);
+        okhttp3.Call localVarCall = experimentsStartValidateBeforeCall(experimentId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -734,6 +770,7 @@ public class ExperimentsApi {
     /**
      * Build call for experimentsStop
      * @param experimentId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -745,7 +782,7 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call experimentsStopCall(@javax.annotation.Nonnull String experimentId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call experimentsStopCall(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -786,18 +823,23 @@ public class ExperimentsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call experimentsStopValidateBeforeCall(@javax.annotation.Nonnull String experimentId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call experimentsStopValidateBeforeCall(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'experimentId' is set
         if (experimentId == null) {
             throw new ApiException("Missing the required parameter 'experimentId' when calling experimentsStop(Async)");
         }
 
-        return experimentsStopCall(experimentId, _callback);
+        return experimentsStopCall(experimentId, idempotencyKey, _callback);
 
     }
 
@@ -805,6 +847,7 @@ public class ExperimentsApi {
      * Stop the test; every visitor sees the block as it is.
      * 
      * @param experimentId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -815,8 +858,8 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object experimentsStop(@javax.annotation.Nonnull String experimentId) throws ApiException {
-        ApiResponse<Object> localVarResp = experimentsStopWithHttpInfo(experimentId);
+    public Object experimentsStop(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = experimentsStopWithHttpInfo(experimentId, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -824,6 +867,7 @@ public class ExperimentsApi {
      * Stop the test; every visitor sees the block as it is.
      * 
      * @param experimentId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -834,8 +878,8 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> experimentsStopWithHttpInfo(@javax.annotation.Nonnull String experimentId) throws ApiException {
-        okhttp3.Call localVarCall = experimentsStopValidateBeforeCall(experimentId, null);
+    public ApiResponse<Object> experimentsStopWithHttpInfo(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = experimentsStopValidateBeforeCall(experimentId, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -844,6 +888,7 @@ public class ExperimentsApi {
      * Stop the test; every visitor sees the block as it is. (asynchronously)
      * 
      * @param experimentId  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -855,9 +900,9 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call experimentsStopAsync(@javax.annotation.Nonnull String experimentId, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call experimentsStopAsync(@javax.annotation.Nonnull String experimentId, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = experimentsStopValidateBeforeCall(experimentId, _callback);
+        okhttp3.Call localVarCall = experimentsStopValidateBeforeCall(experimentId, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -866,6 +911,7 @@ public class ExperimentsApi {
      * Build call for experimentsUpdateVariant
      * @param variantId  (required)
      * @param experimentsUpdateVariantRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -877,7 +923,7 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call experimentsUpdateVariantCall(@javax.annotation.Nonnull String variantId, @javax.annotation.Nonnull ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call experimentsUpdateVariantCall(@javax.annotation.Nonnull String variantId, @javax.annotation.Nonnull ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -919,12 +965,17 @@ public class ExperimentsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call experimentsUpdateVariantValidateBeforeCall(@javax.annotation.Nonnull String variantId, @javax.annotation.Nonnull ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call experimentsUpdateVariantValidateBeforeCall(@javax.annotation.Nonnull String variantId, @javax.annotation.Nonnull ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'variantId' is set
         if (variantId == null) {
             throw new ApiException("Missing the required parameter 'variantId' when calling experimentsUpdateVariant(Async)");
@@ -935,7 +986,7 @@ public class ExperimentsApi {
             throw new ApiException("Missing the required parameter 'experimentsUpdateVariantRequest' when calling experimentsUpdateVariant(Async)");
         }
 
-        return experimentsUpdateVariantCall(variantId, experimentsUpdateVariantRequest, _callback);
+        return experimentsUpdateVariantCall(variantId, experimentsUpdateVariantRequest, idempotencyKey, _callback);
 
     }
 
@@ -944,6 +995,7 @@ public class ExperimentsApi {
      * 
      * @param variantId  (required)
      * @param experimentsUpdateVariantRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -954,8 +1006,8 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object experimentsUpdateVariant(@javax.annotation.Nonnull String variantId, @javax.annotation.Nonnull ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = experimentsUpdateVariantWithHttpInfo(variantId, experimentsUpdateVariantRequest);
+    public Object experimentsUpdateVariant(@javax.annotation.Nonnull String variantId, @javax.annotation.Nonnull ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = experimentsUpdateVariantWithHttpInfo(variantId, experimentsUpdateVariantRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -964,6 +1016,7 @@ public class ExperimentsApi {
      * 
      * @param variantId  (required)
      * @param experimentsUpdateVariantRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -974,8 +1027,8 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> experimentsUpdateVariantWithHttpInfo(@javax.annotation.Nonnull String variantId, @javax.annotation.Nonnull ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest) throws ApiException {
-        okhttp3.Call localVarCall = experimentsUpdateVariantValidateBeforeCall(variantId, experimentsUpdateVariantRequest, null);
+    public ApiResponse<Object> experimentsUpdateVariantWithHttpInfo(@javax.annotation.Nonnull String variantId, @javax.annotation.Nonnull ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = experimentsUpdateVariantValidateBeforeCall(variantId, experimentsUpdateVariantRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -985,6 +1038,7 @@ public class ExperimentsApi {
      * 
      * @param variantId  (required)
      * @param experimentsUpdateVariantRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -996,9 +1050,9 @@ public class ExperimentsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call experimentsUpdateVariantAsync(@javax.annotation.Nonnull String variantId, @javax.annotation.Nonnull ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call experimentsUpdateVariantAsync(@javax.annotation.Nonnull String variantId, @javax.annotation.Nonnull ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = experimentsUpdateVariantValidateBeforeCall(variantId, experimentsUpdateVariantRequest, _callback);
+        okhttp3.Call localVarCall = experimentsUpdateVariantValidateBeforeCall(variantId, experimentsUpdateVariantRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

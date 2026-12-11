@@ -77,7 +77,7 @@ This endpoint does not need any parameter.
 
 <a id="bookingsAvailabilitySet"></a>
 # **bookingsAvailabilitySet**
-> Object bookingsAvailabilitySet(bookingsAvailabilitySetRequest)
+> Object bookingsAvailabilitySet(bookingsAvailabilitySetRequest, idempotencyKey)
 
 Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
 
@@ -106,8 +106,9 @@ public class Example {
 
     BookingsApi apiInstance = new BookingsApi(defaultClient);
     BookingsAvailabilitySetRequest bookingsAvailabilitySetRequest = new BookingsAvailabilitySetRequest(); // BookingsAvailabilitySetRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.bookingsAvailabilitySet(bookingsAvailabilitySetRequest);
+      Object result = apiInstance.bookingsAvailabilitySet(bookingsAvailabilitySetRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BookingsApi#bookingsAvailabilitySet");
@@ -125,6 +126,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **bookingsAvailabilitySetRequest** | [**BookingsAvailabilitySetRequest**](BookingsAvailabilitySetRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

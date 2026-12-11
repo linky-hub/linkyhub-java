@@ -13,7 +13,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="lessonsCreate"></a>
 # **lessonsCreate**
-> Object lessonsCreate(productId, lessonsCreateRequest)
+> Object lessonsCreate(productId, lessonsCreateRequest, idempotencyKey)
 
 Add a lesson at the end. A digital download becomes a course.
 
@@ -43,8 +43,9 @@ public class Example {
     LessonsApi apiInstance = new LessonsApi(defaultClient);
     String productId = "productId_example"; // String | 
     LessonsCreateRequest lessonsCreateRequest = new LessonsCreateRequest(); // LessonsCreateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.lessonsCreate(productId, lessonsCreateRequest);
+      Object result = apiInstance.lessonsCreate(productId, lessonsCreateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling LessonsApi#lessonsCreate");
@@ -63,6 +64,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **productId** | **String**|  | |
 | **lessonsCreateRequest** | [**LessonsCreateRequest**](LessonsCreateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -85,7 +87,7 @@ public class Example {
 
 <a id="lessonsDelete"></a>
 # **lessonsDelete**
-> Object lessonsDelete(lessonId)
+> Object lessonsDelete(lessonId, idempotencyKey)
 
 Delete a lesson.
 
@@ -114,8 +116,9 @@ public class Example {
 
     LessonsApi apiInstance = new LessonsApi(defaultClient);
     String lessonId = "lessonId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.lessonsDelete(lessonId);
+      Object result = apiInstance.lessonsDelete(lessonId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling LessonsApi#lessonsDelete");
@@ -133,6 +136,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **lessonId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -225,7 +229,7 @@ public class Example {
 
 <a id="lessonsMove"></a>
 # **lessonsMove**
-> Object lessonsMove(lessonId, lessonsMoveRequest)
+> Object lessonsMove(lessonId, lessonsMoveRequest, idempotencyKey)
 
 Move a lesson between two others of the same course (null for either end).
 
@@ -255,8 +259,9 @@ public class Example {
     LessonsApi apiInstance = new LessonsApi(defaultClient);
     String lessonId = "lessonId_example"; // String | 
     LessonsMoveRequest lessonsMoveRequest = new LessonsMoveRequest(); // LessonsMoveRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.lessonsMove(lessonId, lessonsMoveRequest);
+      Object result = apiInstance.lessonsMove(lessonId, lessonsMoveRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling LessonsApi#lessonsMove");
@@ -275,6 +280,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **lessonId** | **String**|  | |
 | **lessonsMoveRequest** | [**LessonsMoveRequest**](LessonsMoveRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -297,7 +303,7 @@ public class Example {
 
 <a id="lessonsUpdate"></a>
 # **lessonsUpdate**
-> Object lessonsUpdate(lessonId, lessonsUpdateRequest)
+> Object lessonsUpdate(lessonId, lessonsUpdateRequest, idempotencyKey)
 
 Change a lesson. Only the fields sent change; null clears body or video.
 
@@ -327,8 +333,9 @@ public class Example {
     LessonsApi apiInstance = new LessonsApi(defaultClient);
     String lessonId = "lessonId_example"; // String | 
     LessonsUpdateRequest lessonsUpdateRequest = new LessonsUpdateRequest(); // LessonsUpdateRequest | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
-      Object result = apiInstance.lessonsUpdate(lessonId, lessonsUpdateRequest);
+      Object result = apiInstance.lessonsUpdate(lessonId, lessonsUpdateRequest, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling LessonsApi#lessonsUpdate");
@@ -347,6 +354,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **lessonId** | **String**|  | |
 | **lessonsUpdateRequest** | [**LessonsUpdateRequest**](LessonsUpdateRequest.md)|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

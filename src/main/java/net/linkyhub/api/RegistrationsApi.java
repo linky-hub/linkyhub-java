@@ -77,6 +77,7 @@ public class RegistrationsApi {
      * Build call for registrationsAttendance
      * @param registrationId  (required)
      * @param registrationsAttendanceRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -88,7 +89,7 @@ public class RegistrationsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call registrationsAttendanceCall(@javax.annotation.Nonnull String registrationId, @javax.annotation.Nonnull RegistrationsAttendanceRequest registrationsAttendanceRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call registrationsAttendanceCall(@javax.annotation.Nonnull String registrationId, @javax.annotation.Nonnull RegistrationsAttendanceRequest registrationsAttendanceRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -130,12 +131,17 @@ public class RegistrationsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call registrationsAttendanceValidateBeforeCall(@javax.annotation.Nonnull String registrationId, @javax.annotation.Nonnull RegistrationsAttendanceRequest registrationsAttendanceRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call registrationsAttendanceValidateBeforeCall(@javax.annotation.Nonnull String registrationId, @javax.annotation.Nonnull RegistrationsAttendanceRequest registrationsAttendanceRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'registrationId' is set
         if (registrationId == null) {
             throw new ApiException("Missing the required parameter 'registrationId' when calling registrationsAttendance(Async)");
@@ -146,7 +152,7 @@ public class RegistrationsApi {
             throw new ApiException("Missing the required parameter 'registrationsAttendanceRequest' when calling registrationsAttendance(Async)");
         }
 
-        return registrationsAttendanceCall(registrationId, registrationsAttendanceRequest, _callback);
+        return registrationsAttendanceCall(registrationId, registrationsAttendanceRequest, idempotencyKey, _callback);
 
     }
 
@@ -155,6 +161,7 @@ public class RegistrationsApi {
      * 
      * @param registrationId  (required)
      * @param registrationsAttendanceRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -165,8 +172,8 @@ public class RegistrationsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object registrationsAttendance(@javax.annotation.Nonnull String registrationId, @javax.annotation.Nonnull RegistrationsAttendanceRequest registrationsAttendanceRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = registrationsAttendanceWithHttpInfo(registrationId, registrationsAttendanceRequest);
+    public Object registrationsAttendance(@javax.annotation.Nonnull String registrationId, @javax.annotation.Nonnull RegistrationsAttendanceRequest registrationsAttendanceRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = registrationsAttendanceWithHttpInfo(registrationId, registrationsAttendanceRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -175,6 +182,7 @@ public class RegistrationsApi {
      * 
      * @param registrationId  (required)
      * @param registrationsAttendanceRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -185,8 +193,8 @@ public class RegistrationsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> registrationsAttendanceWithHttpInfo(@javax.annotation.Nonnull String registrationId, @javax.annotation.Nonnull RegistrationsAttendanceRequest registrationsAttendanceRequest) throws ApiException {
-        okhttp3.Call localVarCall = registrationsAttendanceValidateBeforeCall(registrationId, registrationsAttendanceRequest, null);
+    public ApiResponse<Object> registrationsAttendanceWithHttpInfo(@javax.annotation.Nonnull String registrationId, @javax.annotation.Nonnull RegistrationsAttendanceRequest registrationsAttendanceRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = registrationsAttendanceValidateBeforeCall(registrationId, registrationsAttendanceRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -196,6 +204,7 @@ public class RegistrationsApi {
      * 
      * @param registrationId  (required)
      * @param registrationsAttendanceRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -207,9 +216,9 @@ public class RegistrationsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call registrationsAttendanceAsync(@javax.annotation.Nonnull String registrationId, @javax.annotation.Nonnull RegistrationsAttendanceRequest registrationsAttendanceRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call registrationsAttendanceAsync(@javax.annotation.Nonnull String registrationId, @javax.annotation.Nonnull RegistrationsAttendanceRequest registrationsAttendanceRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = registrationsAttendanceValidateBeforeCall(registrationId, registrationsAttendanceRequest, _callback);
+        okhttp3.Call localVarCall = registrationsAttendanceValidateBeforeCall(registrationId, registrationsAttendanceRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

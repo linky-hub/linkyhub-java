@@ -21,7 +21,9 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.net.URI;
 import java.util.Arrays;
+import net.linkyhub.model.PagesUpdateRequestLinkSettings;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -63,6 +65,11 @@ public class PagesUpdateRequest {
   @javax.annotation.Nullable
   private String seoDescription;
 
+  public static final String SERIALIZED_NAME_OG_IMAGE_URL = "ogImageUrl";
+  @SerializedName(SERIALIZED_NAME_OG_IMAGE_URL)
+  @javax.annotation.Nullable
+  private URI ogImageUrl;
+
   public static final String SERIALIZED_NAME_CUSTOM_CSS = "customCss";
   @SerializedName(SERIALIZED_NAME_CUSTOM_CSS)
   @javax.annotation.Nullable
@@ -72,6 +79,11 @@ public class PagesUpdateRequest {
   @SerializedName(SERIALIZED_NAME_HIDE_BRANDING)
   @javax.annotation.Nullable
   private Boolean hideBranding;
+
+  public static final String SERIALIZED_NAME_LINK_SETTINGS = "linkSettings";
+  @SerializedName(SERIALIZED_NAME_LINK_SETTINGS)
+  @javax.annotation.Nullable
+  private PagesUpdateRequestLinkSettings linkSettings;
 
   public PagesUpdateRequest() {
   }
@@ -114,6 +126,25 @@ public class PagesUpdateRequest {
   }
 
 
+  public PagesUpdateRequest ogImageUrl(@javax.annotation.Nullable URI ogImageUrl) {
+    this.ogImageUrl = ogImageUrl;
+    return this;
+  }
+
+  /**
+   * Share image (og:image), 1200×630 works best; upload with POST /media. null uses the generated card.
+   * @return ogImageUrl
+   */
+  @javax.annotation.Nullable
+  public URI getOgImageUrl() {
+    return ogImageUrl;
+  }
+
+  public void setOgImageUrl(@javax.annotation.Nullable URI ogImageUrl) {
+    this.ogImageUrl = ogImageUrl;
+  }
+
+
   public PagesUpdateRequest customCss(@javax.annotation.Nullable String customCss) {
     this.customCss = customCss;
     return this;
@@ -149,6 +180,25 @@ public class PagesUpdateRequest {
 
   public void setHideBranding(@javax.annotation.Nullable Boolean hideBranding) {
     this.hideBranding = hideBranding;
+  }
+
+
+  public PagesUpdateRequest linkSettings(@javax.annotation.Nullable PagesUpdateRequestLinkSettings linkSettings) {
+    this.linkSettings = linkSettings;
+    return this;
+  }
+
+  /**
+   * Get linkSettings
+   * @return linkSettings
+   */
+  @javax.annotation.Nullable
+  public PagesUpdateRequestLinkSettings getLinkSettings() {
+    return linkSettings;
+  }
+
+  public void setLinkSettings(@javax.annotation.Nullable PagesUpdateRequestLinkSettings linkSettings) {
+    this.linkSettings = linkSettings;
   }
 
   /**
@@ -208,8 +258,10 @@ public class PagesUpdateRequest {
     PagesUpdateRequest pagesUpdateRequest = (PagesUpdateRequest) o;
     return Objects.equals(this.seoTitle, pagesUpdateRequest.seoTitle) &&
         Objects.equals(this.seoDescription, pagesUpdateRequest.seoDescription) &&
+        Objects.equals(this.ogImageUrl, pagesUpdateRequest.ogImageUrl) &&
         Objects.equals(this.customCss, pagesUpdateRequest.customCss) &&
-        Objects.equals(this.hideBranding, pagesUpdateRequest.hideBranding)&&
+        Objects.equals(this.hideBranding, pagesUpdateRequest.hideBranding) &&
+        Objects.equals(this.linkSettings, pagesUpdateRequest.linkSettings)&&
         Objects.equals(this.additionalProperties, pagesUpdateRequest.additionalProperties);
   }
 
@@ -219,7 +271,7 @@ public class PagesUpdateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(seoTitle, seoDescription, customCss, hideBranding, additionalProperties);
+    return Objects.hash(seoTitle, seoDescription, ogImageUrl, customCss, hideBranding, linkSettings, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -235,8 +287,10 @@ public class PagesUpdateRequest {
     sb.append("class PagesUpdateRequest {\n");
     sb.append("    seoTitle: ").append(toIndentedString(seoTitle)).append("\n");
     sb.append("    seoDescription: ").append(toIndentedString(seoDescription)).append("\n");
+    sb.append("    ogImageUrl: ").append(toIndentedString(ogImageUrl)).append("\n");
     sb.append("    customCss: ").append(toIndentedString(customCss)).append("\n");
     sb.append("    hideBranding: ").append(toIndentedString(hideBranding)).append("\n");
+    sb.append("    linkSettings: ").append(toIndentedString(linkSettings)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -259,7 +313,7 @@ public class PagesUpdateRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("seoTitle", "seoDescription", "customCss", "hideBranding"));
+    openapiFields = new HashSet<String>(Arrays.asList("seoTitle", "seoDescription", "ogImageUrl", "customCss", "hideBranding", "linkSettings"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -284,8 +338,15 @@ public class PagesUpdateRequest {
       if ((jsonObj.get("seoDescription") != null && !jsonObj.get("seoDescription").isJsonNull()) && !jsonObj.get("seoDescription").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `seoDescription` to be a primitive type in the JSON string but got `%s`", jsonObj.get("seoDescription").toString()));
       }
+      if ((jsonObj.get("ogImageUrl") != null && !jsonObj.get("ogImageUrl").isJsonNull()) && !jsonObj.get("ogImageUrl").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `ogImageUrl` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ogImageUrl").toString()));
+      }
       if ((jsonObj.get("customCss") != null && !jsonObj.get("customCss").isJsonNull()) && !jsonObj.get("customCss").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `customCss` to be a primitive type in the JSON string but got `%s`", jsonObj.get("customCss").toString()));
+      }
+      // validate the optional field `linkSettings`
+      if (jsonObj.get("linkSettings") != null && !jsonObj.get("linkSettings").isJsonNull()) {
+        PagesUpdateRequestLinkSettings.validateJsonElement(jsonObj.get("linkSettings"));
       }
   }
 

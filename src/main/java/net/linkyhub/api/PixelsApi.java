@@ -77,6 +77,7 @@ public class PixelsApi {
     /**
      * Build call for pixelsDelete
      * @param provider  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -88,7 +89,7 @@ public class PixelsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call pixelsDeleteCall(@javax.annotation.Nonnull String provider, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call pixelsDeleteCall(@javax.annotation.Nonnull String provider, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -129,18 +130,23 @@ public class PixelsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call pixelsDeleteValidateBeforeCall(@javax.annotation.Nonnull String provider, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call pixelsDeleteValidateBeforeCall(@javax.annotation.Nonnull String provider, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'provider' is set
         if (provider == null) {
             throw new ApiException("Missing the required parameter 'provider' when calling pixelsDelete(Async)");
         }
 
-        return pixelsDeleteCall(provider, _callback);
+        return pixelsDeleteCall(provider, idempotencyKey, _callback);
 
     }
 
@@ -148,6 +154,7 @@ public class PixelsApi {
      * Remove a provider’s pixel from the page.
      * 
      * @param provider  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -158,8 +165,8 @@ public class PixelsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object pixelsDelete(@javax.annotation.Nonnull String provider) throws ApiException {
-        ApiResponse<Object> localVarResp = pixelsDeleteWithHttpInfo(provider);
+    public Object pixelsDelete(@javax.annotation.Nonnull String provider, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = pixelsDeleteWithHttpInfo(provider, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -167,6 +174,7 @@ public class PixelsApi {
      * Remove a provider’s pixel from the page.
      * 
      * @param provider  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -177,8 +185,8 @@ public class PixelsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> pixelsDeleteWithHttpInfo(@javax.annotation.Nonnull String provider) throws ApiException {
-        okhttp3.Call localVarCall = pixelsDeleteValidateBeforeCall(provider, null);
+    public ApiResponse<Object> pixelsDeleteWithHttpInfo(@javax.annotation.Nonnull String provider, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = pixelsDeleteValidateBeforeCall(provider, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -187,6 +195,7 @@ public class PixelsApi {
      * Remove a provider’s pixel from the page. (asynchronously)
      * 
      * @param provider  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -198,9 +207,9 @@ public class PixelsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call pixelsDeleteAsync(@javax.annotation.Nonnull String provider, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call pixelsDeleteAsync(@javax.annotation.Nonnull String provider, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = pixelsDeleteValidateBeforeCall(provider, _callback);
+        okhttp3.Call localVarCall = pixelsDeleteValidateBeforeCall(provider, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -330,6 +339,7 @@ public class PixelsApi {
      * Build call for pixelsSet
      * @param provider  (required)
      * @param pixelsSetRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -341,7 +351,7 @@ public class PixelsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call pixelsSetCall(@javax.annotation.Nonnull String provider, @javax.annotation.Nonnull PixelsSetRequest pixelsSetRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call pixelsSetCall(@javax.annotation.Nonnull String provider, @javax.annotation.Nonnull PixelsSetRequest pixelsSetRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -383,12 +393,17 @@ public class PixelsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
         String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call pixelsSetValidateBeforeCall(@javax.annotation.Nonnull String provider, @javax.annotation.Nonnull PixelsSetRequest pixelsSetRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call pixelsSetValidateBeforeCall(@javax.annotation.Nonnull String provider, @javax.annotation.Nonnull PixelsSetRequest pixelsSetRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'provider' is set
         if (provider == null) {
             throw new ApiException("Missing the required parameter 'provider' when calling pixelsSet(Async)");
@@ -399,7 +414,7 @@ public class PixelsApi {
             throw new ApiException("Missing the required parameter 'pixelsSetRequest' when calling pixelsSet(Async)");
         }
 
-        return pixelsSetCall(provider, pixelsSetRequest, _callback);
+        return pixelsSetCall(provider, pixelsSetRequest, idempotencyKey, _callback);
 
     }
 
@@ -408,6 +423,7 @@ public class PixelsApi {
      * 
      * @param provider  (required)
      * @param pixelsSetRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -418,8 +434,8 @@ public class PixelsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object pixelsSet(@javax.annotation.Nonnull String provider, @javax.annotation.Nonnull PixelsSetRequest pixelsSetRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = pixelsSetWithHttpInfo(provider, pixelsSetRequest);
+    public Object pixelsSet(@javax.annotation.Nonnull String provider, @javax.annotation.Nonnull PixelsSetRequest pixelsSetRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        ApiResponse<Object> localVarResp = pixelsSetWithHttpInfo(provider, pixelsSetRequest, idempotencyKey);
         return localVarResp.getData();
     }
 
@@ -428,6 +444,7 @@ public class PixelsApi {
      * 
      * @param provider  (required)
      * @param pixelsSetRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -438,8 +455,8 @@ public class PixelsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> pixelsSetWithHttpInfo(@javax.annotation.Nonnull String provider, @javax.annotation.Nonnull PixelsSetRequest pixelsSetRequest) throws ApiException {
-        okhttp3.Call localVarCall = pixelsSetValidateBeforeCall(provider, pixelsSetRequest, null);
+    public ApiResponse<Object> pixelsSetWithHttpInfo(@javax.annotation.Nonnull String provider, @javax.annotation.Nonnull PixelsSetRequest pixelsSetRequest, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = pixelsSetValidateBeforeCall(provider, pixelsSetRequest, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -449,6 +466,7 @@ public class PixelsApi {
      * 
      * @param provider  (required)
      * @param pixelsSetRequest  (required)
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -460,9 +478,9 @@ public class PixelsApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call pixelsSetAsync(@javax.annotation.Nonnull String provider, @javax.annotation.Nonnull PixelsSetRequest pixelsSetRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call pixelsSetAsync(@javax.annotation.Nonnull String provider, @javax.annotation.Nonnull PixelsSetRequest pixelsSetRequest, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = pixelsSetValidateBeforeCall(provider, pixelsSetRequest, _callback);
+        okhttp3.Call localVarCall = pixelsSetValidateBeforeCall(provider, pixelsSetRequest, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
