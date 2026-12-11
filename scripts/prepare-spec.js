@@ -8,7 +8,7 @@ const nullable = (s) => s && ((Array.isArray(s.type) && s.type.includes("null"))
 (function walk(n) {
   if (Array.isArray(n)) return n.forEach(walk);
   if (!n || typeof n !== "object") return;
-  if (n.additionalProperties && typeof n.additionalProperties === "object" && !Object.keys(n.additionalProperties).length) n.additionalProperties = true; // `{}` maps crash some generators
+  if (n.additionalProperties && typeof n.additionalProperties === "object" && !Object.keys(n.additionalProperties).length) delete n.additionalProperties; // `{}` maps (esp. nullable) break the generator; omitted means the same free-form object
   if (Array.isArray(n.required) && n.properties) {
     n.required = n.required.filter((k) => !nullable(n.properties[k]));
     if (!n.required.length) delete n.required;
