@@ -67,6 +67,124 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsPage {
   @javax.annotation.Nullable
   private Integer focusOffset;
 
+  /**
+   * Focus ring style (app &#x3D; the built-in indigo)
+   */
+  @JsonAdapter(FocusStyleEnum.Adapter.class)
+  public enum FocusStyleEnum {
+    APP("app"),
+    
+    ACCENT("accent"),
+    
+    RING("ring"),
+    
+    GLOW("glow");
+
+    private String value;
+
+    FocusStyleEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static FocusStyleEnum fromValue(String value) {
+      for (FocusStyleEnum b : FocusStyleEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<FocusStyleEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final FocusStyleEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public FocusStyleEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return FocusStyleEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      FocusStyleEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_FOCUS_STYLE = "focusStyle";
+  @SerializedName(SERIALIZED_NAME_FOCUS_STYLE)
+  @javax.annotation.Nullable
+  private FocusStyleEnum focusStyle;
+
+  /**
+   * Show the focus ring on click too (not only keyboard)
+   */
+  @JsonAdapter(FocusOnClickEnum.Adapter.class)
+  public enum FocusOnClickEnum {
+    OFF("off"),
+    
+    ON("on");
+
+    private String value;
+
+    FocusOnClickEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static FocusOnClickEnum fromValue(String value) {
+      for (FocusOnClickEnum b : FocusOnClickEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<FocusOnClickEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final FocusOnClickEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public FocusOnClickEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return FocusOnClickEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      FocusOnClickEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_FOCUS_ON_CLICK = "focusOnClick";
+  @SerializedName(SERIALIZED_NAME_FOCUS_ON_CLICK)
+  @javax.annotation.Nullable
+  private FocusOnClickEnum focusOnClick;
+
   public static final String SERIALIZED_NAME_SELECTION_BG = "selectionBg";
   @SerializedName(SERIALIZED_NAME_SELECTION_BG)
   @javax.annotation.Nullable
@@ -83,7 +201,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsPage {
   private String caret;
 
   /**
-   * Scrollbar
+   * Page scrollbar
    */
   @JsonAdapter(ScrollbarEnum.Adapter.class)
   public enum ScrollbarEnum {
@@ -325,7 +443,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsPage {
   }
 
   /**
-   * Focus ring width (px)
+   * Focus ring width (px, 0 to 6)
    * minimum: 0
    * maximum: 6
    * @return focusWidth
@@ -346,7 +464,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsPage {
   }
 
   /**
-   * Focus ring offset (px)
+   * Focus ring offset (px, -2 to 8)
    * minimum: -2
    * maximum: 8
    * @return focusOffset
@@ -358,6 +476,44 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsPage {
 
   public void setFocusOffset(@javax.annotation.Nullable Integer focusOffset) {
     this.focusOffset = focusOffset;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsPage focusStyle(@javax.annotation.Nullable FocusStyleEnum focusStyle) {
+    this.focusStyle = focusStyle;
+    return this;
+  }
+
+  /**
+   * Focus ring style (app &#x3D; the built-in indigo)
+   * @return focusStyle
+   */
+  @javax.annotation.Nullable
+  public FocusStyleEnum getFocusStyle() {
+    return focusStyle;
+  }
+
+  public void setFocusStyle(@javax.annotation.Nullable FocusStyleEnum focusStyle) {
+    this.focusStyle = focusStyle;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsPage focusOnClick(@javax.annotation.Nullable FocusOnClickEnum focusOnClick) {
+    this.focusOnClick = focusOnClick;
+    return this;
+  }
+
+  /**
+   * Show the focus ring on click too (not only keyboard)
+   * @return focusOnClick
+   */
+  @javax.annotation.Nullable
+  public FocusOnClickEnum getFocusOnClick() {
+    return focusOnClick;
+  }
+
+  public void setFocusOnClick(@javax.annotation.Nullable FocusOnClickEnum focusOnClick) {
+    this.focusOnClick = focusOnClick;
   }
 
 
@@ -424,7 +580,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsPage {
   }
 
   /**
-   * Scrollbar
+   * Page scrollbar
    * @return scrollbar
    */
   @javax.annotation.Nullable
@@ -443,7 +599,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsPage {
   }
 
   /**
-   * Scrollbar width (px)
+   * Page scrollbar width (px, 2 to 20)
    * minimum: 2
    * maximum: 20
    * @return scrollbarWidth
@@ -464,7 +620,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsPage {
   }
 
   /**
-   * Scrollbar track
+   * Page scrollbar track
    * @return scrollbarTrack
    */
   @javax.annotation.Nullable
@@ -483,7 +639,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsPage {
   }
 
   /**
-   * Scrollbar thumb
+   * Page scrollbar thumb
    * @return scrollbarThumb
    */
   @javax.annotation.Nullable
@@ -502,7 +658,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsPage {
   }
 
   /**
-   * Scrollbar radius (px)
+   * Page scrollbar radius (px, 0 to 12)
    * minimum: 0
    * maximum: 12
    * @return scrollbarRadius
@@ -650,6 +806,8 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsPage {
     return Objects.equals(this.focusColor, pagesThemeRequestThemeResponsiveMobileComponentsPage.focusColor) &&
         Objects.equals(this.focusWidth, pagesThemeRequestThemeResponsiveMobileComponentsPage.focusWidth) &&
         Objects.equals(this.focusOffset, pagesThemeRequestThemeResponsiveMobileComponentsPage.focusOffset) &&
+        Objects.equals(this.focusStyle, pagesThemeRequestThemeResponsiveMobileComponentsPage.focusStyle) &&
+        Objects.equals(this.focusOnClick, pagesThemeRequestThemeResponsiveMobileComponentsPage.focusOnClick) &&
         Objects.equals(this.selectionBg, pagesThemeRequestThemeResponsiveMobileComponentsPage.selectionBg) &&
         Objects.equals(this.selectionText, pagesThemeRequestThemeResponsiveMobileComponentsPage.selectionText) &&
         Objects.equals(this.caret, pagesThemeRequestThemeResponsiveMobileComponentsPage.caret) &&
@@ -667,7 +825,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsPage {
 
   @Override
   public int hashCode() {
-    return Objects.hash(focusColor, focusWidth, focusOffset, selectionBg, selectionText, caret, scrollbar, scrollbarWidth, scrollbarTrack, scrollbarThumb, scrollbarRadius, linkColor, linkHoverColor, linkUnderline, cursor, additionalProperties);
+    return Objects.hash(focusColor, focusWidth, focusOffset, focusStyle, focusOnClick, selectionBg, selectionText, caret, scrollbar, scrollbarWidth, scrollbarTrack, scrollbarThumb, scrollbarRadius, linkColor, linkHoverColor, linkUnderline, cursor, additionalProperties);
   }
 
   @Override
@@ -677,6 +835,8 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsPage {
     sb.append("    focusColor: ").append(toIndentedString(focusColor)).append("\n");
     sb.append("    focusWidth: ").append(toIndentedString(focusWidth)).append("\n");
     sb.append("    focusOffset: ").append(toIndentedString(focusOffset)).append("\n");
+    sb.append("    focusStyle: ").append(toIndentedString(focusStyle)).append("\n");
+    sb.append("    focusOnClick: ").append(toIndentedString(focusOnClick)).append("\n");
     sb.append("    selectionBg: ").append(toIndentedString(selectionBg)).append("\n");
     sb.append("    selectionText: ").append(toIndentedString(selectionText)).append("\n");
     sb.append("    caret: ").append(toIndentedString(caret)).append("\n");
@@ -711,7 +871,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsPage {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("focusColor", "focusWidth", "focusOffset", "selectionBg", "selectionText", "caret", "scrollbar", "scrollbarWidth", "scrollbarTrack", "scrollbarThumb", "scrollbarRadius", "linkColor", "linkHoverColor", "linkUnderline", "cursor"));
+    openapiFields = new HashSet<String>(Arrays.asList("focusColor", "focusWidth", "focusOffset", "focusStyle", "focusOnClick", "selectionBg", "selectionText", "caret", "scrollbar", "scrollbarWidth", "scrollbarTrack", "scrollbarThumb", "scrollbarRadius", "linkColor", "linkHoverColor", "linkUnderline", "cursor"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -732,6 +892,20 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsPage {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("focusColor") != null && !jsonObj.get("focusColor").isJsonNull()) && !jsonObj.get("focusColor").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `focusColor` to be a primitive type in the JSON string but got `%s`", jsonObj.get("focusColor").toString()));
+      }
+      if ((jsonObj.get("focusStyle") != null && !jsonObj.get("focusStyle").isJsonNull()) && !jsonObj.get("focusStyle").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `focusStyle` to be a primitive type in the JSON string but got `%s`", jsonObj.get("focusStyle").toString()));
+      }
+      // validate the optional field `focusStyle`
+      if (jsonObj.get("focusStyle") != null && !jsonObj.get("focusStyle").isJsonNull()) {
+        FocusStyleEnum.validateJsonElement(jsonObj.get("focusStyle"));
+      }
+      if ((jsonObj.get("focusOnClick") != null && !jsonObj.get("focusOnClick").isJsonNull()) && !jsonObj.get("focusOnClick").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `focusOnClick` to be a primitive type in the JSON string but got `%s`", jsonObj.get("focusOnClick").toString()));
+      }
+      // validate the optional field `focusOnClick`
+      if (jsonObj.get("focusOnClick") != null && !jsonObj.get("focusOnClick").isJsonNull()) {
+        FocusOnClickEnum.validateJsonElement(jsonObj.get("focusOnClick"));
       }
       if ((jsonObj.get("selectionBg") != null && !jsonObj.get("selectionBg").isJsonNull()) && !jsonObj.get("selectionBg").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `selectionBg` to be a primitive type in the JSON string but got `%s`", jsonObj.get("selectionBg").toString()));

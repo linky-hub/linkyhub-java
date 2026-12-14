@@ -81,6 +81,21 @@ public class PagesThemeRequestThemeTypography {
   @javax.annotation.Nullable
   private Integer buttonSize;
 
+  public static final String SERIALIZED_NAME_HEADING_SIZE = "headingSize";
+  @SerializedName(SERIALIZED_NAME_HEADING_SIZE)
+  @javax.annotation.Nullable
+  private Integer headingSize;
+
+  public static final String SERIALIZED_NAME_BIO_SIZE = "bioSize";
+  @SerializedName(SERIALIZED_NAME_BIO_SIZE)
+  @javax.annotation.Nullable
+  private Integer bioSize;
+
+  public static final String SERIALIZED_NAME_CAPTION_SIZE = "captionSize";
+  @SerializedName(SERIALIZED_NAME_CAPTION_SIZE)
+  @javax.annotation.Nullable
+  private Integer captionSize;
+
   /**
    * Gets or Sets headingWeight
    */
@@ -145,6 +160,388 @@ public class PagesThemeRequestThemeTypography {
   @SerializedName(SERIALIZED_NAME_HEADING_WEIGHT)
   @javax.annotation.Nullable
   private HeadingWeightEnum headingWeight;
+
+  /**
+   * Gets or Sets bodyWeight
+   */
+  @JsonAdapter(BodyWeightEnum.Adapter.class)
+  public enum BodyWeightEnum {
+    _300("300"),
+    
+    _400("400"),
+    
+    _500("500"),
+    
+    _600("600"),
+    
+    _700("700"),
+    
+    _800("800"),
+    
+    _900("900");
+
+    private String value;
+
+    BodyWeightEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static BodyWeightEnum fromValue(String value) {
+      for (BodyWeightEnum b : BodyWeightEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<BodyWeightEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final BodyWeightEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public BodyWeightEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return BodyWeightEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      BodyWeightEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_BODY_WEIGHT = "bodyWeight";
+  @SerializedName(SERIALIZED_NAME_BODY_WEIGHT)
+  @javax.annotation.Nullable
+  private BodyWeightEnum bodyWeight;
+
+  /**
+   * Gets or Sets nameWeight
+   */
+  @JsonAdapter(NameWeightEnum.Adapter.class)
+  public enum NameWeightEnum {
+    _300("300"),
+    
+    _400("400"),
+    
+    _500("500"),
+    
+    _600("600"),
+    
+    _700("700"),
+    
+    _800("800"),
+    
+    _900("900");
+
+    private String value;
+
+    NameWeightEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static NameWeightEnum fromValue(String value) {
+      for (NameWeightEnum b : NameWeightEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<NameWeightEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final NameWeightEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public NameWeightEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return NameWeightEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      NameWeightEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_NAME_WEIGHT = "nameWeight";
+  @SerializedName(SERIALIZED_NAME_NAME_WEIGHT)
+  @javax.annotation.Nullable
+  private NameWeightEnum nameWeight;
+
+  /**
+   * Link buttons.
+   */
+  @JsonAdapter(ButtonWeightEnum.Adapter.class)
+  public enum ButtonWeightEnum {
+    _300("300"),
+    
+    _400("400"),
+    
+    _500("500"),
+    
+    _600("600"),
+    
+    _700("700"),
+    
+    _800("800"),
+    
+    _900("900");
+
+    private String value;
+
+    ButtonWeightEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static ButtonWeightEnum fromValue(String value) {
+      for (ButtonWeightEnum b : ButtonWeightEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<ButtonWeightEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ButtonWeightEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public ButtonWeightEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return ButtonWeightEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      ButtonWeightEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_BUTTON_WEIGHT = "buttonWeight";
+  @SerializedName(SERIALIZED_NAME_BUTTON_WEIGHT)
+  @javax.annotation.Nullable
+  private ButtonWeightEnum buttonWeight;
+
+  /**
+   * Gets or Sets nameCase
+   */
+  @JsonAdapter(NameCaseEnum.Adapter.class)
+  public enum NameCaseEnum {
+    NONE("none"),
+    
+    UPPERCASE("uppercase"),
+    
+    LOWERCASE("lowercase"),
+    
+    CAPITALIZE("capitalize");
+
+    private String value;
+
+    NameCaseEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static NameCaseEnum fromValue(String value) {
+      for (NameCaseEnum b : NameCaseEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<NameCaseEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final NameCaseEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public NameCaseEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return NameCaseEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      NameCaseEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_NAME_CASE = "nameCase";
+  @SerializedName(SERIALIZED_NAME_NAME_CASE)
+  @javax.annotation.Nullable
+  private NameCaseEnum nameCase;
+
+  /**
+   * Gets or Sets headingCase
+   */
+  @JsonAdapter(HeadingCaseEnum.Adapter.class)
+  public enum HeadingCaseEnum {
+    NONE("none"),
+    
+    UPPERCASE("uppercase"),
+    
+    LOWERCASE("lowercase"),
+    
+    CAPITALIZE("capitalize");
+
+    private String value;
+
+    HeadingCaseEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static HeadingCaseEnum fromValue(String value) {
+      for (HeadingCaseEnum b : HeadingCaseEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<HeadingCaseEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final HeadingCaseEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public HeadingCaseEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return HeadingCaseEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      HeadingCaseEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_HEADING_CASE = "headingCase";
+  @SerializedName(SERIALIZED_NAME_HEADING_CASE)
+  @javax.annotation.Nullable
+  private HeadingCaseEnum headingCase;
+
+  /**
+   * balance evens out heading lines; pretty avoids a lone last word in paragraphs. Absent &#x3D; auto.
+   */
+  @JsonAdapter(TextWrapEnum.Adapter.class)
+  public enum TextWrapEnum {
+    AUTO("auto"),
+    
+    BALANCE("balance"),
+    
+    PRETTY("pretty");
+
+    private String value;
+
+    TextWrapEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static TextWrapEnum fromValue(String value) {
+      for (TextWrapEnum b : TextWrapEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<TextWrapEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final TextWrapEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public TextWrapEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return TextWrapEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      TextWrapEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_TEXT_WRAP = "textWrap";
+  @SerializedName(SERIALIZED_NAME_TEXT_WRAP)
+  @javax.annotation.Nullable
+  private TextWrapEnum textWrap;
 
   public static final String SERIALIZED_NAME_LINE_HEIGHT = "lineHeight";
   @SerializedName(SERIALIZED_NAME_LINE_HEIGHT)
@@ -213,7 +610,7 @@ public class PagesThemeRequestThemeTypography {
   }
 
   /**
-   * Get nameSize
+   * Number in px, 14 to 72.
    * minimum: 14
    * maximum: 72
    * @return nameSize
@@ -234,7 +631,7 @@ public class PagesThemeRequestThemeTypography {
   }
 
   /**
-   * Get bodySize
+   * Number in px, 12 to 22.
    * minimum: 12
    * maximum: 22
    * @return bodySize
@@ -255,7 +652,7 @@ public class PagesThemeRequestThemeTypography {
   }
 
   /**
-   * Get buttonSize
+   * Number in px, 12 to 22.
    * minimum: 12
    * maximum: 22
    * @return buttonSize
@@ -267,6 +664,69 @@ public class PagesThemeRequestThemeTypography {
 
   public void setButtonSize(@javax.annotation.Nullable Integer buttonSize) {
     this.buttonSize = buttonSize;
+  }
+
+
+  public PagesThemeRequestThemeTypography headingSize(@javax.annotation.Nullable Integer headingSize) {
+    this.headingSize = headingSize;
+    return this;
+  }
+
+  /**
+   * Block titles and section headings (h2, h3). Absent &#x3D; each one&#39;s built-in size.
+   * minimum: 14
+   * maximum: 64
+   * @return headingSize
+   */
+  @javax.annotation.Nullable
+  public Integer getHeadingSize() {
+    return headingSize;
+  }
+
+  public void setHeadingSize(@javax.annotation.Nullable Integer headingSize) {
+    this.headingSize = headingSize;
+  }
+
+
+  public PagesThemeRequestThemeTypography bioSize(@javax.annotation.Nullable Integer bioSize) {
+    this.bioSize = bioSize;
+    return this;
+  }
+
+  /**
+   * Number in px, 11 to 24.
+   * minimum: 11
+   * maximum: 24
+   * @return bioSize
+   */
+  @javax.annotation.Nullable
+  public Integer getBioSize() {
+    return bioSize;
+  }
+
+  public void setBioSize(@javax.annotation.Nullable Integer bioSize) {
+    this.bioSize = bioSize;
+  }
+
+
+  public PagesThemeRequestThemeTypography captionSize(@javax.annotation.Nullable Integer captionSize) {
+    this.captionSize = captionSize;
+    return this;
+  }
+
+  /**
+   * Image and media captions.
+   * minimum: 10
+   * maximum: 18
+   * @return captionSize
+   */
+  @javax.annotation.Nullable
+  public Integer getCaptionSize() {
+    return captionSize;
+  }
+
+  public void setCaptionSize(@javax.annotation.Nullable Integer captionSize) {
+    this.captionSize = captionSize;
   }
 
 
@@ -289,13 +749,127 @@ public class PagesThemeRequestThemeTypography {
   }
 
 
+  public PagesThemeRequestThemeTypography bodyWeight(@javax.annotation.Nullable BodyWeightEnum bodyWeight) {
+    this.bodyWeight = bodyWeight;
+    return this;
+  }
+
+  /**
+   * Get bodyWeight
+   * @return bodyWeight
+   */
+  @javax.annotation.Nullable
+  public BodyWeightEnum getBodyWeight() {
+    return bodyWeight;
+  }
+
+  public void setBodyWeight(@javax.annotation.Nullable BodyWeightEnum bodyWeight) {
+    this.bodyWeight = bodyWeight;
+  }
+
+
+  public PagesThemeRequestThemeTypography nameWeight(@javax.annotation.Nullable NameWeightEnum nameWeight) {
+    this.nameWeight = nameWeight;
+    return this;
+  }
+
+  /**
+   * Get nameWeight
+   * @return nameWeight
+   */
+  @javax.annotation.Nullable
+  public NameWeightEnum getNameWeight() {
+    return nameWeight;
+  }
+
+  public void setNameWeight(@javax.annotation.Nullable NameWeightEnum nameWeight) {
+    this.nameWeight = nameWeight;
+  }
+
+
+  public PagesThemeRequestThemeTypography buttonWeight(@javax.annotation.Nullable ButtonWeightEnum buttonWeight) {
+    this.buttonWeight = buttonWeight;
+    return this;
+  }
+
+  /**
+   * Link buttons.
+   * @return buttonWeight
+   */
+  @javax.annotation.Nullable
+  public ButtonWeightEnum getButtonWeight() {
+    return buttonWeight;
+  }
+
+  public void setButtonWeight(@javax.annotation.Nullable ButtonWeightEnum buttonWeight) {
+    this.buttonWeight = buttonWeight;
+  }
+
+
+  public PagesThemeRequestThemeTypography nameCase(@javax.annotation.Nullable NameCaseEnum nameCase) {
+    this.nameCase = nameCase;
+    return this;
+  }
+
+  /**
+   * Get nameCase
+   * @return nameCase
+   */
+  @javax.annotation.Nullable
+  public NameCaseEnum getNameCase() {
+    return nameCase;
+  }
+
+  public void setNameCase(@javax.annotation.Nullable NameCaseEnum nameCase) {
+    this.nameCase = nameCase;
+  }
+
+
+  public PagesThemeRequestThemeTypography headingCase(@javax.annotation.Nullable HeadingCaseEnum headingCase) {
+    this.headingCase = headingCase;
+    return this;
+  }
+
+  /**
+   * Get headingCase
+   * @return headingCase
+   */
+  @javax.annotation.Nullable
+  public HeadingCaseEnum getHeadingCase() {
+    return headingCase;
+  }
+
+  public void setHeadingCase(@javax.annotation.Nullable HeadingCaseEnum headingCase) {
+    this.headingCase = headingCase;
+  }
+
+
+  public PagesThemeRequestThemeTypography textWrap(@javax.annotation.Nullable TextWrapEnum textWrap) {
+    this.textWrap = textWrap;
+    return this;
+  }
+
+  /**
+   * balance evens out heading lines; pretty avoids a lone last word in paragraphs. Absent &#x3D; auto.
+   * @return textWrap
+   */
+  @javax.annotation.Nullable
+  public TextWrapEnum getTextWrap() {
+    return textWrap;
+  }
+
+  public void setTextWrap(@javax.annotation.Nullable TextWrapEnum textWrap) {
+    this.textWrap = textWrap;
+  }
+
+
   public PagesThemeRequestThemeTypography lineHeight(@javax.annotation.Nullable BigDecimal lineHeight) {
     this.lineHeight = lineHeight;
     return this;
   }
 
   /**
-   * Get lineHeight
+   * Number in × the font size (unitless), 1 to 2.2.
    * minimum: 1
    * maximum: 2.2
    * @return lineHeight
@@ -316,7 +890,7 @@ public class PagesThemeRequestThemeTypography {
   }
 
   /**
-   * Get letterSpacing
+   * Number in em, -0.05 to 0.3.
    * minimum: -0.05
    * maximum: 0.3
    * @return letterSpacing
@@ -337,7 +911,7 @@ public class PagesThemeRequestThemeTypography {
   }
 
   /**
-   * Get headingLetterSpacing
+   * Number in em, -0.05 to 0.3.
    * minimum: -0.05
    * maximum: 0.3
    * @return headingLetterSpacing
@@ -366,7 +940,7 @@ public class PagesThemeRequestThemeTypography {
   }
 
   /**
-   * Get customFonts
+   * Uploaded fonts; several files may share a family (one per weight/style).
    * @return customFonts
    */
   @javax.annotation.Nullable
@@ -438,7 +1012,16 @@ public class PagesThemeRequestThemeTypography {
         Objects.equals(this.nameSize, pagesThemeRequestThemeTypography.nameSize) &&
         Objects.equals(this.bodySize, pagesThemeRequestThemeTypography.bodySize) &&
         Objects.equals(this.buttonSize, pagesThemeRequestThemeTypography.buttonSize) &&
+        Objects.equals(this.headingSize, pagesThemeRequestThemeTypography.headingSize) &&
+        Objects.equals(this.bioSize, pagesThemeRequestThemeTypography.bioSize) &&
+        Objects.equals(this.captionSize, pagesThemeRequestThemeTypography.captionSize) &&
         Objects.equals(this.headingWeight, pagesThemeRequestThemeTypography.headingWeight) &&
+        Objects.equals(this.bodyWeight, pagesThemeRequestThemeTypography.bodyWeight) &&
+        Objects.equals(this.nameWeight, pagesThemeRequestThemeTypography.nameWeight) &&
+        Objects.equals(this.buttonWeight, pagesThemeRequestThemeTypography.buttonWeight) &&
+        Objects.equals(this.nameCase, pagesThemeRequestThemeTypography.nameCase) &&
+        Objects.equals(this.headingCase, pagesThemeRequestThemeTypography.headingCase) &&
+        Objects.equals(this.textWrap, pagesThemeRequestThemeTypography.textWrap) &&
         Objects.equals(this.lineHeight, pagesThemeRequestThemeTypography.lineHeight) &&
         Objects.equals(this.letterSpacing, pagesThemeRequestThemeTypography.letterSpacing) &&
         Objects.equals(this.headingLetterSpacing, pagesThemeRequestThemeTypography.headingLetterSpacing) &&
@@ -448,7 +1031,7 @@ public class PagesThemeRequestThemeTypography {
 
   @Override
   public int hashCode() {
-    return Objects.hash(headingFont, buttonFont, nameSize, bodySize, buttonSize, headingWeight, lineHeight, letterSpacing, headingLetterSpacing, customFonts, additionalProperties);
+    return Objects.hash(headingFont, buttonFont, nameSize, bodySize, buttonSize, headingSize, bioSize, captionSize, headingWeight, bodyWeight, nameWeight, buttonWeight, nameCase, headingCase, textWrap, lineHeight, letterSpacing, headingLetterSpacing, customFonts, additionalProperties);
   }
 
   @Override
@@ -460,7 +1043,16 @@ public class PagesThemeRequestThemeTypography {
     sb.append("    nameSize: ").append(toIndentedString(nameSize)).append("\n");
     sb.append("    bodySize: ").append(toIndentedString(bodySize)).append("\n");
     sb.append("    buttonSize: ").append(toIndentedString(buttonSize)).append("\n");
+    sb.append("    headingSize: ").append(toIndentedString(headingSize)).append("\n");
+    sb.append("    bioSize: ").append(toIndentedString(bioSize)).append("\n");
+    sb.append("    captionSize: ").append(toIndentedString(captionSize)).append("\n");
     sb.append("    headingWeight: ").append(toIndentedString(headingWeight)).append("\n");
+    sb.append("    bodyWeight: ").append(toIndentedString(bodyWeight)).append("\n");
+    sb.append("    nameWeight: ").append(toIndentedString(nameWeight)).append("\n");
+    sb.append("    buttonWeight: ").append(toIndentedString(buttonWeight)).append("\n");
+    sb.append("    nameCase: ").append(toIndentedString(nameCase)).append("\n");
+    sb.append("    headingCase: ").append(toIndentedString(headingCase)).append("\n");
+    sb.append("    textWrap: ").append(toIndentedString(textWrap)).append("\n");
     sb.append("    lineHeight: ").append(toIndentedString(lineHeight)).append("\n");
     sb.append("    letterSpacing: ").append(toIndentedString(letterSpacing)).append("\n");
     sb.append("    headingLetterSpacing: ").append(toIndentedString(headingLetterSpacing)).append("\n");
@@ -487,7 +1079,7 @@ public class PagesThemeRequestThemeTypography {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("headingFont", "buttonFont", "nameSize", "bodySize", "buttonSize", "headingWeight", "lineHeight", "letterSpacing", "headingLetterSpacing", "customFonts"));
+    openapiFields = new HashSet<String>(Arrays.asList("headingFont", "buttonFont", "nameSize", "bodySize", "buttonSize", "headingSize", "bioSize", "captionSize", "headingWeight", "bodyWeight", "nameWeight", "buttonWeight", "nameCase", "headingCase", "textWrap", "lineHeight", "letterSpacing", "headingLetterSpacing", "customFonts"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -518,6 +1110,48 @@ public class PagesThemeRequestThemeTypography {
       // validate the optional field `headingWeight`
       if (jsonObj.get("headingWeight") != null && !jsonObj.get("headingWeight").isJsonNull()) {
         HeadingWeightEnum.validateJsonElement(jsonObj.get("headingWeight"));
+      }
+      if ((jsonObj.get("bodyWeight") != null && !jsonObj.get("bodyWeight").isJsonNull()) && !jsonObj.get("bodyWeight").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `bodyWeight` to be a primitive type in the JSON string but got `%s`", jsonObj.get("bodyWeight").toString()));
+      }
+      // validate the optional field `bodyWeight`
+      if (jsonObj.get("bodyWeight") != null && !jsonObj.get("bodyWeight").isJsonNull()) {
+        BodyWeightEnum.validateJsonElement(jsonObj.get("bodyWeight"));
+      }
+      if ((jsonObj.get("nameWeight") != null && !jsonObj.get("nameWeight").isJsonNull()) && !jsonObj.get("nameWeight").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `nameWeight` to be a primitive type in the JSON string but got `%s`", jsonObj.get("nameWeight").toString()));
+      }
+      // validate the optional field `nameWeight`
+      if (jsonObj.get("nameWeight") != null && !jsonObj.get("nameWeight").isJsonNull()) {
+        NameWeightEnum.validateJsonElement(jsonObj.get("nameWeight"));
+      }
+      if ((jsonObj.get("buttonWeight") != null && !jsonObj.get("buttonWeight").isJsonNull()) && !jsonObj.get("buttonWeight").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `buttonWeight` to be a primitive type in the JSON string but got `%s`", jsonObj.get("buttonWeight").toString()));
+      }
+      // validate the optional field `buttonWeight`
+      if (jsonObj.get("buttonWeight") != null && !jsonObj.get("buttonWeight").isJsonNull()) {
+        ButtonWeightEnum.validateJsonElement(jsonObj.get("buttonWeight"));
+      }
+      if ((jsonObj.get("nameCase") != null && !jsonObj.get("nameCase").isJsonNull()) && !jsonObj.get("nameCase").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `nameCase` to be a primitive type in the JSON string but got `%s`", jsonObj.get("nameCase").toString()));
+      }
+      // validate the optional field `nameCase`
+      if (jsonObj.get("nameCase") != null && !jsonObj.get("nameCase").isJsonNull()) {
+        NameCaseEnum.validateJsonElement(jsonObj.get("nameCase"));
+      }
+      if ((jsonObj.get("headingCase") != null && !jsonObj.get("headingCase").isJsonNull()) && !jsonObj.get("headingCase").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `headingCase` to be a primitive type in the JSON string but got `%s`", jsonObj.get("headingCase").toString()));
+      }
+      // validate the optional field `headingCase`
+      if (jsonObj.get("headingCase") != null && !jsonObj.get("headingCase").isJsonNull()) {
+        HeadingCaseEnum.validateJsonElement(jsonObj.get("headingCase"));
+      }
+      if ((jsonObj.get("textWrap") != null && !jsonObj.get("textWrap").isJsonNull()) && !jsonObj.get("textWrap").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `textWrap` to be a primitive type in the JSON string but got `%s`", jsonObj.get("textWrap").toString()));
+      }
+      // validate the optional field `textWrap`
+      if (jsonObj.get("textWrap") != null && !jsonObj.get("textWrap").isJsonNull()) {
+        TextWrapEnum.validateJsonElement(jsonObj.get("textWrap"));
       }
       if (jsonObj.get("customFonts") != null && !jsonObj.get("customFonts").isJsonNull()) {
         JsonArray jsonArraycustomFonts = jsonObj.getAsJsonArray("customFonts");

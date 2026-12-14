@@ -148,7 +148,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSlider {
   }
 
   /**
-   * Track height (px)
+   * Track height (px, 2 to 16)
    * minimum: 2
    * maximum: 16
    * @return trackHeight
@@ -169,7 +169,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSlider {
   }
 
   /**
-   * Thumb size (px)
+   * Thumb size (px, 8 to 32)
    * minimum: 8
    * maximum: 32
    * @return thumbSize
@@ -190,7 +190,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSlider {
   }
 
   /**
-   * Thumb radius (px)
+   * Thumb radius (px, 0 to 16)
    * minimum: 0
    * maximum: 16
    * @return thumbRadius

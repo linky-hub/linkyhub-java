@@ -39,7 +39,7 @@ public class Example {
     atlas.setAccessToken("YOUR ACCESS TOKEN");
 
     PixelsApi apiInstance = new PixelsApi(defaultClient);
-    String provider = "META"; // String | 
+    String provider = "COOKIEMUNCH"; // String | 
     String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
       Object result = apiInstance.pixelsDelete(provider, idempotencyKey);
@@ -59,7 +59,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **provider** | **String**|  | [enum: META, GA4, TIKTOK, PINTEREST, SNAP, LINKEDIN] |
+| **provider** | **String**|  | [enum: COOKIEMUNCH, COOKIEBOT, ONETRUST, USERCENTRICS, TERMLY, IUBENDA, LUCIDA, GA4, GTM, PLAUSIBLE, FATHOM, UMAMI, POSTHOG, DATADOG, MATOMO, CLARITY, META, TIKTOK, PINTEREST, SNAP, LINKEDIN, X, REDDIT, GOOGLE_ADS, MICROSOFT_ADS, HOTJAR, MIXPANEL, AMPLITUDE, SEGMENT, KLAVIYO, SIMPLE_ANALYTICS, DIDOMI, COOKIEYES, OSANO, AXEPTIO] |
 | **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
@@ -177,7 +177,7 @@ public class Example {
     atlas.setAccessToken("YOUR ACCESS TOKEN");
 
     PixelsApi apiInstance = new PixelsApi(defaultClient);
-    String provider = "META"; // String | 
+    String provider = "COOKIEMUNCH"; // String | 
     PixelsSetRequest pixelsSetRequest = new PixelsSetRequest(); // PixelsSetRequest | 
     String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
@@ -198,7 +198,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **provider** | **String**|  | [enum: META, GA4, TIKTOK, PINTEREST, SNAP, LINKEDIN] |
+| **provider** | **String**|  | [enum: COOKIEMUNCH, COOKIEBOT, ONETRUST, USERCENTRICS, TERMLY, IUBENDA, LUCIDA, GA4, GTM, PLAUSIBLE, FATHOM, UMAMI, POSTHOG, DATADOG, MATOMO, CLARITY, META, TIKTOK, PINTEREST, SNAP, LINKEDIN, X, REDDIT, GOOGLE_ADS, MICROSOFT_ADS, HOTJAR, MIXPANEL, AMPLITUDE, SEGMENT, KLAVIYO, SIMPLE_ANALYTICS, DIDOMI, COOKIEYES, OSANO, AXEPTIO] |
 | **pixelsSetRequest** | [**PixelsSetRequest**](PixelsSetRequest.md)|  | |
 | **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 

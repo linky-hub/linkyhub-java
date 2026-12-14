@@ -9,7 +9,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="qrGet"></a>
 # **qrGet**
-> Object qrGet(foreground, background, size, logo, margin)
+> Object qrGet(foreground, background, size, logo, margin, track, utmMedium, shortLinkId)
 
 An SVG QR code pointing at the creator’s page, in their colours and optionally with their avatar.
 
@@ -42,8 +42,11 @@ public class Example {
     Integer size = 56; // Integer | 
     Boolean logo = true; // Boolean | 
     Integer margin = 56; // Integer | 
+    Boolean track = true; // Boolean | 
+    String utmMedium = "utmMedium_example"; // String | 
+    String shortLinkId = "shortLinkId_example"; // String | 
     try {
-      Object result = apiInstance.qrGet(foreground, background, size, logo, margin);
+      Object result = apiInstance.qrGet(foreground, background, size, logo, margin, track, utmMedium, shortLinkId);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling QrApi#qrGet");
@@ -65,6 +68,9 @@ public class Example {
 | **size** | **Integer**|  | [optional] |
 | **logo** | **Boolean**|  | [optional] |
 | **margin** | **Integer**|  | [optional] |
+| **track** | **Boolean**|  | [optional] |
+| **utmMedium** | **String**|  | [optional] |
+| **shortLinkId** | **String**|  | [optional] |
 
 ### Return type
 

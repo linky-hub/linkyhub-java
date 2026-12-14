@@ -83,6 +83,11 @@ public class IntegrationsSetRequestCredentials {
   @javax.annotation.Nullable
   private String webhookSecret;
 
+  public static final String SERIALIZED_NAME_TAG_API_KEY = "tagApiKey";
+  @SerializedName(SERIALIZED_NAME_TAG_API_KEY)
+  @javax.annotation.Nullable
+  private String tagApiKey;
+
   public IntegrationsSetRequestCredentials() {
   }
 
@@ -199,6 +204,25 @@ public class IntegrationsSetRequestCredentials {
     this.webhookSecret = webhookSecret;
   }
 
+
+  public IntegrationsSetRequestCredentials tagApiKey(@javax.annotation.Nullable String tagApiKey) {
+    this.tagApiKey = tagApiKey;
+    return this;
+  }
+
+  /**
+   * Get tagApiKey
+   * @return tagApiKey
+   */
+  @javax.annotation.Nullable
+  public String getTagApiKey() {
+    return tagApiKey;
+  }
+
+  public void setTagApiKey(@javax.annotation.Nullable String tagApiKey) {
+    this.tagApiKey = tagApiKey;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -259,13 +283,14 @@ public class IntegrationsSetRequestCredentials {
         Objects.equals(this.serverPrefix, integrationsSetRequestCredentials.serverPrefix) &&
         Objects.equals(this.publicationId, integrationsSetRequestCredentials.publicationId) &&
         Objects.equals(this.webhookUrl, integrationsSetRequestCredentials.webhookUrl) &&
-        Objects.equals(this.webhookSecret, integrationsSetRequestCredentials.webhookSecret)&&
+        Objects.equals(this.webhookSecret, integrationsSetRequestCredentials.webhookSecret) &&
+        Objects.equals(this.tagApiKey, integrationsSetRequestCredentials.tagApiKey)&&
         Objects.equals(this.additionalProperties, integrationsSetRequestCredentials.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(apiKey, listId, serverPrefix, publicationId, webhookUrl, webhookSecret, additionalProperties);
+    return Objects.hash(apiKey, listId, serverPrefix, publicationId, webhookUrl, webhookSecret, tagApiKey, additionalProperties);
   }
 
   @Override
@@ -278,6 +303,7 @@ public class IntegrationsSetRequestCredentials {
     sb.append("    publicationId: ").append(toIndentedString(publicationId)).append("\n");
     sb.append("    webhookUrl: ").append(toIndentedString(webhookUrl)).append("\n");
     sb.append("    webhookSecret: ").append(toIndentedString(webhookSecret)).append("\n");
+    sb.append("    tagApiKey: ").append(toIndentedString(tagApiKey)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -300,7 +326,7 @@ public class IntegrationsSetRequestCredentials {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("apiKey", "listId", "serverPrefix", "publicationId", "webhookUrl", "webhookSecret"));
+    openapiFields = new HashSet<String>(Arrays.asList("apiKey", "listId", "serverPrefix", "publicationId", "webhookUrl", "webhookSecret", "tagApiKey"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -336,6 +362,9 @@ public class IntegrationsSetRequestCredentials {
       }
       if ((jsonObj.get("webhookSecret") != null && !jsonObj.get("webhookSecret").isJsonNull()) && !jsonObj.get("webhookSecret").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `webhookSecret` to be a primitive type in the JSON string but got `%s`", jsonObj.get("webhookSecret").toString()));
+      }
+      if ((jsonObj.get("tagApiKey") != null && !jsonObj.get("tagApiKey").isJsonNull()) && !jsonObj.get("tagApiKey").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `tagApiKey` to be a primitive type in the JSON string but got `%s`", jsonObj.get("tagApiKey").toString()));
       }
   }
 

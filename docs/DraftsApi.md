@@ -8,6 +8,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 | [**draftsGet**](DraftsApi.md#draftsGet) | **GET** /pages/{pageId}/draft | The page’s unpublished draft (theme and blocks). With no draft, the live page, as the starting point for one; exists says which. |
 | [**draftsPreview**](DraftsApi.md#draftsPreview) | **GET** /pages/{pageId}/draft/preview | A signed link that renders the draft (or the live page if there is none) for 24 hours. Anyone with the link can view it; it is never indexed. |
 | [**draftsPublish**](DraftsApi.md#draftsPublish) | **POST** /pages/{pageId}/draft/publish | Copy the draft onto the live page in one step and clear it. The previous live page is saved as a revision (returned), so this can be undone. If the live page changed after the draft was started, answers 409 conflict with details { since, diff } (what changed live) and publishes nothing; send force: true to publish anyway. Does not change whether the page is online: see pages.publish. |
+| [**draftsRevokePreviews**](DraftsApi.md#draftsRevokePreviews) | **POST** /pages/{pageId}/draft/preview/revoke | Revokes every preview link issued so far for this page; links made afterwards work as usual. |
 | [**draftsSave**](DraftsApi.md#draftsSave) | **PUT** /pages/{pageId}/draft | Write the draft without touching the live page. Send theme, blocks, profile, seo or any mix; what you omit is kept from the current draft (or the live page). Blocks are the whole ordered list: keep an existing block by sending its id. Profile and seo are merged field by field and set on the live page when the draft is published (same shapes as page-as-code). |
 
 
@@ -289,6 +290,78 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Done. |  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  |
+| **0** | An error. |  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  |
+
+<a id="draftsRevokePreviews"></a>
+# **draftsRevokePreviews**
+> Object draftsRevokePreviews(pageId, idempotencyKey)
+
+Revokes every preview link issued so far for this page; links made afterwards work as usual.
+
+### Example
+```java
+// Import classes:
+import net.linkyhub.client.ApiClient;
+import net.linkyhub.client.ApiException;
+import net.linkyhub.client.Configuration;
+import net.linkyhub.client.auth.*;
+import net.linkyhub.client.models.*;
+import net.linkyhub.api.DraftsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://linkyhub.net/api/v3");
+    
+    // Configure HTTP bearer authorization: personalKey
+    HttpBearerAuth personalKey = (HttpBearerAuth) defaultClient.getAuthentication("personalKey");
+    personalKey.setBearerToken("BEARER TOKEN");
+
+    // Configure OAuth2 access token for authorization: atlas
+    OAuth atlas = (OAuth) defaultClient.getAuthentication("atlas");
+    atlas.setAccessToken("YOUR ACCESS TOKEN");
+
+    DraftsApi apiInstance = new DraftsApi(defaultClient);
+    String pageId = "pageId_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+    try {
+      Object result = apiInstance.draftsRevokePreviews(pageId, idempotencyKey);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling DraftsApi#draftsRevokePreviews");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **pageId** | **String**|  | |
+| **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
+
+### Return type
+
+**Object**
+
+### Authorization
+
+[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 ### HTTP response details

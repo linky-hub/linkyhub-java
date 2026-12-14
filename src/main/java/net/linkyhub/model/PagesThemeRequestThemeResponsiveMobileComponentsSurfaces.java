@@ -52,6 +52,68 @@ import net.linkyhub.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.17.0")
 public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
+  /**
+   * Corners
+   */
+  @JsonAdapter(CornersEnum.Adapter.class)
+  public enum CornersEnum {
+    MATCH_BUTTONS("match-buttons"),
+    
+    CUSTOM("custom");
+
+    private String value;
+
+    CornersEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static CornersEnum fromValue(String value) {
+      for (CornersEnum b : CornersEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<CornersEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final CornersEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public CornersEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return CornersEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      CornersEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_CORNERS = "corners";
+  @SerializedName(SERIALIZED_NAME_CORNERS)
+  @javax.annotation.Nullable
+  private CornersEnum corners;
+
+  public static final String SERIALIZED_NAME_ROUNDNESS = "roundness";
+  @SerializedName(SERIALIZED_NAME_ROUNDNESS)
+  @javax.annotation.Nullable
+  private Integer roundness;
+
   public static final String SERIALIZED_NAME_CARD_BG = "cardBg";
   @SerializedName(SERIALIZED_NAME_CARD_BG)
   @javax.annotation.Nullable
@@ -141,6 +203,248 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
   @SerializedName(SERIALIZED_NAME_CARD_BLUR)
   @javax.annotation.Nullable
   private Integer cardBlur;
+
+  public static final String SERIALIZED_NAME_OUTLINE_COLOR = "outlineColor";
+  @SerializedName(SERIALIZED_NAME_OUTLINE_COLOR)
+  @javax.annotation.Nullable
+  private String outlineColor;
+
+  /**
+   * Outline strength (% of built-in; keeps weak/normal/hover steps)
+   */
+  @JsonAdapter(OutlineStrengthEnum.Adapter.class)
+  public enum OutlineStrengthEnum {
+    _0("0"),
+    
+    _25("25"),
+    
+    _50("50"),
+    
+    _75("75"),
+    
+    _100("100"),
+    
+    _125("125"),
+    
+    _150("150"),
+    
+    _200("200"),
+    
+    _300("300");
+
+    private String value;
+
+    OutlineStrengthEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static OutlineStrengthEnum fromValue(String value) {
+      for (OutlineStrengthEnum b : OutlineStrengthEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<OutlineStrengthEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final OutlineStrengthEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public OutlineStrengthEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return OutlineStrengthEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      OutlineStrengthEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_OUTLINE_STRENGTH = "outlineStrength";
+  @SerializedName(SERIALIZED_NAME_OUTLINE_STRENGTH)
+  @javax.annotation.Nullable
+  private OutlineStrengthEnum outlineStrength;
+
+  public static final String SERIALIZED_NAME_TINT_BG = "tintBg";
+  @SerializedName(SERIALIZED_NAME_TINT_BG)
+  @javax.annotation.Nullable
+  private String tintBg;
+
+  /**
+   * Tint strength (% of built-in; keeps the steps)
+   */
+  @JsonAdapter(TintStrengthEnum.Adapter.class)
+  public enum TintStrengthEnum {
+    _0("0"),
+    
+    _25("25"),
+    
+    _50("50"),
+    
+    _75("75"),
+    
+    _100("100"),
+    
+    _125("125"),
+    
+    _150("150"),
+    
+    _200("200"),
+    
+    _300("300");
+
+    private String value;
+
+    TintStrengthEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static TintStrengthEnum fromValue(String value) {
+      for (TintStrengthEnum b : TintStrengthEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<TintStrengthEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final TintStrengthEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public TintStrengthEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return TintStrengthEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      TintStrengthEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_TINT_STRENGTH = "tintStrength";
+  @SerializedName(SERIALIZED_NAME_TINT_STRENGTH)
+  @javax.annotation.Nullable
+  private TintStrengthEnum tintStrength;
+
+  /**
+   * Floating element shadow (buttons, popovers)
+   */
+  @JsonAdapter(FloatShadowEnum.Adapter.class)
+  public enum FloatShadowEnum {
+    NONE("none"),
+    
+    SM("sm"),
+    
+    MD("md"),
+    
+    LG("lg"),
+    
+    HARD("hard"),
+    
+    GLOW("glow");
+
+    private String value;
+
+    FloatShadowEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static FloatShadowEnum fromValue(String value) {
+      for (FloatShadowEnum b : FloatShadowEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<FloatShadowEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final FloatShadowEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public FloatShadowEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return FloatShadowEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      FloatShadowEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_FLOAT_SHADOW = "floatShadow";
+  @SerializedName(SERIALIZED_NAME_FLOAT_SHADOW)
+  @javax.annotation.Nullable
+  private FloatShadowEnum floatShadow;
+
+  public static final String SERIALIZED_NAME_SHADOW_COLOR = "shadowColor";
+  @SerializedName(SERIALIZED_NAME_SHADOW_COLOR)
+  @javax.annotation.Nullable
+  private String shadowColor;
+
+  public static final String SERIALIZED_NAME_SHADOW_STRENGTH = "shadowStrength";
+  @SerializedName(SERIALIZED_NAME_SHADOW_STRENGTH)
+  @javax.annotation.Nullable
+  private Integer shadowStrength;
+
+  public static final String SERIALIZED_NAME_SCRIM_BG = "scrimBg";
+  @SerializedName(SERIALIZED_NAME_SCRIM_BG)
+  @javax.annotation.Nullable
+  private String scrimBg;
+
+  public static final String SERIALIZED_NAME_SCRIM_TEXT = "scrimText";
+  @SerializedName(SERIALIZED_NAME_SCRIM_TEXT)
+  @javax.annotation.Nullable
+  private String scrimText;
+
+  public static final String SERIALIZED_NAME_MEDIA_BG = "mediaBg";
+  @SerializedName(SERIALIZED_NAME_MEDIA_BG)
+  @javax.annotation.Nullable
+  private String mediaBg;
 
   public static final String SERIALIZED_NAME_DIVIDER_COLOR = "dividerColor";
   @SerializedName(SERIALIZED_NAME_DIVIDER_COLOR)
@@ -261,10 +565,25 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
   @javax.annotation.Nullable
   private Integer overlayBlur;
 
+  public static final String SERIALIZED_NAME_LIGHTBOX_BG = "lightboxBg";
+  @SerializedName(SERIALIZED_NAME_LIGHTBOX_BG)
+  @javax.annotation.Nullable
+  private String lightboxBg;
+
+  public static final String SERIALIZED_NAME_LIGHTBOX_BLUR = "lightboxBlur";
+  @SerializedName(SERIALIZED_NAME_LIGHTBOX_BLUR)
+  @javax.annotation.Nullable
+  private Integer lightboxBlur;
+
   public static final String SERIALIZED_NAME_MODAL_BG = "modalBg";
   @SerializedName(SERIALIZED_NAME_MODAL_BG)
   @javax.annotation.Nullable
   private String modalBg;
+
+  public static final String SERIALIZED_NAME_MODAL_TEXT = "modalText";
+  @SerializedName(SERIALIZED_NAME_MODAL_TEXT)
+  @javax.annotation.Nullable
+  private String modalText;
 
   public static final String SERIALIZED_NAME_MODAL_RADIUS = "modalRadius";
   @SerializedName(SERIALIZED_NAME_MODAL_RADIUS)
@@ -332,6 +651,11 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
   @javax.annotation.Nullable
   private ModalAnimationEnum modalAnimation;
 
+  public static final String SERIALIZED_NAME_MODAL_MS = "modalMs";
+  @SerializedName(SERIALIZED_NAME_MODAL_MS)
+  @javax.annotation.Nullable
+  private Integer modalMs;
+
   public static final String SERIALIZED_NAME_TOAST_BG = "toastBg";
   @SerializedName(SERIALIZED_NAME_TOAST_BG)
   @javax.annotation.Nullable
@@ -346,6 +670,89 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
   @SerializedName(SERIALIZED_NAME_TOAST_RADIUS)
   @javax.annotation.Nullable
   private Integer toastRadius;
+
+  /**
+   * Toast position
+   */
+  @JsonAdapter(ToastPositionEnum.Adapter.class)
+  public enum ToastPositionEnum {
+    BOTTOM("bottom"),
+    
+    TOP("top"),
+    
+    BOTTOM_LEFT("bottom-left"),
+    
+    BOTTOM_RIGHT("bottom-right"),
+    
+    TOP_RIGHT("top-right");
+
+    private String value;
+
+    ToastPositionEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static ToastPositionEnum fromValue(String value) {
+      for (ToastPositionEnum b : ToastPositionEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<ToastPositionEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ToastPositionEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public ToastPositionEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return ToastPositionEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      ToastPositionEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_TOAST_POSITION = "toastPosition";
+  @SerializedName(SERIALIZED_NAME_TOAST_POSITION)
+  @javax.annotation.Nullable
+  private ToastPositionEnum toastPosition;
+
+  public static final String SERIALIZED_NAME_TOAST_OFFSET = "toastOffset";
+  @SerializedName(SERIALIZED_NAME_TOAST_OFFSET)
+  @javax.annotation.Nullable
+  private Integer toastOffset;
+
+  public static final String SERIALIZED_NAME_TOAST_DURATION_MS = "toastDurationMs";
+  @SerializedName(SERIALIZED_NAME_TOAST_DURATION_MS)
+  @javax.annotation.Nullable
+  private Integer toastDurationMs;
+
+  public static final String SERIALIZED_NAME_TOAST_ERROR_BG = "toastErrorBg";
+  @SerializedName(SERIALIZED_NAME_TOAST_ERROR_BG)
+  @javax.annotation.Nullable
+  private String toastErrorBg;
+
+  public static final String SERIALIZED_NAME_TOAST_ERROR_TEXT = "toastErrorText";
+  @SerializedName(SERIALIZED_NAME_TOAST_ERROR_TEXT)
+  @javax.annotation.Nullable
+  private String toastErrorText;
 
   public static final String SERIALIZED_NAME_SKELETON_BASE = "skeletonBase";
   @SerializedName(SERIALIZED_NAME_SKELETON_BASE)
@@ -362,8 +769,173 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
   @javax.annotation.Nullable
   private Integer skeletonRadius;
 
+  /**
+   * Loading placeholder animation
+   */
+  @JsonAdapter(SkeletonStyleEnum.Adapter.class)
+  public enum SkeletonStyleEnum {
+    SHIMMER("shimmer"),
+    
+    PULSE("pulse"),
+    
+    STATIC("static");
+
+    private String value;
+
+    SkeletonStyleEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static SkeletonStyleEnum fromValue(String value) {
+      for (SkeletonStyleEnum b : SkeletonStyleEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<SkeletonStyleEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final SkeletonStyleEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public SkeletonStyleEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return SkeletonStyleEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      SkeletonStyleEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_SKELETON_STYLE = "skeletonStyle";
+  @SerializedName(SERIALIZED_NAME_SKELETON_STYLE)
+  @javax.annotation.Nullable
+  private SkeletonStyleEnum skeletonStyle;
+
+  public static final String SERIALIZED_NAME_SKELETON_MS = "skeletonMs";
+  @SerializedName(SERIALIZED_NAME_SKELETON_MS)
+  @javax.annotation.Nullable
+  private Integer skeletonMs;
+
+  /**
+   * Card hover
+   */
+  @JsonAdapter(CardHoverEnum.Adapter.class)
+  public enum CardHoverEnum {
+    RING("ring"),
+    
+    LIFT("lift"),
+    
+    SHADOW("shadow"),
+    
+    NONE("none");
+
+    private String value;
+
+    CardHoverEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static CardHoverEnum fromValue(String value) {
+      for (CardHoverEnum b : CardHoverEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<CardHoverEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final CardHoverEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public CardHoverEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return CardHoverEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      CardHoverEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_CARD_HOVER = "cardHover";
+  @SerializedName(SERIALIZED_NAME_CARD_HOVER)
+  @javax.annotation.Nullable
+  private CardHoverEnum cardHover;
+
   public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces() {
   }
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces corners(@javax.annotation.Nullable CornersEnum corners) {
+    this.corners = corners;
+    return this;
+  }
+
+  /**
+   * Corners
+   * @return corners
+   */
+  @javax.annotation.Nullable
+  public CornersEnum getCorners() {
+    return corners;
+  }
+
+  public void setCorners(@javax.annotation.Nullable CornersEnum corners) {
+    this.corners = corners;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces roundness(@javax.annotation.Nullable Integer roundness) {
+    this.roundness = roundness;
+    return this;
+  }
+
+  /**
+   * Corner roundness (px, 0 to 48)
+   * minimum: 0
+   * maximum: 48
+   * @return roundness
+   */
+  @javax.annotation.Nullable
+  public Integer getRoundness() {
+    return roundness;
+  }
+
+  public void setRoundness(@javax.annotation.Nullable Integer roundness) {
+    this.roundness = roundness;
+  }
+
 
   public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces cardBg(@javax.annotation.Nullable String cardBg) {
     this.cardBg = cardBg;
@@ -409,7 +981,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
   }
 
   /**
-   * Card border width (px)
+   * Card border width (px, 0 to 8)
    * minimum: 0
    * maximum: 8
    * @return cardBorderWidth
@@ -430,7 +1002,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
   }
 
   /**
-   * Card radius (px)
+   * Card radius (px, 0 to 48)
    * minimum: 0
    * maximum: 48
    * @return cardRadius
@@ -470,7 +1042,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
   }
 
   /**
-   * Card glass blur (px)
+   * Card glass blur (px, 0 to 40)
    * minimum: 0
    * maximum: 40
    * @return cardBlur
@@ -482,6 +1054,198 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
 
   public void setCardBlur(@javax.annotation.Nullable Integer cardBlur) {
     this.cardBlur = cardBlur;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces outlineColor(@javax.annotation.Nullable String outlineColor) {
+    this.outlineColor = outlineColor;
+    return this;
+  }
+
+  /**
+   * Outline base colour (cards, tiles, chips; default the text colour)
+   * @return outlineColor
+   */
+  @javax.annotation.Nullable
+  public String getOutlineColor() {
+    return outlineColor;
+  }
+
+  public void setOutlineColor(@javax.annotation.Nullable String outlineColor) {
+    this.outlineColor = outlineColor;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces outlineStrength(@javax.annotation.Nullable OutlineStrengthEnum outlineStrength) {
+    this.outlineStrength = outlineStrength;
+    return this;
+  }
+
+  /**
+   * Outline strength (% of built-in; keeps weak/normal/hover steps)
+   * @return outlineStrength
+   */
+  @javax.annotation.Nullable
+  public OutlineStrengthEnum getOutlineStrength() {
+    return outlineStrength;
+  }
+
+  public void setOutlineStrength(@javax.annotation.Nullable OutlineStrengthEnum outlineStrength) {
+    this.outlineStrength = outlineStrength;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces tintBg(@javax.annotation.Nullable String tintBg) {
+    this.tintBg = tintBg;
+    return this;
+  }
+
+  /**
+   * Tint base colour (tiles, rows, placeholders; default the text colour)
+   * @return tintBg
+   */
+  @javax.annotation.Nullable
+  public String getTintBg() {
+    return tintBg;
+  }
+
+  public void setTintBg(@javax.annotation.Nullable String tintBg) {
+    this.tintBg = tintBg;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces tintStrength(@javax.annotation.Nullable TintStrengthEnum tintStrength) {
+    this.tintStrength = tintStrength;
+    return this;
+  }
+
+  /**
+   * Tint strength (% of built-in; keeps the steps)
+   * @return tintStrength
+   */
+  @javax.annotation.Nullable
+  public TintStrengthEnum getTintStrength() {
+    return tintStrength;
+  }
+
+  public void setTintStrength(@javax.annotation.Nullable TintStrengthEnum tintStrength) {
+    this.tintStrength = tintStrength;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces floatShadow(@javax.annotation.Nullable FloatShadowEnum floatShadow) {
+    this.floatShadow = floatShadow;
+    return this;
+  }
+
+  /**
+   * Floating element shadow (buttons, popovers)
+   * @return floatShadow
+   */
+  @javax.annotation.Nullable
+  public FloatShadowEnum getFloatShadow() {
+    return floatShadow;
+  }
+
+  public void setFloatShadow(@javax.annotation.Nullable FloatShadowEnum floatShadow) {
+    this.floatShadow = floatShadow;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces shadowColor(@javax.annotation.Nullable String shadowColor) {
+    this.shadowColor = shadowColor;
+    return this;
+  }
+
+  /**
+   * Shadow colour (every shadow preset)
+   * @return shadowColor
+   */
+  @javax.annotation.Nullable
+  public String getShadowColor() {
+    return shadowColor;
+  }
+
+  public void setShadowColor(@javax.annotation.Nullable String shadowColor) {
+    this.shadowColor = shadowColor;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces shadowStrength(@javax.annotation.Nullable Integer shadowStrength) {
+    this.shadowStrength = shadowStrength;
+    return this;
+  }
+
+  /**
+   * Shadow strength (%, 0 to 200)
+   * minimum: 0
+   * maximum: 200
+   * @return shadowStrength
+   */
+  @javax.annotation.Nullable
+  public Integer getShadowStrength() {
+    return shadowStrength;
+  }
+
+  public void setShadowStrength(@javax.annotation.Nullable Integer shadowStrength) {
+    this.shadowStrength = shadowStrength;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces scrimBg(@javax.annotation.Nullable String scrimBg) {
+    this.scrimBg = scrimBg;
+    return this;
+  }
+
+  /**
+   * Scrim on media (labels, overlays)
+   * @return scrimBg
+   */
+  @javax.annotation.Nullable
+  public String getScrimBg() {
+    return scrimBg;
+  }
+
+  public void setScrimBg(@javax.annotation.Nullable String scrimBg) {
+    this.scrimBg = scrimBg;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces scrimText(@javax.annotation.Nullable String scrimText) {
+    this.scrimText = scrimText;
+    return this;
+  }
+
+  /**
+   * Text on scrim
+   * @return scrimText
+   */
+  @javax.annotation.Nullable
+  public String getScrimText() {
+    return scrimText;
+  }
+
+  public void setScrimText(@javax.annotation.Nullable String scrimText) {
+    this.scrimText = scrimText;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces mediaBg(@javax.annotation.Nullable String mediaBg) {
+    this.mediaBg = mediaBg;
+    return this;
+  }
+
+  /**
+   * Media letterbox background
+   * @return mediaBg
+   */
+  @javax.annotation.Nullable
+  public String getMediaBg() {
+    return mediaBg;
+  }
+
+  public void setMediaBg(@javax.annotation.Nullable String mediaBg) {
+    this.mediaBg = mediaBg;
   }
 
 
@@ -510,7 +1274,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
   }
 
   /**
-   * Divider width (px)
+   * Divider width (px, 0 to 8)
    * minimum: 0
    * maximum: 8
    * @return dividerWidth
@@ -626,7 +1390,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
   }
 
   /**
-   * Chip radius (px)
+   * Chip radius (px, 0 to 40)
    * minimum: 0
    * maximum: 40
    * @return chipRadius
@@ -685,7 +1449,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
   }
 
   /**
-   * Tooltip radius (px)
+   * Tooltip radius (px, 0 to 24)
    * minimum: 0
    * maximum: 24
    * @return tooltipRadius
@@ -725,7 +1489,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
   }
 
   /**
-   * Modal overlay blur (px)
+   * Modal overlay blur (px, 0 to 40)
    * minimum: 0
    * maximum: 40
    * @return overlayBlur
@@ -737,6 +1501,46 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
 
   public void setOverlayBlur(@javax.annotation.Nullable Integer overlayBlur) {
     this.overlayBlur = overlayBlur;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces lightboxBg(@javax.annotation.Nullable String lightboxBg) {
+    this.lightboxBg = lightboxBg;
+    return this;
+  }
+
+  /**
+   * Full-screen image backdrop (unset &#x3D; modal overlay)
+   * @return lightboxBg
+   */
+  @javax.annotation.Nullable
+  public String getLightboxBg() {
+    return lightboxBg;
+  }
+
+  public void setLightboxBg(@javax.annotation.Nullable String lightboxBg) {
+    this.lightboxBg = lightboxBg;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces lightboxBlur(@javax.annotation.Nullable Integer lightboxBlur) {
+    this.lightboxBlur = lightboxBlur;
+    return this;
+  }
+
+  /**
+   * Full-screen image backdrop blur (px, 0 to 24)
+   * minimum: 0
+   * maximum: 24
+   * @return lightboxBlur
+   */
+  @javax.annotation.Nullable
+  public Integer getLightboxBlur() {
+    return lightboxBlur;
+  }
+
+  public void setLightboxBlur(@javax.annotation.Nullable Integer lightboxBlur) {
+    this.lightboxBlur = lightboxBlur;
   }
 
 
@@ -759,13 +1563,32 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
   }
 
 
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces modalText(@javax.annotation.Nullable String modalText) {
+    this.modalText = modalText;
+    return this;
+  }
+
+  /**
+   * Modal text
+   * @return modalText
+   */
+  @javax.annotation.Nullable
+  public String getModalText() {
+    return modalText;
+  }
+
+  public void setModalText(@javax.annotation.Nullable String modalText) {
+    this.modalText = modalText;
+  }
+
+
   public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces modalRadius(@javax.annotation.Nullable Integer modalRadius) {
     this.modalRadius = modalRadius;
     return this;
   }
 
   /**
-   * Modal radius (px)
+   * Modal radius (px, 0 to 48)
    * minimum: 0
    * maximum: 48
    * @return modalRadius
@@ -796,6 +1619,27 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
 
   public void setModalAnimation(@javax.annotation.Nullable ModalAnimationEnum modalAnimation) {
     this.modalAnimation = modalAnimation;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces modalMs(@javax.annotation.Nullable Integer modalMs) {
+    this.modalMs = modalMs;
+    return this;
+  }
+
+  /**
+   * Modal entrance duration (ms, 0 to 800)
+   * minimum: 0
+   * maximum: 800
+   * @return modalMs
+   */
+  @javax.annotation.Nullable
+  public Integer getModalMs() {
+    return modalMs;
+  }
+
+  public void setModalMs(@javax.annotation.Nullable Integer modalMs) {
+    this.modalMs = modalMs;
   }
 
 
@@ -843,7 +1687,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
   }
 
   /**
-   * Toast radius (px)
+   * Toast radius (px, 0 to 32)
    * minimum: 0
    * maximum: 32
    * @return toastRadius
@@ -855,6 +1699,105 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
 
   public void setToastRadius(@javax.annotation.Nullable Integer toastRadius) {
     this.toastRadius = toastRadius;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces toastPosition(@javax.annotation.Nullable ToastPositionEnum toastPosition) {
+    this.toastPosition = toastPosition;
+    return this;
+  }
+
+  /**
+   * Toast position
+   * @return toastPosition
+   */
+  @javax.annotation.Nullable
+  public ToastPositionEnum getToastPosition() {
+    return toastPosition;
+  }
+
+  public void setToastPosition(@javax.annotation.Nullable ToastPositionEnum toastPosition) {
+    this.toastPosition = toastPosition;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces toastOffset(@javax.annotation.Nullable Integer toastOffset) {
+    this.toastOffset = toastOffset;
+    return this;
+  }
+
+  /**
+   * Toast distance from the screen edge (px, 0 to 96)
+   * minimum: 0
+   * maximum: 96
+   * @return toastOffset
+   */
+  @javax.annotation.Nullable
+  public Integer getToastOffset() {
+    return toastOffset;
+  }
+
+  public void setToastOffset(@javax.annotation.Nullable Integer toastOffset) {
+    this.toastOffset = toastOffset;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces toastDurationMs(@javax.annotation.Nullable Integer toastDurationMs) {
+    this.toastDurationMs = toastDurationMs;
+    return this;
+  }
+
+  /**
+   * Toast shows for (ms, 1000 to 15000)
+   * minimum: 1000
+   * maximum: 15000
+   * @return toastDurationMs
+   */
+  @javax.annotation.Nullable
+  public Integer getToastDurationMs() {
+    return toastDurationMs;
+  }
+
+  public void setToastDurationMs(@javax.annotation.Nullable Integer toastDurationMs) {
+    this.toastDurationMs = toastDurationMs;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces toastErrorBg(@javax.annotation.Nullable String toastErrorBg) {
+    this.toastErrorBg = toastErrorBg;
+    return this;
+  }
+
+  /**
+   * Error toast background (unset &#x3D; the error colour)
+   * @return toastErrorBg
+   */
+  @javax.annotation.Nullable
+  public String getToastErrorBg() {
+    return toastErrorBg;
+  }
+
+  public void setToastErrorBg(@javax.annotation.Nullable String toastErrorBg) {
+    this.toastErrorBg = toastErrorBg;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces toastErrorText(@javax.annotation.Nullable String toastErrorText) {
+    this.toastErrorText = toastErrorText;
+    return this;
+  }
+
+  /**
+   * Error toast text
+   * @return toastErrorText
+   */
+  @javax.annotation.Nullable
+  public String getToastErrorText() {
+    return toastErrorText;
+  }
+
+  public void setToastErrorText(@javax.annotation.Nullable String toastErrorText) {
+    this.toastErrorText = toastErrorText;
   }
 
 
@@ -902,7 +1845,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
   }
 
   /**
-   * Loading shimmer radius (px)
+   * Loading shimmer radius (px, 0 to 32)
    * minimum: 0
    * maximum: 32
    * @return skeletonRadius
@@ -914,6 +1857,65 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
 
   public void setSkeletonRadius(@javax.annotation.Nullable Integer skeletonRadius) {
     this.skeletonRadius = skeletonRadius;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces skeletonStyle(@javax.annotation.Nullable SkeletonStyleEnum skeletonStyle) {
+    this.skeletonStyle = skeletonStyle;
+    return this;
+  }
+
+  /**
+   * Loading placeholder animation
+   * @return skeletonStyle
+   */
+  @javax.annotation.Nullable
+  public SkeletonStyleEnum getSkeletonStyle() {
+    return skeletonStyle;
+  }
+
+  public void setSkeletonStyle(@javax.annotation.Nullable SkeletonStyleEnum skeletonStyle) {
+    this.skeletonStyle = skeletonStyle;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces skeletonMs(@javax.annotation.Nullable Integer skeletonMs) {
+    this.skeletonMs = skeletonMs;
+    return this;
+  }
+
+  /**
+   * Loading placeholder cycle (ms, 600 to 4000)
+   * minimum: 600
+   * maximum: 4000
+   * @return skeletonMs
+   */
+  @javax.annotation.Nullable
+  public Integer getSkeletonMs() {
+    return skeletonMs;
+  }
+
+  public void setSkeletonMs(@javax.annotation.Nullable Integer skeletonMs) {
+    this.skeletonMs = skeletonMs;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces cardHover(@javax.annotation.Nullable CardHoverEnum cardHover) {
+    this.cardHover = cardHover;
+    return this;
+  }
+
+  /**
+   * Card hover
+   * @return cardHover
+   */
+  @javax.annotation.Nullable
+  public CardHoverEnum getCardHover() {
+    return cardHover;
+  }
+
+  public void setCardHover(@javax.annotation.Nullable CardHoverEnum cardHover) {
+    this.cardHover = cardHover;
   }
 
   /**
@@ -971,12 +1973,24 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
       return false;
     }
     PagesThemeRequestThemeResponsiveMobileComponentsSurfaces pagesThemeRequestThemeResponsiveMobileComponentsSurfaces = (PagesThemeRequestThemeResponsiveMobileComponentsSurfaces) o;
-    return Objects.equals(this.cardBg, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.cardBg) &&
+    return Objects.equals(this.corners, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.corners) &&
+        Objects.equals(this.roundness, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.roundness) &&
+        Objects.equals(this.cardBg, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.cardBg) &&
         Objects.equals(this.cardBorder, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.cardBorder) &&
         Objects.equals(this.cardBorderWidth, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.cardBorderWidth) &&
         Objects.equals(this.cardRadius, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.cardRadius) &&
         Objects.equals(this.cardShadow, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.cardShadow) &&
         Objects.equals(this.cardBlur, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.cardBlur) &&
+        Objects.equals(this.outlineColor, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.outlineColor) &&
+        Objects.equals(this.outlineStrength, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.outlineStrength) &&
+        Objects.equals(this.tintBg, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.tintBg) &&
+        Objects.equals(this.tintStrength, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.tintStrength) &&
+        Objects.equals(this.floatShadow, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.floatShadow) &&
+        Objects.equals(this.shadowColor, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.shadowColor) &&
+        Objects.equals(this.shadowStrength, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.shadowStrength) &&
+        Objects.equals(this.scrimBg, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.scrimBg) &&
+        Objects.equals(this.scrimText, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.scrimText) &&
+        Objects.equals(this.mediaBg, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.mediaBg) &&
         Objects.equals(this.dividerColor, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.dividerColor) &&
         Objects.equals(this.dividerWidth, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.dividerWidth) &&
         Objects.equals(this.dividerStyle, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.dividerStyle) &&
@@ -990,33 +2004,57 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
         Objects.equals(this.tooltipRadius, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.tooltipRadius) &&
         Objects.equals(this.overlay, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.overlay) &&
         Objects.equals(this.overlayBlur, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.overlayBlur) &&
+        Objects.equals(this.lightboxBg, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.lightboxBg) &&
+        Objects.equals(this.lightboxBlur, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.lightboxBlur) &&
         Objects.equals(this.modalBg, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.modalBg) &&
+        Objects.equals(this.modalText, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.modalText) &&
         Objects.equals(this.modalRadius, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.modalRadius) &&
         Objects.equals(this.modalAnimation, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.modalAnimation) &&
+        Objects.equals(this.modalMs, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.modalMs) &&
         Objects.equals(this.toastBg, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.toastBg) &&
         Objects.equals(this.toastText, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.toastText) &&
         Objects.equals(this.toastRadius, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.toastRadius) &&
+        Objects.equals(this.toastPosition, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.toastPosition) &&
+        Objects.equals(this.toastOffset, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.toastOffset) &&
+        Objects.equals(this.toastDurationMs, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.toastDurationMs) &&
+        Objects.equals(this.toastErrorBg, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.toastErrorBg) &&
+        Objects.equals(this.toastErrorText, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.toastErrorText) &&
         Objects.equals(this.skeletonBase, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.skeletonBase) &&
         Objects.equals(this.skeletonShine, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.skeletonShine) &&
-        Objects.equals(this.skeletonRadius, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.skeletonRadius)&&
+        Objects.equals(this.skeletonRadius, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.skeletonRadius) &&
+        Objects.equals(this.skeletonStyle, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.skeletonStyle) &&
+        Objects.equals(this.skeletonMs, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.skeletonMs) &&
+        Objects.equals(this.cardHover, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.cardHover)&&
         Objects.equals(this.additionalProperties, pagesThemeRequestThemeResponsiveMobileComponentsSurfaces.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cardBg, cardBorder, cardBorderWidth, cardRadius, cardShadow, cardBlur, dividerColor, dividerWidth, dividerStyle, chipBg, chipText, chipActiveBg, chipActiveText, chipRadius, tooltipBg, tooltipText, tooltipRadius, overlay, overlayBlur, modalBg, modalRadius, modalAnimation, toastBg, toastText, toastRadius, skeletonBase, skeletonShine, skeletonRadius, additionalProperties);
+    return Objects.hash(corners, roundness, cardBg, cardBorder, cardBorderWidth, cardRadius, cardShadow, cardBlur, outlineColor, outlineStrength, tintBg, tintStrength, floatShadow, shadowColor, shadowStrength, scrimBg, scrimText, mediaBg, dividerColor, dividerWidth, dividerStyle, chipBg, chipText, chipActiveBg, chipActiveText, chipRadius, tooltipBg, tooltipText, tooltipRadius, overlay, overlayBlur, lightboxBg, lightboxBlur, modalBg, modalText, modalRadius, modalAnimation, modalMs, toastBg, toastText, toastRadius, toastPosition, toastOffset, toastDurationMs, toastErrorBg, toastErrorText, skeletonBase, skeletonShine, skeletonRadius, skeletonStyle, skeletonMs, cardHover, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {\n");
+    sb.append("    corners: ").append(toIndentedString(corners)).append("\n");
+    sb.append("    roundness: ").append(toIndentedString(roundness)).append("\n");
     sb.append("    cardBg: ").append(toIndentedString(cardBg)).append("\n");
     sb.append("    cardBorder: ").append(toIndentedString(cardBorder)).append("\n");
     sb.append("    cardBorderWidth: ").append(toIndentedString(cardBorderWidth)).append("\n");
     sb.append("    cardRadius: ").append(toIndentedString(cardRadius)).append("\n");
     sb.append("    cardShadow: ").append(toIndentedString(cardShadow)).append("\n");
     sb.append("    cardBlur: ").append(toIndentedString(cardBlur)).append("\n");
+    sb.append("    outlineColor: ").append(toIndentedString(outlineColor)).append("\n");
+    sb.append("    outlineStrength: ").append(toIndentedString(outlineStrength)).append("\n");
+    sb.append("    tintBg: ").append(toIndentedString(tintBg)).append("\n");
+    sb.append("    tintStrength: ").append(toIndentedString(tintStrength)).append("\n");
+    sb.append("    floatShadow: ").append(toIndentedString(floatShadow)).append("\n");
+    sb.append("    shadowColor: ").append(toIndentedString(shadowColor)).append("\n");
+    sb.append("    shadowStrength: ").append(toIndentedString(shadowStrength)).append("\n");
+    sb.append("    scrimBg: ").append(toIndentedString(scrimBg)).append("\n");
+    sb.append("    scrimText: ").append(toIndentedString(scrimText)).append("\n");
+    sb.append("    mediaBg: ").append(toIndentedString(mediaBg)).append("\n");
     sb.append("    dividerColor: ").append(toIndentedString(dividerColor)).append("\n");
     sb.append("    dividerWidth: ").append(toIndentedString(dividerWidth)).append("\n");
     sb.append("    dividerStyle: ").append(toIndentedString(dividerStyle)).append("\n");
@@ -1030,15 +2068,27 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
     sb.append("    tooltipRadius: ").append(toIndentedString(tooltipRadius)).append("\n");
     sb.append("    overlay: ").append(toIndentedString(overlay)).append("\n");
     sb.append("    overlayBlur: ").append(toIndentedString(overlayBlur)).append("\n");
+    sb.append("    lightboxBg: ").append(toIndentedString(lightboxBg)).append("\n");
+    sb.append("    lightboxBlur: ").append(toIndentedString(lightboxBlur)).append("\n");
     sb.append("    modalBg: ").append(toIndentedString(modalBg)).append("\n");
+    sb.append("    modalText: ").append(toIndentedString(modalText)).append("\n");
     sb.append("    modalRadius: ").append(toIndentedString(modalRadius)).append("\n");
     sb.append("    modalAnimation: ").append(toIndentedString(modalAnimation)).append("\n");
+    sb.append("    modalMs: ").append(toIndentedString(modalMs)).append("\n");
     sb.append("    toastBg: ").append(toIndentedString(toastBg)).append("\n");
     sb.append("    toastText: ").append(toIndentedString(toastText)).append("\n");
     sb.append("    toastRadius: ").append(toIndentedString(toastRadius)).append("\n");
+    sb.append("    toastPosition: ").append(toIndentedString(toastPosition)).append("\n");
+    sb.append("    toastOffset: ").append(toIndentedString(toastOffset)).append("\n");
+    sb.append("    toastDurationMs: ").append(toIndentedString(toastDurationMs)).append("\n");
+    sb.append("    toastErrorBg: ").append(toIndentedString(toastErrorBg)).append("\n");
+    sb.append("    toastErrorText: ").append(toIndentedString(toastErrorText)).append("\n");
     sb.append("    skeletonBase: ").append(toIndentedString(skeletonBase)).append("\n");
     sb.append("    skeletonShine: ").append(toIndentedString(skeletonShine)).append("\n");
     sb.append("    skeletonRadius: ").append(toIndentedString(skeletonRadius)).append("\n");
+    sb.append("    skeletonStyle: ").append(toIndentedString(skeletonStyle)).append("\n");
+    sb.append("    skeletonMs: ").append(toIndentedString(skeletonMs)).append("\n");
+    sb.append("    cardHover: ").append(toIndentedString(cardHover)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -1061,7 +2111,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("cardBg", "cardBorder", "cardBorderWidth", "cardRadius", "cardShadow", "cardBlur", "dividerColor", "dividerWidth", "dividerStyle", "chipBg", "chipText", "chipActiveBg", "chipActiveText", "chipRadius", "tooltipBg", "tooltipText", "tooltipRadius", "overlay", "overlayBlur", "modalBg", "modalRadius", "modalAnimation", "toastBg", "toastText", "toastRadius", "skeletonBase", "skeletonShine", "skeletonRadius"));
+    openapiFields = new HashSet<String>(Arrays.asList("corners", "roundness", "cardBg", "cardBorder", "cardBorderWidth", "cardRadius", "cardShadow", "cardBlur", "outlineColor", "outlineStrength", "tintBg", "tintStrength", "floatShadow", "shadowColor", "shadowStrength", "scrimBg", "scrimText", "mediaBg", "dividerColor", "dividerWidth", "dividerStyle", "chipBg", "chipText", "chipActiveBg", "chipActiveText", "chipRadius", "tooltipBg", "tooltipText", "tooltipRadius", "overlay", "overlayBlur", "lightboxBg", "lightboxBlur", "modalBg", "modalText", "modalRadius", "modalAnimation", "modalMs", "toastBg", "toastText", "toastRadius", "toastPosition", "toastOffset", "toastDurationMs", "toastErrorBg", "toastErrorText", "skeletonBase", "skeletonShine", "skeletonRadius", "skeletonStyle", "skeletonMs", "cardHover"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -1080,6 +2130,13 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("corners") != null && !jsonObj.get("corners").isJsonNull()) && !jsonObj.get("corners").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `corners` to be a primitive type in the JSON string but got `%s`", jsonObj.get("corners").toString()));
+      }
+      // validate the optional field `corners`
+      if (jsonObj.get("corners") != null && !jsonObj.get("corners").isJsonNull()) {
+        CornersEnum.validateJsonElement(jsonObj.get("corners"));
+      }
       if ((jsonObj.get("cardBg") != null && !jsonObj.get("cardBg").isJsonNull()) && !jsonObj.get("cardBg").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `cardBg` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cardBg").toString()));
       }
@@ -1092,6 +2149,45 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
       // validate the optional field `cardShadow`
       if (jsonObj.get("cardShadow") != null && !jsonObj.get("cardShadow").isJsonNull()) {
         CardShadowEnum.validateJsonElement(jsonObj.get("cardShadow"));
+      }
+      if ((jsonObj.get("outlineColor") != null && !jsonObj.get("outlineColor").isJsonNull()) && !jsonObj.get("outlineColor").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `outlineColor` to be a primitive type in the JSON string but got `%s`", jsonObj.get("outlineColor").toString()));
+      }
+      if ((jsonObj.get("outlineStrength") != null && !jsonObj.get("outlineStrength").isJsonNull()) && !jsonObj.get("outlineStrength").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `outlineStrength` to be a primitive type in the JSON string but got `%s`", jsonObj.get("outlineStrength").toString()));
+      }
+      // validate the optional field `outlineStrength`
+      if (jsonObj.get("outlineStrength") != null && !jsonObj.get("outlineStrength").isJsonNull()) {
+        OutlineStrengthEnum.validateJsonElement(jsonObj.get("outlineStrength"));
+      }
+      if ((jsonObj.get("tintBg") != null && !jsonObj.get("tintBg").isJsonNull()) && !jsonObj.get("tintBg").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `tintBg` to be a primitive type in the JSON string but got `%s`", jsonObj.get("tintBg").toString()));
+      }
+      if ((jsonObj.get("tintStrength") != null && !jsonObj.get("tintStrength").isJsonNull()) && !jsonObj.get("tintStrength").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `tintStrength` to be a primitive type in the JSON string but got `%s`", jsonObj.get("tintStrength").toString()));
+      }
+      // validate the optional field `tintStrength`
+      if (jsonObj.get("tintStrength") != null && !jsonObj.get("tintStrength").isJsonNull()) {
+        TintStrengthEnum.validateJsonElement(jsonObj.get("tintStrength"));
+      }
+      if ((jsonObj.get("floatShadow") != null && !jsonObj.get("floatShadow").isJsonNull()) && !jsonObj.get("floatShadow").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `floatShadow` to be a primitive type in the JSON string but got `%s`", jsonObj.get("floatShadow").toString()));
+      }
+      // validate the optional field `floatShadow`
+      if (jsonObj.get("floatShadow") != null && !jsonObj.get("floatShadow").isJsonNull()) {
+        FloatShadowEnum.validateJsonElement(jsonObj.get("floatShadow"));
+      }
+      if ((jsonObj.get("shadowColor") != null && !jsonObj.get("shadowColor").isJsonNull()) && !jsonObj.get("shadowColor").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `shadowColor` to be a primitive type in the JSON string but got `%s`", jsonObj.get("shadowColor").toString()));
+      }
+      if ((jsonObj.get("scrimBg") != null && !jsonObj.get("scrimBg").isJsonNull()) && !jsonObj.get("scrimBg").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `scrimBg` to be a primitive type in the JSON string but got `%s`", jsonObj.get("scrimBg").toString()));
+      }
+      if ((jsonObj.get("scrimText") != null && !jsonObj.get("scrimText").isJsonNull()) && !jsonObj.get("scrimText").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `scrimText` to be a primitive type in the JSON string but got `%s`", jsonObj.get("scrimText").toString()));
+      }
+      if ((jsonObj.get("mediaBg") != null && !jsonObj.get("mediaBg").isJsonNull()) && !jsonObj.get("mediaBg").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `mediaBg` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mediaBg").toString()));
       }
       if ((jsonObj.get("dividerColor") != null && !jsonObj.get("dividerColor").isJsonNull()) && !jsonObj.get("dividerColor").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `dividerColor` to be a primitive type in the JSON string but got `%s`", jsonObj.get("dividerColor").toString()));
@@ -1124,8 +2220,14 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
       if ((jsonObj.get("overlay") != null && !jsonObj.get("overlay").isJsonNull()) && !jsonObj.get("overlay").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `overlay` to be a primitive type in the JSON string but got `%s`", jsonObj.get("overlay").toString()));
       }
+      if ((jsonObj.get("lightboxBg") != null && !jsonObj.get("lightboxBg").isJsonNull()) && !jsonObj.get("lightboxBg").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `lightboxBg` to be a primitive type in the JSON string but got `%s`", jsonObj.get("lightboxBg").toString()));
+      }
       if ((jsonObj.get("modalBg") != null && !jsonObj.get("modalBg").isJsonNull()) && !jsonObj.get("modalBg").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `modalBg` to be a primitive type in the JSON string but got `%s`", jsonObj.get("modalBg").toString()));
+      }
+      if ((jsonObj.get("modalText") != null && !jsonObj.get("modalText").isJsonNull()) && !jsonObj.get("modalText").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `modalText` to be a primitive type in the JSON string but got `%s`", jsonObj.get("modalText").toString()));
       }
       if ((jsonObj.get("modalAnimation") != null && !jsonObj.get("modalAnimation").isJsonNull()) && !jsonObj.get("modalAnimation").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `modalAnimation` to be a primitive type in the JSON string but got `%s`", jsonObj.get("modalAnimation").toString()));
@@ -1140,11 +2242,38 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
       if ((jsonObj.get("toastText") != null && !jsonObj.get("toastText").isJsonNull()) && !jsonObj.get("toastText").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `toastText` to be a primitive type in the JSON string but got `%s`", jsonObj.get("toastText").toString()));
       }
+      if ((jsonObj.get("toastPosition") != null && !jsonObj.get("toastPosition").isJsonNull()) && !jsonObj.get("toastPosition").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `toastPosition` to be a primitive type in the JSON string but got `%s`", jsonObj.get("toastPosition").toString()));
+      }
+      // validate the optional field `toastPosition`
+      if (jsonObj.get("toastPosition") != null && !jsonObj.get("toastPosition").isJsonNull()) {
+        ToastPositionEnum.validateJsonElement(jsonObj.get("toastPosition"));
+      }
+      if ((jsonObj.get("toastErrorBg") != null && !jsonObj.get("toastErrorBg").isJsonNull()) && !jsonObj.get("toastErrorBg").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `toastErrorBg` to be a primitive type in the JSON string but got `%s`", jsonObj.get("toastErrorBg").toString()));
+      }
+      if ((jsonObj.get("toastErrorText") != null && !jsonObj.get("toastErrorText").isJsonNull()) && !jsonObj.get("toastErrorText").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `toastErrorText` to be a primitive type in the JSON string but got `%s`", jsonObj.get("toastErrorText").toString()));
+      }
       if ((jsonObj.get("skeletonBase") != null && !jsonObj.get("skeletonBase").isJsonNull()) && !jsonObj.get("skeletonBase").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `skeletonBase` to be a primitive type in the JSON string but got `%s`", jsonObj.get("skeletonBase").toString()));
       }
       if ((jsonObj.get("skeletonShine") != null && !jsonObj.get("skeletonShine").isJsonNull()) && !jsonObj.get("skeletonShine").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `skeletonShine` to be a primitive type in the JSON string but got `%s`", jsonObj.get("skeletonShine").toString()));
+      }
+      if ((jsonObj.get("skeletonStyle") != null && !jsonObj.get("skeletonStyle").isJsonNull()) && !jsonObj.get("skeletonStyle").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `skeletonStyle` to be a primitive type in the JSON string but got `%s`", jsonObj.get("skeletonStyle").toString()));
+      }
+      // validate the optional field `skeletonStyle`
+      if (jsonObj.get("skeletonStyle") != null && !jsonObj.get("skeletonStyle").isJsonNull()) {
+        SkeletonStyleEnum.validateJsonElement(jsonObj.get("skeletonStyle"));
+      }
+      if ((jsonObj.get("cardHover") != null && !jsonObj.get("cardHover").isJsonNull()) && !jsonObj.get("cardHover").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `cardHover` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cardHover").toString()));
+      }
+      // validate the optional field `cardHover`
+      if (jsonObj.get("cardHover") != null && !jsonObj.get("cardHover").isJsonNull()) {
+        CardHoverEnum.validateJsonElement(jsonObj.get("cardHover"));
       }
   }
 

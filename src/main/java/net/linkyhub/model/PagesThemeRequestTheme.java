@@ -60,27 +60,27 @@ import net.linkyhub.client.JSON;
 public class PagesThemeRequestTheme {
   public static final String SERIALIZED_NAME_BACKGROUND_COLOR = "backgroundColor";
   @SerializedName(SERIALIZED_NAME_BACKGROUND_COLOR)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String backgroundColor;
 
   public static final String SERIALIZED_NAME_TEXT_COLOR = "textColor";
   @SerializedName(SERIALIZED_NAME_TEXT_COLOR)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String textColor;
 
   public static final String SERIALIZED_NAME_BUTTON_COLOR = "buttonColor";
   @SerializedName(SERIALIZED_NAME_BUTTON_COLOR)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String buttonColor;
 
   public static final String SERIALIZED_NAME_ACCENT_COLOR = "accentColor";
   @SerializedName(SERIALIZED_NAME_ACCENT_COLOR)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String accentColor;
 
   public static final String SERIALIZED_NAME_SECONDARY_COLOR = "secondaryColor";
   @SerializedName(SERIALIZED_NAME_SECONDARY_COLOR)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String secondaryColor;
 
   public static final String SERIALIZED_NAME_FONT_FAMILY = "fontFamily";
@@ -379,97 +379,97 @@ public class PagesThemeRequestTheme {
   public PagesThemeRequestTheme() {
   }
 
-  public PagesThemeRequestTheme backgroundColor(@javax.annotation.Nonnull String backgroundColor) {
+  public PagesThemeRequestTheme backgroundColor(@javax.annotation.Nullable String backgroundColor) {
     this.backgroundColor = backgroundColor;
     return this;
   }
 
   /**
-   * Get backgroundColor
+   * Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
    * @return backgroundColor
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getBackgroundColor() {
     return backgroundColor;
   }
 
-  public void setBackgroundColor(@javax.annotation.Nonnull String backgroundColor) {
+  public void setBackgroundColor(@javax.annotation.Nullable String backgroundColor) {
     this.backgroundColor = backgroundColor;
   }
 
 
-  public PagesThemeRequestTheme textColor(@javax.annotation.Nonnull String textColor) {
+  public PagesThemeRequestTheme textColor(@javax.annotation.Nullable String textColor) {
     this.textColor = textColor;
     return this;
   }
 
   /**
-   * Get textColor
+   * Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
    * @return textColor
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getTextColor() {
     return textColor;
   }
 
-  public void setTextColor(@javax.annotation.Nonnull String textColor) {
+  public void setTextColor(@javax.annotation.Nullable String textColor) {
     this.textColor = textColor;
   }
 
 
-  public PagesThemeRequestTheme buttonColor(@javax.annotation.Nonnull String buttonColor) {
+  public PagesThemeRequestTheme buttonColor(@javax.annotation.Nullable String buttonColor) {
     this.buttonColor = buttonColor;
     return this;
   }
 
   /**
-   * Get buttonColor
+   * Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
    * @return buttonColor
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getButtonColor() {
     return buttonColor;
   }
 
-  public void setButtonColor(@javax.annotation.Nonnull String buttonColor) {
+  public void setButtonColor(@javax.annotation.Nullable String buttonColor) {
     this.buttonColor = buttonColor;
   }
 
 
-  public PagesThemeRequestTheme accentColor(@javax.annotation.Nonnull String accentColor) {
+  public PagesThemeRequestTheme accentColor(@javax.annotation.Nullable String accentColor) {
     this.accentColor = accentColor;
     return this;
   }
 
   /**
-   * Get accentColor
+   * Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
    * @return accentColor
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getAccentColor() {
     return accentColor;
   }
 
-  public void setAccentColor(@javax.annotation.Nonnull String accentColor) {
+  public void setAccentColor(@javax.annotation.Nullable String accentColor) {
     this.accentColor = accentColor;
   }
 
 
-  public PagesThemeRequestTheme secondaryColor(@javax.annotation.Nonnull String secondaryColor) {
+  public PagesThemeRequestTheme secondaryColor(@javax.annotation.Nullable String secondaryColor) {
     this.secondaryColor = secondaryColor;
     return this;
   }
 
   /**
-   * Get secondaryColor
+   * Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
    * @return secondaryColor
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getSecondaryColor() {
     return secondaryColor;
   }
 
-  public void setSecondaryColor(@javax.annotation.Nonnull String secondaryColor) {
+  public void setSecondaryColor(@javax.annotation.Nullable String secondaryColor) {
     this.secondaryColor = secondaryColor;
   }
 
@@ -884,19 +884,19 @@ public class PagesThemeRequestTheme {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if (!jsonObj.get("backgroundColor").isJsonPrimitive()) {
+      if ((jsonObj.get("backgroundColor") != null && !jsonObj.get("backgroundColor").isJsonNull()) && !jsonObj.get("backgroundColor").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `backgroundColor` to be a primitive type in the JSON string but got `%s`", jsonObj.get("backgroundColor").toString()));
       }
-      if (!jsonObj.get("textColor").isJsonPrimitive()) {
+      if ((jsonObj.get("textColor") != null && !jsonObj.get("textColor").isJsonNull()) && !jsonObj.get("textColor").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `textColor` to be a primitive type in the JSON string but got `%s`", jsonObj.get("textColor").toString()));
       }
-      if (!jsonObj.get("buttonColor").isJsonPrimitive()) {
+      if ((jsonObj.get("buttonColor") != null && !jsonObj.get("buttonColor").isJsonNull()) && !jsonObj.get("buttonColor").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `buttonColor` to be a primitive type in the JSON string but got `%s`", jsonObj.get("buttonColor").toString()));
       }
-      if (!jsonObj.get("accentColor").isJsonPrimitive()) {
+      if ((jsonObj.get("accentColor") != null && !jsonObj.get("accentColor").isJsonNull()) && !jsonObj.get("accentColor").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `accentColor` to be a primitive type in the JSON string but got `%s`", jsonObj.get("accentColor").toString()));
       }
-      if (!jsonObj.get("secondaryColor").isJsonPrimitive()) {
+      if ((jsonObj.get("secondaryColor") != null && !jsonObj.get("secondaryColor").isJsonNull()) && !jsonObj.get("secondaryColor").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `secondaryColor` to be a primitive type in the JSON string but got `%s`", jsonObj.get("secondaryColor").toString()));
       }
       if (!jsonObj.get("fontFamily").isJsonPrimitive()) {

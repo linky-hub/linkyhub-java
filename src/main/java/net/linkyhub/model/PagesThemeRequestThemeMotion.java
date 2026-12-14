@@ -21,7 +21,15 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.Arrays;
+import net.linkyhub.model.PagesThemeRequestThemeMotionCursorStyle;
+import net.linkyhub.model.PagesThemeRequestThemeMotionEffectsDefaults;
+import net.linkyhub.model.PagesThemeRequestThemeMotionIntroStyle;
+import net.linkyhub.model.PagesThemeRequestThemeMotionProgress;
+import net.linkyhub.model.PagesThemeRequestThemeMotionReveal;
+import net.linkyhub.model.PagesThemeRequestThemeMotionScheme;
+import net.linkyhub.model.PagesThemeRequestThemeMotionTrail;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -114,12 +122,17 @@ public class PagesThemeRequestThemeMotion {
   public static final String SERIALIZED_NAME_REVEAL = "reveal";
   @SerializedName(SERIALIZED_NAME_REVEAL)
   @javax.annotation.Nullable
-  private Boolean reveal;
+  private PagesThemeRequestThemeMotionReveal reveal;
 
   public static final String SERIALIZED_NAME_PROGRESS_BAR = "progressBar";
   @SerializedName(SERIALIZED_NAME_PROGRESS_BAR)
   @javax.annotation.Nullable
   private Boolean progressBar;
+
+  public static final String SERIALIZED_NAME_PROGRESS = "progress";
+  @SerializedName(SERIALIZED_NAME_PROGRESS)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeMotionProgress progress;
 
   /**
    * A skippable opening: the avatar (logo) or the display name, once per visit.
@@ -365,6 +378,11 @@ public class PagesThemeRequestThemeMotion {
   @javax.annotation.Nullable
   private IntroRepeatEnum introRepeat;
 
+  public static final String SERIALIZED_NAME_INTRO_STYLE = "introStyle";
+  @SerializedName(SERIALIZED_NAME_INTRO_STYLE)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeMotionIntroStyle introStyle;
+
   /**
    * Desktop only; the system cursor stays usable.
    */
@@ -433,15 +451,113 @@ public class PagesThemeRequestThemeMotion {
   @javax.annotation.Nullable
   private String cursorEmoji;
 
+  public static final String SERIALIZED_NAME_CURSOR_STYLE = "cursorStyle";
+  @SerializedName(SERIALIZED_NAME_CURSOR_STYLE)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeMotionCursorStyle cursorStyle;
+
   public static final String SERIALIZED_NAME_CURSOR_TRAIL = "cursorTrail";
   @SerializedName(SERIALIZED_NAME_CURSOR_TRAIL)
   @javax.annotation.Nullable
   private Boolean cursorTrail;
 
+  public static final String SERIALIZED_NAME_TRAIL = "trail";
+  @SerializedName(SERIALIZED_NAME_TRAIL)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeMotionTrail trail;
+
+  public static final String SERIALIZED_NAME_EFFECTS = "effects";
+  @SerializedName(SERIALIZED_NAME_EFFECTS)
+  @javax.annotation.Nullable
+  private Boolean effects;
+
+  /**
+   * A ready-made set of effects for the whole page (avatar, name, buttons, cards…). A block&#39;s own style.effects for a target wins there.
+   */
+  @JsonAdapter(EffectsPresetEnum.Adapter.class)
+  public enum EffectsPresetEnum {
+    NONE("none"),
+    
+    PLAYFUL("playful"),
+    
+    PREMIUM("premium"),
+    
+    NEON("neon"),
+    
+    CALM("calm");
+
+    private String value;
+
+    EffectsPresetEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static EffectsPresetEnum fromValue(String value) {
+      for (EffectsPresetEnum b : EffectsPresetEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<EffectsPresetEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final EffectsPresetEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public EffectsPresetEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return EffectsPresetEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      EffectsPresetEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_EFFECTS_PRESET = "effectsPreset";
+  @SerializedName(SERIALIZED_NAME_EFFECTS_PRESET)
+  @javax.annotation.Nullable
+  private EffectsPresetEnum effectsPreset;
+
+  public static final String SERIALIZED_NAME_EFFECTS_DEFAULTS = "effectsDefaults";
+  @SerializedName(SERIALIZED_NAME_EFFECTS_DEFAULTS)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeMotionEffectsDefaults effectsDefaults;
+
+  public static final String SERIALIZED_NAME_EFFECTS_INTENSITY = "effectsIntensity";
+  @SerializedName(SERIALIZED_NAME_EFFECTS_INTENSITY)
+  @javax.annotation.Nullable
+  private BigDecimal effectsIntensity;
+
+  public static final String SERIALIZED_NAME_EFFECTS_SPEED = "effectsSpeed";
+  @SerializedName(SERIALIZED_NAME_EFFECTS_SPEED)
+  @javax.annotation.Nullable
+  private BigDecimal effectsSpeed;
+
   public static final String SERIALIZED_NAME_COLOR_SCHEME_TOGGLE = "colorSchemeToggle";
   @SerializedName(SERIALIZED_NAME_COLOR_SCHEME_TOGGLE)
   @javax.annotation.Nullable
   private Boolean colorSchemeToggle;
+
+  public static final String SERIALIZED_NAME_SCHEME = "scheme";
+  @SerializedName(SERIALIZED_NAME_SCHEME)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeMotionScheme scheme;
 
   public PagesThemeRequestThemeMotion() {
   }
@@ -465,21 +581,21 @@ public class PagesThemeRequestThemeMotion {
   }
 
 
-  public PagesThemeRequestThemeMotion reveal(@javax.annotation.Nullable Boolean reveal) {
+  public PagesThemeRequestThemeMotion reveal(@javax.annotation.Nullable PagesThemeRequestThemeMotionReveal reveal) {
     this.reveal = reveal;
     return this;
   }
 
   /**
-   * Blocks fade in as they scroll into view.
+   * Get reveal
    * @return reveal
    */
   @javax.annotation.Nullable
-  public Boolean getReveal() {
+  public PagesThemeRequestThemeMotionReveal getReveal() {
     return reveal;
   }
 
-  public void setReveal(@javax.annotation.Nullable Boolean reveal) {
+  public void setReveal(@javax.annotation.Nullable PagesThemeRequestThemeMotionReveal reveal) {
     this.reveal = reveal;
   }
 
@@ -500,6 +616,25 @@ public class PagesThemeRequestThemeMotion {
 
   public void setProgressBar(@javax.annotation.Nullable Boolean progressBar) {
     this.progressBar = progressBar;
+  }
+
+
+  public PagesThemeRequestThemeMotion progress(@javax.annotation.Nullable PagesThemeRequestThemeMotionProgress progress) {
+    this.progress = progress;
+    return this;
+  }
+
+  /**
+   * Get progress
+   * @return progress
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeMotionProgress getProgress() {
+    return progress;
+  }
+
+  public void setProgress(@javax.annotation.Nullable PagesThemeRequestThemeMotionProgress progress) {
+    this.progress = progress;
   }
 
 
@@ -619,6 +754,25 @@ public class PagesThemeRequestThemeMotion {
   }
 
 
+  public PagesThemeRequestThemeMotion introStyle(@javax.annotation.Nullable PagesThemeRequestThemeMotionIntroStyle introStyle) {
+    this.introStyle = introStyle;
+    return this;
+  }
+
+  /**
+   * Get introStyle
+   * @return introStyle
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeMotionIntroStyle getIntroStyle() {
+    return introStyle;
+  }
+
+  public void setIntroStyle(@javax.annotation.Nullable PagesThemeRequestThemeMotionIntroStyle introStyle) {
+    this.introStyle = introStyle;
+  }
+
+
   public PagesThemeRequestThemeMotion cursor(@javax.annotation.Nullable CursorEnum cursor) {
     this.cursor = cursor;
     return this;
@@ -657,6 +811,25 @@ public class PagesThemeRequestThemeMotion {
   }
 
 
+  public PagesThemeRequestThemeMotion cursorStyle(@javax.annotation.Nullable PagesThemeRequestThemeMotionCursorStyle cursorStyle) {
+    this.cursorStyle = cursorStyle;
+    return this;
+  }
+
+  /**
+   * Get cursorStyle
+   * @return cursorStyle
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeMotionCursorStyle getCursorStyle() {
+    return cursorStyle;
+  }
+
+  public void setCursorStyle(@javax.annotation.Nullable PagesThemeRequestThemeMotionCursorStyle cursorStyle) {
+    this.cursorStyle = cursorStyle;
+  }
+
+
   public PagesThemeRequestThemeMotion cursorTrail(@javax.annotation.Nullable Boolean cursorTrail) {
     this.cursorTrail = cursorTrail;
     return this;
@@ -676,13 +849,131 @@ public class PagesThemeRequestThemeMotion {
   }
 
 
+  public PagesThemeRequestThemeMotion trail(@javax.annotation.Nullable PagesThemeRequestThemeMotionTrail trail) {
+    this.trail = trail;
+    return this;
+  }
+
+  /**
+   * Get trail
+   * @return trail
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeMotionTrail getTrail() {
+    return trail;
+  }
+
+  public void setTrail(@javax.annotation.Nullable PagesThemeRequestThemeMotionTrail trail) {
+    this.trail = trail;
+  }
+
+
+  public PagesThemeRequestThemeMotion effects(@javax.annotation.Nullable Boolean effects) {
+    this.effects = effects;
+    return this;
+  }
+
+  /**
+   * Global switch for effects (page defaults and every block style.effects); false turns them all off.
+   * @return effects
+   */
+  @javax.annotation.Nullable
+  public Boolean getEffects() {
+    return effects;
+  }
+
+  public void setEffects(@javax.annotation.Nullable Boolean effects) {
+    this.effects = effects;
+  }
+
+
+  public PagesThemeRequestThemeMotion effectsPreset(@javax.annotation.Nullable EffectsPresetEnum effectsPreset) {
+    this.effectsPreset = effectsPreset;
+    return this;
+  }
+
+  /**
+   * A ready-made set of effects for the whole page (avatar, name, buttons, cards…). A block&#39;s own style.effects for a target wins there.
+   * @return effectsPreset
+   */
+  @javax.annotation.Nullable
+  public EffectsPresetEnum getEffectsPreset() {
+    return effectsPreset;
+  }
+
+  public void setEffectsPreset(@javax.annotation.Nullable EffectsPresetEnum effectsPreset) {
+    this.effectsPreset = effectsPreset;
+  }
+
+
+  public PagesThemeRequestThemeMotion effectsDefaults(@javax.annotation.Nullable PagesThemeRequestThemeMotionEffectsDefaults effectsDefaults) {
+    this.effectsDefaults = effectsDefaults;
+    return this;
+  }
+
+  /**
+   * Get effectsDefaults
+   * @return effectsDefaults
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeMotionEffectsDefaults getEffectsDefaults() {
+    return effectsDefaults;
+  }
+
+  public void setEffectsDefaults(@javax.annotation.Nullable PagesThemeRequestThemeMotionEffectsDefaults effectsDefaults) {
+    this.effectsDefaults = effectsDefaults;
+  }
+
+
+  public PagesThemeRequestThemeMotion effectsIntensity(@javax.annotation.Nullable BigDecimal effectsIntensity) {
+    this.effectsIntensity = effectsIntensity;
+    return this;
+  }
+
+  /**
+   * Multiplies every effect&#39;s intensity; 0 turns them off.
+   * minimum: 0
+   * maximum: 2
+   * @return effectsIntensity
+   */
+  @javax.annotation.Nullable
+  public BigDecimal getEffectsIntensity() {
+    return effectsIntensity;
+  }
+
+  public void setEffectsIntensity(@javax.annotation.Nullable BigDecimal effectsIntensity) {
+    this.effectsIntensity = effectsIntensity;
+  }
+
+
+  public PagesThemeRequestThemeMotion effectsSpeed(@javax.annotation.Nullable BigDecimal effectsSpeed) {
+    this.effectsSpeed = effectsSpeed;
+    return this;
+  }
+
+  /**
+   * Speeds every effect up (2 &#x3D; twice as fast) or down (0.5 &#x3D; half speed).
+   * minimum: 0.25
+   * maximum: 3
+   * @return effectsSpeed
+   */
+  @javax.annotation.Nullable
+  public BigDecimal getEffectsSpeed() {
+    return effectsSpeed;
+  }
+
+  public void setEffectsSpeed(@javax.annotation.Nullable BigDecimal effectsSpeed) {
+    this.effectsSpeed = effectsSpeed;
+  }
+
+
   public PagesThemeRequestThemeMotion colorSchemeToggle(@javax.annotation.Nullable Boolean colorSchemeToggle) {
     this.colorSchemeToggle = colorSchemeToggle;
     return this;
   }
 
   /**
-   * Shows a light/dark switch that sets data-lh-scheme on the page.
+   * Legacy: same as scheme.toggle.enabled.
    * @return colorSchemeToggle
    */
   @javax.annotation.Nullable
@@ -692,6 +983,25 @@ public class PagesThemeRequestThemeMotion {
 
   public void setColorSchemeToggle(@javax.annotation.Nullable Boolean colorSchemeToggle) {
     this.colorSchemeToggle = colorSchemeToggle;
+  }
+
+
+  public PagesThemeRequestThemeMotion scheme(@javax.annotation.Nullable PagesThemeRequestThemeMotionScheme scheme) {
+    this.scheme = scheme;
+    return this;
+  }
+
+  /**
+   * Get scheme
+   * @return scheme
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeMotionScheme getScheme() {
+    return scheme;
+  }
+
+  public void setScheme(@javax.annotation.Nullable PagesThemeRequestThemeMotionScheme scheme) {
+    this.scheme = scheme;
   }
 
   /**
@@ -752,22 +1062,32 @@ public class PagesThemeRequestThemeMotion {
     return Objects.equals(this.level, pagesThemeRequestThemeMotion.level) &&
         Objects.equals(this.reveal, pagesThemeRequestThemeMotion.reveal) &&
         Objects.equals(this.progressBar, pagesThemeRequestThemeMotion.progressBar) &&
+        Objects.equals(this.progress, pagesThemeRequestThemeMotion.progress) &&
         Objects.equals(this.intro, pagesThemeRequestThemeMotion.intro) &&
         Objects.equals(this.introSkip, pagesThemeRequestThemeMotion.introSkip) &&
         Objects.equals(this.introSkipLabel, pagesThemeRequestThemeMotion.introSkipLabel) &&
         Objects.equals(this.introSkipPosition, pagesThemeRequestThemeMotion.introSkipPosition) &&
         Objects.equals(this.introDurationMs, pagesThemeRequestThemeMotion.introDurationMs) &&
         Objects.equals(this.introRepeat, pagesThemeRequestThemeMotion.introRepeat) &&
+        Objects.equals(this.introStyle, pagesThemeRequestThemeMotion.introStyle) &&
         Objects.equals(this.cursor, pagesThemeRequestThemeMotion.cursor) &&
         Objects.equals(this.cursorEmoji, pagesThemeRequestThemeMotion.cursorEmoji) &&
+        Objects.equals(this.cursorStyle, pagesThemeRequestThemeMotion.cursorStyle) &&
         Objects.equals(this.cursorTrail, pagesThemeRequestThemeMotion.cursorTrail) &&
-        Objects.equals(this.colorSchemeToggle, pagesThemeRequestThemeMotion.colorSchemeToggle)&&
+        Objects.equals(this.trail, pagesThemeRequestThemeMotion.trail) &&
+        Objects.equals(this.effects, pagesThemeRequestThemeMotion.effects) &&
+        Objects.equals(this.effectsPreset, pagesThemeRequestThemeMotion.effectsPreset) &&
+        Objects.equals(this.effectsDefaults, pagesThemeRequestThemeMotion.effectsDefaults) &&
+        Objects.equals(this.effectsIntensity, pagesThemeRequestThemeMotion.effectsIntensity) &&
+        Objects.equals(this.effectsSpeed, pagesThemeRequestThemeMotion.effectsSpeed) &&
+        Objects.equals(this.colorSchemeToggle, pagesThemeRequestThemeMotion.colorSchemeToggle) &&
+        Objects.equals(this.scheme, pagesThemeRequestThemeMotion.scheme)&&
         Objects.equals(this.additionalProperties, pagesThemeRequestThemeMotion.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(level, reveal, progressBar, intro, introSkip, introSkipLabel, introSkipPosition, introDurationMs, introRepeat, cursor, cursorEmoji, cursorTrail, colorSchemeToggle, additionalProperties);
+    return Objects.hash(level, reveal, progressBar, progress, intro, introSkip, introSkipLabel, introSkipPosition, introDurationMs, introRepeat, introStyle, cursor, cursorEmoji, cursorStyle, cursorTrail, trail, effects, effectsPreset, effectsDefaults, effectsIntensity, effectsSpeed, colorSchemeToggle, scheme, additionalProperties);
   }
 
   @Override
@@ -777,16 +1097,26 @@ public class PagesThemeRequestThemeMotion {
     sb.append("    level: ").append(toIndentedString(level)).append("\n");
     sb.append("    reveal: ").append(toIndentedString(reveal)).append("\n");
     sb.append("    progressBar: ").append(toIndentedString(progressBar)).append("\n");
+    sb.append("    progress: ").append(toIndentedString(progress)).append("\n");
     sb.append("    intro: ").append(toIndentedString(intro)).append("\n");
     sb.append("    introSkip: ").append(toIndentedString(introSkip)).append("\n");
     sb.append("    introSkipLabel: ").append(toIndentedString(introSkipLabel)).append("\n");
     sb.append("    introSkipPosition: ").append(toIndentedString(introSkipPosition)).append("\n");
     sb.append("    introDurationMs: ").append(toIndentedString(introDurationMs)).append("\n");
     sb.append("    introRepeat: ").append(toIndentedString(introRepeat)).append("\n");
+    sb.append("    introStyle: ").append(toIndentedString(introStyle)).append("\n");
     sb.append("    cursor: ").append(toIndentedString(cursor)).append("\n");
     sb.append("    cursorEmoji: ").append(toIndentedString(cursorEmoji)).append("\n");
+    sb.append("    cursorStyle: ").append(toIndentedString(cursorStyle)).append("\n");
     sb.append("    cursorTrail: ").append(toIndentedString(cursorTrail)).append("\n");
+    sb.append("    trail: ").append(toIndentedString(trail)).append("\n");
+    sb.append("    effects: ").append(toIndentedString(effects)).append("\n");
+    sb.append("    effectsPreset: ").append(toIndentedString(effectsPreset)).append("\n");
+    sb.append("    effectsDefaults: ").append(toIndentedString(effectsDefaults)).append("\n");
+    sb.append("    effectsIntensity: ").append(toIndentedString(effectsIntensity)).append("\n");
+    sb.append("    effectsSpeed: ").append(toIndentedString(effectsSpeed)).append("\n");
     sb.append("    colorSchemeToggle: ").append(toIndentedString(colorSchemeToggle)).append("\n");
+    sb.append("    scheme: ").append(toIndentedString(scheme)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -809,7 +1139,7 @@ public class PagesThemeRequestThemeMotion {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("level", "reveal", "progressBar", "intro", "introSkip", "introSkipLabel", "introSkipPosition", "introDurationMs", "introRepeat", "cursor", "cursorEmoji", "cursorTrail", "colorSchemeToggle"));
+    openapiFields = new HashSet<String>(Arrays.asList("level", "reveal", "progressBar", "progress", "intro", "introSkip", "introSkipLabel", "introSkipPosition", "introDurationMs", "introRepeat", "introStyle", "cursor", "cursorEmoji", "cursorStyle", "cursorTrail", "trail", "effects", "effectsPreset", "effectsDefaults", "effectsIntensity", "effectsSpeed", "colorSchemeToggle", "scheme"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -834,6 +1164,14 @@ public class PagesThemeRequestThemeMotion {
       // validate the optional field `level`
       if (jsonObj.get("level") != null && !jsonObj.get("level").isJsonNull()) {
         LevelEnum.validateJsonElement(jsonObj.get("level"));
+      }
+      // validate the optional field `reveal`
+      if (jsonObj.get("reveal") != null && !jsonObj.get("reveal").isJsonNull()) {
+        PagesThemeRequestThemeMotionReveal.validateJsonElement(jsonObj.get("reveal"));
+      }
+      // validate the optional field `progress`
+      if (jsonObj.get("progress") != null && !jsonObj.get("progress").isJsonNull()) {
+        PagesThemeRequestThemeMotionProgress.validateJsonElement(jsonObj.get("progress"));
       }
       if ((jsonObj.get("intro") != null && !jsonObj.get("intro").isJsonNull()) && !jsonObj.get("intro").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `intro` to be a primitive type in the JSON string but got `%s`", jsonObj.get("intro").toString()));
@@ -866,6 +1204,10 @@ public class PagesThemeRequestThemeMotion {
       if (jsonObj.get("introRepeat") != null && !jsonObj.get("introRepeat").isJsonNull()) {
         IntroRepeatEnum.validateJsonElement(jsonObj.get("introRepeat"));
       }
+      // validate the optional field `introStyle`
+      if (jsonObj.get("introStyle") != null && !jsonObj.get("introStyle").isJsonNull()) {
+        PagesThemeRequestThemeMotionIntroStyle.validateJsonElement(jsonObj.get("introStyle"));
+      }
       if ((jsonObj.get("cursor") != null && !jsonObj.get("cursor").isJsonNull()) && !jsonObj.get("cursor").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `cursor` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cursor").toString()));
       }
@@ -875,6 +1217,29 @@ public class PagesThemeRequestThemeMotion {
       }
       if ((jsonObj.get("cursorEmoji") != null && !jsonObj.get("cursorEmoji").isJsonNull()) && !jsonObj.get("cursorEmoji").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `cursorEmoji` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cursorEmoji").toString()));
+      }
+      // validate the optional field `cursorStyle`
+      if (jsonObj.get("cursorStyle") != null && !jsonObj.get("cursorStyle").isJsonNull()) {
+        PagesThemeRequestThemeMotionCursorStyle.validateJsonElement(jsonObj.get("cursorStyle"));
+      }
+      // validate the optional field `trail`
+      if (jsonObj.get("trail") != null && !jsonObj.get("trail").isJsonNull()) {
+        PagesThemeRequestThemeMotionTrail.validateJsonElement(jsonObj.get("trail"));
+      }
+      if ((jsonObj.get("effectsPreset") != null && !jsonObj.get("effectsPreset").isJsonNull()) && !jsonObj.get("effectsPreset").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `effectsPreset` to be a primitive type in the JSON string but got `%s`", jsonObj.get("effectsPreset").toString()));
+      }
+      // validate the optional field `effectsPreset`
+      if (jsonObj.get("effectsPreset") != null && !jsonObj.get("effectsPreset").isJsonNull()) {
+        EffectsPresetEnum.validateJsonElement(jsonObj.get("effectsPreset"));
+      }
+      // validate the optional field `effectsDefaults`
+      if (jsonObj.get("effectsDefaults") != null && !jsonObj.get("effectsDefaults").isJsonNull()) {
+        PagesThemeRequestThemeMotionEffectsDefaults.validateJsonElement(jsonObj.get("effectsDefaults"));
+      }
+      // validate the optional field `scheme`
+      if (jsonObj.get("scheme") != null && !jsonObj.get("scheme").isJsonNull()) {
+        PagesThemeRequestThemeMotionScheme.validateJsonElement(jsonObj.get("scheme"));
       }
   }
 

@@ -78,6 +78,91 @@ public class PagesThemeRequestThemeResponsiveMobileTypography {
   @javax.annotation.Nullable
   private BigDecimal letterSpacing;
 
+  public static final String SERIALIZED_NAME_HEADING_SIZE = "headingSize";
+  @SerializedName(SERIALIZED_NAME_HEADING_SIZE)
+  @javax.annotation.Nullable
+  private Integer headingSize;
+
+  public static final String SERIALIZED_NAME_BIO_SIZE = "bioSize";
+  @SerializedName(SERIALIZED_NAME_BIO_SIZE)
+  @javax.annotation.Nullable
+  private Integer bioSize;
+
+  public static final String SERIALIZED_NAME_CAPTION_SIZE = "captionSize";
+  @SerializedName(SERIALIZED_NAME_CAPTION_SIZE)
+  @javax.annotation.Nullable
+  private Integer captionSize;
+
+  /**
+   * Gets or Sets headingWeight
+   */
+  @JsonAdapter(HeadingWeightEnum.Adapter.class)
+  public enum HeadingWeightEnum {
+    _400("400"),
+    
+    _500("500"),
+    
+    _600("600"),
+    
+    _700("700"),
+    
+    _800("800"),
+    
+    _900("900");
+
+    private String value;
+
+    HeadingWeightEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static HeadingWeightEnum fromValue(String value) {
+      for (HeadingWeightEnum b : HeadingWeightEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<HeadingWeightEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final HeadingWeightEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public HeadingWeightEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return HeadingWeightEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      HeadingWeightEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_HEADING_WEIGHT = "headingWeight";
+  @SerializedName(SERIALIZED_NAME_HEADING_WEIGHT)
+  @javax.annotation.Nullable
+  private HeadingWeightEnum headingWeight;
+
+  public static final String SERIALIZED_NAME_HEADING_LETTER_SPACING = "headingLetterSpacing";
+  @SerializedName(SERIALIZED_NAME_HEADING_LETTER_SPACING)
+  @javax.annotation.Nullable
+  private BigDecimal headingLetterSpacing;
+
   public PagesThemeRequestThemeResponsiveMobileTypography() {
   }
 
@@ -87,7 +172,7 @@ public class PagesThemeRequestThemeResponsiveMobileTypography {
   }
 
   /**
-   * Get nameSize
+   * Number in px, 14 to 72.
    * minimum: 14
    * maximum: 72
    * @return nameSize
@@ -108,7 +193,7 @@ public class PagesThemeRequestThemeResponsiveMobileTypography {
   }
 
   /**
-   * Get bodySize
+   * Number in px, 12 to 22.
    * minimum: 12
    * maximum: 22
    * @return bodySize
@@ -129,7 +214,7 @@ public class PagesThemeRequestThemeResponsiveMobileTypography {
   }
 
   /**
-   * Get buttonSize
+   * Number in px, 12 to 22.
    * minimum: 12
    * maximum: 22
    * @return buttonSize
@@ -150,7 +235,7 @@ public class PagesThemeRequestThemeResponsiveMobileTypography {
   }
 
   /**
-   * Get lineHeight
+   * Number in × the font size (unitless), 1 to 2.2.
    * minimum: 1
    * maximum: 2.2
    * @return lineHeight
@@ -171,7 +256,7 @@ public class PagesThemeRequestThemeResponsiveMobileTypography {
   }
 
   /**
-   * Get letterSpacing
+   * Number in em, -0.05 to 0.3.
    * minimum: -0.05
    * maximum: 0.3
    * @return letterSpacing
@@ -183,6 +268,109 @@ public class PagesThemeRequestThemeResponsiveMobileTypography {
 
   public void setLetterSpacing(@javax.annotation.Nullable BigDecimal letterSpacing) {
     this.letterSpacing = letterSpacing;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileTypography headingSize(@javax.annotation.Nullable Integer headingSize) {
+    this.headingSize = headingSize;
+    return this;
+  }
+
+  /**
+   * Block titles and section headings (h2, h3). Absent &#x3D; each one&#39;s built-in size.
+   * minimum: 14
+   * maximum: 64
+   * @return headingSize
+   */
+  @javax.annotation.Nullable
+  public Integer getHeadingSize() {
+    return headingSize;
+  }
+
+  public void setHeadingSize(@javax.annotation.Nullable Integer headingSize) {
+    this.headingSize = headingSize;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileTypography bioSize(@javax.annotation.Nullable Integer bioSize) {
+    this.bioSize = bioSize;
+    return this;
+  }
+
+  /**
+   * Number in px, 11 to 24.
+   * minimum: 11
+   * maximum: 24
+   * @return bioSize
+   */
+  @javax.annotation.Nullable
+  public Integer getBioSize() {
+    return bioSize;
+  }
+
+  public void setBioSize(@javax.annotation.Nullable Integer bioSize) {
+    this.bioSize = bioSize;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileTypography captionSize(@javax.annotation.Nullable Integer captionSize) {
+    this.captionSize = captionSize;
+    return this;
+  }
+
+  /**
+   * Image and media captions.
+   * minimum: 10
+   * maximum: 18
+   * @return captionSize
+   */
+  @javax.annotation.Nullable
+  public Integer getCaptionSize() {
+    return captionSize;
+  }
+
+  public void setCaptionSize(@javax.annotation.Nullable Integer captionSize) {
+    this.captionSize = captionSize;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileTypography headingWeight(@javax.annotation.Nullable HeadingWeightEnum headingWeight) {
+    this.headingWeight = headingWeight;
+    return this;
+  }
+
+  /**
+   * Get headingWeight
+   * @return headingWeight
+   */
+  @javax.annotation.Nullable
+  public HeadingWeightEnum getHeadingWeight() {
+    return headingWeight;
+  }
+
+  public void setHeadingWeight(@javax.annotation.Nullable HeadingWeightEnum headingWeight) {
+    this.headingWeight = headingWeight;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileTypography headingLetterSpacing(@javax.annotation.Nullable BigDecimal headingLetterSpacing) {
+    this.headingLetterSpacing = headingLetterSpacing;
+    return this;
+  }
+
+  /**
+   * Number in em, -0.05 to 0.3.
+   * minimum: -0.05
+   * maximum: 0.3
+   * @return headingLetterSpacing
+   */
+  @javax.annotation.Nullable
+  public BigDecimal getHeadingLetterSpacing() {
+    return headingLetterSpacing;
+  }
+
+  public void setHeadingLetterSpacing(@javax.annotation.Nullable BigDecimal headingLetterSpacing) {
+    this.headingLetterSpacing = headingLetterSpacing;
   }
 
   /**
@@ -244,13 +432,18 @@ public class PagesThemeRequestThemeResponsiveMobileTypography {
         Objects.equals(this.bodySize, pagesThemeRequestThemeResponsiveMobileTypography.bodySize) &&
         Objects.equals(this.buttonSize, pagesThemeRequestThemeResponsiveMobileTypography.buttonSize) &&
         Objects.equals(this.lineHeight, pagesThemeRequestThemeResponsiveMobileTypography.lineHeight) &&
-        Objects.equals(this.letterSpacing, pagesThemeRequestThemeResponsiveMobileTypography.letterSpacing)&&
+        Objects.equals(this.letterSpacing, pagesThemeRequestThemeResponsiveMobileTypography.letterSpacing) &&
+        Objects.equals(this.headingSize, pagesThemeRequestThemeResponsiveMobileTypography.headingSize) &&
+        Objects.equals(this.bioSize, pagesThemeRequestThemeResponsiveMobileTypography.bioSize) &&
+        Objects.equals(this.captionSize, pagesThemeRequestThemeResponsiveMobileTypography.captionSize) &&
+        Objects.equals(this.headingWeight, pagesThemeRequestThemeResponsiveMobileTypography.headingWeight) &&
+        Objects.equals(this.headingLetterSpacing, pagesThemeRequestThemeResponsiveMobileTypography.headingLetterSpacing)&&
         Objects.equals(this.additionalProperties, pagesThemeRequestThemeResponsiveMobileTypography.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(nameSize, bodySize, buttonSize, lineHeight, letterSpacing, additionalProperties);
+    return Objects.hash(nameSize, bodySize, buttonSize, lineHeight, letterSpacing, headingSize, bioSize, captionSize, headingWeight, headingLetterSpacing, additionalProperties);
   }
 
   @Override
@@ -262,6 +455,11 @@ public class PagesThemeRequestThemeResponsiveMobileTypography {
     sb.append("    buttonSize: ").append(toIndentedString(buttonSize)).append("\n");
     sb.append("    lineHeight: ").append(toIndentedString(lineHeight)).append("\n");
     sb.append("    letterSpacing: ").append(toIndentedString(letterSpacing)).append("\n");
+    sb.append("    headingSize: ").append(toIndentedString(headingSize)).append("\n");
+    sb.append("    bioSize: ").append(toIndentedString(bioSize)).append("\n");
+    sb.append("    captionSize: ").append(toIndentedString(captionSize)).append("\n");
+    sb.append("    headingWeight: ").append(toIndentedString(headingWeight)).append("\n");
+    sb.append("    headingLetterSpacing: ").append(toIndentedString(headingLetterSpacing)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -284,7 +482,7 @@ public class PagesThemeRequestThemeResponsiveMobileTypography {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("nameSize", "bodySize", "buttonSize", "lineHeight", "letterSpacing"));
+    openapiFields = new HashSet<String>(Arrays.asList("nameSize", "bodySize", "buttonSize", "lineHeight", "letterSpacing", "headingSize", "bioSize", "captionSize", "headingWeight", "headingLetterSpacing"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -303,6 +501,13 @@ public class PagesThemeRequestThemeResponsiveMobileTypography {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("headingWeight") != null && !jsonObj.get("headingWeight").isJsonNull()) && !jsonObj.get("headingWeight").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `headingWeight` to be a primitive type in the JSON string but got `%s`", jsonObj.get("headingWeight").toString()));
+      }
+      // validate the optional field `headingWeight`
+      if (jsonObj.get("headingWeight") != null && !jsonObj.get("headingWeight").isJsonNull()) {
+        HeadingWeightEnum.validateJsonElement(jsonObj.get("headingWeight"));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

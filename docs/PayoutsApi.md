@@ -103,10 +103,6 @@ public class Example {
     HttpBearerAuth personalKey = (HttpBearerAuth) defaultClient.getAuthentication("personalKey");
     personalKey.setBearerToken("BEARER TOKEN");
 
-    // Configure OAuth2 access token for authorization: atlas
-    OAuth atlas = (OAuth) defaultClient.getAuthentication("atlas");
-    atlas.setAccessToken("YOUR ACCESS TOKEN");
-
     PayoutsApi apiInstance = new PayoutsApi(defaultClient);
     String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
@@ -135,7 +131,7 @@ public class Example {
 
 ### Authorization
 
-[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+[personalKey](../README.md#personalKey)
 
 ### HTTP request headers
 
@@ -173,10 +169,6 @@ public class Example {
     HttpBearerAuth personalKey = (HttpBearerAuth) defaultClient.getAuthentication("personalKey");
     personalKey.setBearerToken("BEARER TOKEN");
 
-    // Configure OAuth2 access token for authorization: atlas
-    OAuth atlas = (OAuth) defaultClient.getAuthentication("atlas");
-    atlas.setAccessToken("YOUR ACCESS TOKEN");
-
     PayoutsApi apiInstance = new PayoutsApi(defaultClient);
     String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
@@ -205,7 +197,7 @@ public class Example {
 
 ### Authorization
 
-[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+[personalKey](../README.md#personalKey)
 
 ### HTTP request headers
 
@@ -313,10 +305,6 @@ public class Example {
     HttpBearerAuth personalKey = (HttpBearerAuth) defaultClient.getAuthentication("personalKey");
     personalKey.setBearerToken("BEARER TOKEN");
 
-    // Configure OAuth2 access token for authorization: atlas
-    OAuth atlas = (OAuth) defaultClient.getAuthentication("atlas");
-    atlas.setAccessToken("YOUR ACCESS TOKEN");
-
     PayoutsApi apiInstance = new PayoutsApi(defaultClient);
     String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
@@ -345,7 +333,7 @@ public class Example {
 
 ### Authorization
 
-[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+[personalKey](../README.md#personalKey)
 
 ### HTTP request headers
 
@@ -383,10 +371,6 @@ public class Example {
     HttpBearerAuth personalKey = (HttpBearerAuth) defaultClient.getAuthentication("personalKey");
     personalKey.setBearerToken("BEARER TOKEN");
 
-    // Configure OAuth2 access token for authorization: atlas
-    OAuth atlas = (OAuth) defaultClient.getAuthentication("atlas");
-    atlas.setAccessToken("YOUR ACCESS TOKEN");
-
     PayoutsApi apiInstance = new PayoutsApi(defaultClient);
     String idempotencyKey = "idempotencyKey_example"; // String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
     try {
@@ -415,7 +399,7 @@ public class Example {
 
 ### Authorization
 
-[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+[personalKey](../README.md#personalKey)
 
 ### HTTP request headers
 

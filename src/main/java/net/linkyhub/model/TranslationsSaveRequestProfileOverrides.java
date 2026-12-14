@@ -21,7 +21,9 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.net.URI;
 import java.util.Arrays;
+import net.linkyhub.model.TranslationsSaveRequestProfileOverridesLabels;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -62,6 +64,21 @@ public class TranslationsSaveRequestProfileOverrides {
   @javax.annotation.Nullable
   private String bio;
 
+  public static final String SERIALIZED_NAME_LABELS = "labels";
+  @SerializedName(SERIALIZED_NAME_LABELS)
+  @javax.annotation.Nullable
+  private TranslationsSaveRequestProfileOverridesLabels labels;
+
+  public static final String SERIALIZED_NAME_OG_IMAGE_URL = "ogImageUrl";
+  @SerializedName(SERIALIZED_NAME_OG_IMAGE_URL)
+  @javax.annotation.Nullable
+  private URI ogImageUrl;
+
+  public static final String SERIALIZED_NAME_OG_IMAGE_ALT = "ogImageAlt";
+  @SerializedName(SERIALIZED_NAME_OG_IMAGE_ALT)
+  @javax.annotation.Nullable
+  private String ogImageAlt;
+
   public TranslationsSaveRequestProfileOverrides() {
   }
 
@@ -100,6 +117,63 @@ public class TranslationsSaveRequestProfileOverrides {
 
   public void setBio(@javax.annotation.Nullable String bio) {
     this.bio = bio;
+  }
+
+
+  public TranslationsSaveRequestProfileOverrides labels(@javax.annotation.Nullable TranslationsSaveRequestProfileOverridesLabels labels) {
+    this.labels = labels;
+    return this;
+  }
+
+  /**
+   * Get labels
+   * @return labels
+   */
+  @javax.annotation.Nullable
+  public TranslationsSaveRequestProfileOverridesLabels getLabels() {
+    return labels;
+  }
+
+  public void setLabels(@javax.annotation.Nullable TranslationsSaveRequestProfileOverridesLabels labels) {
+    this.labels = labels;
+  }
+
+
+  public TranslationsSaveRequestProfileOverrides ogImageUrl(@javax.annotation.Nullable URI ogImageUrl) {
+    this.ogImageUrl = ogImageUrl;
+    return this;
+  }
+
+  /**
+   * This language’s own share image (http(s)). Unset &#x3D; the page’s.
+   * @return ogImageUrl
+   */
+  @javax.annotation.Nullable
+  public URI getOgImageUrl() {
+    return ogImageUrl;
+  }
+
+  public void setOgImageUrl(@javax.annotation.Nullable URI ogImageUrl) {
+    this.ogImageUrl = ogImageUrl;
+  }
+
+
+  public TranslationsSaveRequestProfileOverrides ogImageAlt(@javax.annotation.Nullable String ogImageAlt) {
+    this.ogImageAlt = ogImageAlt;
+    return this;
+  }
+
+  /**
+   * This language’s share image alt text.
+   * @return ogImageAlt
+   */
+  @javax.annotation.Nullable
+  public String getOgImageAlt() {
+    return ogImageAlt;
+  }
+
+  public void setOgImageAlt(@javax.annotation.Nullable String ogImageAlt) {
+    this.ogImageAlt = ogImageAlt;
   }
 
   /**
@@ -158,13 +232,16 @@ public class TranslationsSaveRequestProfileOverrides {
     }
     TranslationsSaveRequestProfileOverrides translationsSaveRequestProfileOverrides = (TranslationsSaveRequestProfileOverrides) o;
     return Objects.equals(this.displayName, translationsSaveRequestProfileOverrides.displayName) &&
-        Objects.equals(this.bio, translationsSaveRequestProfileOverrides.bio)&&
+        Objects.equals(this.bio, translationsSaveRequestProfileOverrides.bio) &&
+        Objects.equals(this.labels, translationsSaveRequestProfileOverrides.labels) &&
+        Objects.equals(this.ogImageUrl, translationsSaveRequestProfileOverrides.ogImageUrl) &&
+        Objects.equals(this.ogImageAlt, translationsSaveRequestProfileOverrides.ogImageAlt)&&
         Objects.equals(this.additionalProperties, translationsSaveRequestProfileOverrides.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(displayName, bio, additionalProperties);
+    return Objects.hash(displayName, bio, labels, ogImageUrl, ogImageAlt, additionalProperties);
   }
 
   @Override
@@ -173,6 +250,9 @@ public class TranslationsSaveRequestProfileOverrides {
     sb.append("class TranslationsSaveRequestProfileOverrides {\n");
     sb.append("    displayName: ").append(toIndentedString(displayName)).append("\n");
     sb.append("    bio: ").append(toIndentedString(bio)).append("\n");
+    sb.append("    labels: ").append(toIndentedString(labels)).append("\n");
+    sb.append("    ogImageUrl: ").append(toIndentedString(ogImageUrl)).append("\n");
+    sb.append("    ogImageAlt: ").append(toIndentedString(ogImageAlt)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -195,7 +275,7 @@ public class TranslationsSaveRequestProfileOverrides {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("displayName", "bio"));
+    openapiFields = new HashSet<String>(Arrays.asList("displayName", "bio", "labels", "ogImageUrl", "ogImageAlt"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -219,6 +299,16 @@ public class TranslationsSaveRequestProfileOverrides {
       }
       if ((jsonObj.get("bio") != null && !jsonObj.get("bio").isJsonNull()) && !jsonObj.get("bio").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `bio` to be a primitive type in the JSON string but got `%s`", jsonObj.get("bio").toString()));
+      }
+      // validate the optional field `labels`
+      if (jsonObj.get("labels") != null && !jsonObj.get("labels").isJsonNull()) {
+        TranslationsSaveRequestProfileOverridesLabels.validateJsonElement(jsonObj.get("labels"));
+      }
+      if ((jsonObj.get("ogImageUrl") != null && !jsonObj.get("ogImageUrl").isJsonNull()) && !jsonObj.get("ogImageUrl").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `ogImageUrl` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ogImageUrl").toString()));
+      }
+      if ((jsonObj.get("ogImageAlt") != null && !jsonObj.get("ogImageAlt").isJsonNull()) && !jsonObj.get("ogImageAlt").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `ogImageAlt` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ogImageAlt").toString()));
       }
   }
 

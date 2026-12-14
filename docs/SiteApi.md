@@ -82,7 +82,7 @@ public class Example {
 
 <a id="siteGet"></a>
 # **siteGet**
-> Object siteGet(path)
+> Object siteGet(path, subpages)
 
 Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the &#x60;x-linkhub-proxy: 1&#x60; header.
 
@@ -111,8 +111,9 @@ public class Example {
 
     SiteApi apiInstance = new SiteApi(defaultClient);
     String path = "path_example"; // String | 
+    Boolean subpages = true; // Boolean | 
     try {
-      Object result = apiInstance.siteGet(path);
+      Object result = apiInstance.siteGet(path, subpages);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SiteApi#siteGet");
@@ -130,6 +131,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **path** | **String**|  | [optional] |
+| **subpages** | **Boolean**|  | [optional] |
 
 ### Return type
 
@@ -152,7 +154,7 @@ public class Example {
 
 <a id="siteProxySnippet"></a>
 # **siteProxySnippet**
-> Object siteProxySnippet(platform, path, host)
+> Object siteProxySnippet(platform, path, host, subpages)
 
 One ready-made proxy setup for serving the page at a path on your site: nginx, cloudflare-worker, vercel, next, caddy (or iframe). Serves /path and /path/ without a redirect, rewrites redirects, strips Cookie/Authorization and Set-Cookie, answers only on your host.
 
@@ -183,8 +185,9 @@ public class Example {
     String platform = "nginx"; // String | 
     String path = "path_example"; // String | 
     String host = "host_example"; // String | 
+    Boolean subpages = true; // Boolean | 
     try {
-      Object result = apiInstance.siteProxySnippet(platform, path, host);
+      Object result = apiInstance.siteProxySnippet(platform, path, host, subpages);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SiteApi#siteProxySnippet");
@@ -204,6 +207,7 @@ public class Example {
 | **platform** | **String**|  | [enum: nginx, cloudflare-worker, vercel, next, caddy, iframe] |
 | **path** | **String**|  | [optional] |
 | **host** | **String**|  | [optional] |
+| **subpages** | **Boolean**|  | [optional] |
 
 ### Return type
 

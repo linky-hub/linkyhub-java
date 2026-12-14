@@ -17,6 +17,8 @@
 |**sponsoredDomains** | **List&lt;String&gt;** |  |  [optional] |
 |**followDomains** | **List&lt;String&gt;** |  |  [optional] |
 |**nofollowDomains** | **List&lt;String&gt;** |  |  [optional] |
+|**defaultGate** | [**DefaultGateEnum**](#DefaultGateEnum) | Mark every link on the page as sensitive or age-restricted (links can override). |  [optional] |
+|**attributionDays** | **Integer** | Credit a sale to the last link clicked within this many days (0 &#x3D; off). |  [optional] |
 
 
 
@@ -35,6 +37,16 @@
 |---- | -----|
 | NOFOLLOW | &quot;nofollow&quot; |
 | FOLLOW | &quot;follow&quot; |
+
+
+
+## Enum: DefaultGateEnum
+
+| Name | Value |
+|---- | -----|
+| NONE | &quot;none&quot; |
+| SENSITIVE | &quot;sensitive&quot; |
+| AGE | &quot;age&quot; |
 
 
 

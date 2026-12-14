@@ -13,6 +13,7 @@
 |**publicationId** | **String** |  |  [optional] |
 |**webhookUrl** | **URI** |  |  [optional] |
 |**webhookSecret** | **String** |  |  [optional] |
+|**tagApiKey** | **String** |  |  [optional] |
 
 
 

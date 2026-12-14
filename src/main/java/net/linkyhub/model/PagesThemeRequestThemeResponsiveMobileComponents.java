@@ -22,13 +22,27 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import net.linkyhub.model.PagesThemeRequestThemeResponsiveMobileComponentsBehaviour;
 import net.linkyhub.model.PagesThemeRequestThemeResponsiveMobileComponentsButtons;
+import net.linkyhub.model.PagesThemeRequestThemeResponsiveMobileComponentsCommerce;
 import net.linkyhub.model.PagesThemeRequestThemeResponsiveMobileComponentsControls;
+import net.linkyhub.model.PagesThemeRequestThemeResponsiveMobileComponentsDisclosure;
+import net.linkyhub.model.PagesThemeRequestThemeResponsiveMobileComponentsFeedback;
 import net.linkyhub.model.PagesThemeRequestThemeResponsiveMobileComponentsInputs;
+import net.linkyhub.model.PagesThemeRequestThemeResponsiveMobileComponentsJumpNav;
+import net.linkyhub.model.PagesThemeRequestThemeResponsiveMobileComponentsLabels;
+import net.linkyhub.model.PagesThemeRequestThemeResponsiveMobileComponentsLook;
+import net.linkyhub.model.PagesThemeRequestThemeResponsiveMobileComponentsMedia;
+import net.linkyhub.model.PagesThemeRequestThemeResponsiveMobileComponentsMotion;
+import net.linkyhub.model.PagesThemeRequestThemeResponsiveMobileComponentsOverlay;
 import net.linkyhub.model.PagesThemeRequestThemeResponsiveMobileComponentsPage;
+import net.linkyhub.model.PagesThemeRequestThemeResponsiveMobileComponentsPageSettings;
+import net.linkyhub.model.PagesThemeRequestThemeResponsiveMobileComponentsScrollers;
+import net.linkyhub.model.PagesThemeRequestThemeResponsiveMobileComponentsSheet;
 import net.linkyhub.model.PagesThemeRequestThemeResponsiveMobileComponentsSlider;
 import net.linkyhub.model.PagesThemeRequestThemeResponsiveMobileComponentsSpacing;
 import net.linkyhub.model.PagesThemeRequestThemeResponsiveMobileComponentsSurfaces;
+import net.linkyhub.model.PagesThemeRequestThemeResponsiveMobileComponentsText;
 import net.linkyhub.model.PagesThemeRequestThemeResponsiveMobileComponentsWidgets;
 
 import com.google.gson.Gson;
@@ -60,6 +74,11 @@ import net.linkyhub.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.17.0")
 public class PagesThemeRequestThemeResponsiveMobileComponents {
+  public static final String SERIALIZED_NAME_TEXT = "text";
+  @SerializedName(SERIALIZED_NAME_TEXT)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeResponsiveMobileComponentsText text;
+
   public static final String SERIALIZED_NAME_INPUTS = "inputs";
   @SerializedName(SERIALIZED_NAME_INPUTS)
   @javax.annotation.Nullable
@@ -85,6 +104,11 @@ public class PagesThemeRequestThemeResponsiveMobileComponents {
   @javax.annotation.Nullable
   private PagesThemeRequestThemeResponsiveMobileComponentsPage page;
 
+  public static final String SERIALIZED_NAME_SCROLLERS = "scrollers";
+  @SerializedName(SERIALIZED_NAME_SCROLLERS)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeResponsiveMobileComponentsScrollers scrollers;
+
   public static final String SERIALIZED_NAME_SURFACES = "surfaces";
   @SerializedName(SERIALIZED_NAME_SURFACES)
   @javax.annotation.Nullable
@@ -95,13 +119,92 @@ public class PagesThemeRequestThemeResponsiveMobileComponents {
   @javax.annotation.Nullable
   private PagesThemeRequestThemeResponsiveMobileComponentsWidgets widgets;
 
+  public static final String SERIALIZED_NAME_COMMERCE = "commerce";
+  @SerializedName(SERIALIZED_NAME_COMMERCE)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeResponsiveMobileComponentsCommerce commerce;
+
+  public static final String SERIALIZED_NAME_SHEET = "sheet";
+  @SerializedName(SERIALIZED_NAME_SHEET)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeResponsiveMobileComponentsSheet sheet;
+
+  public static final String SERIALIZED_NAME_BEHAVIOUR = "behaviour";
+  @SerializedName(SERIALIZED_NAME_BEHAVIOUR)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeResponsiveMobileComponentsBehaviour behaviour;
+
+  public static final String SERIALIZED_NAME_OVERLAY = "overlay";
+  @SerializedName(SERIALIZED_NAME_OVERLAY)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeResponsiveMobileComponentsOverlay overlay;
+
+  public static final String SERIALIZED_NAME_DISCLOSURE = "disclosure";
+  @SerializedName(SERIALIZED_NAME_DISCLOSURE)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeResponsiveMobileComponentsDisclosure disclosure;
+
+  public static final String SERIALIZED_NAME_MOTION = "motion";
+  @SerializedName(SERIALIZED_NAME_MOTION)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeResponsiveMobileComponentsMotion motion;
+
+  public static final String SERIALIZED_NAME_FEEDBACK = "feedback";
+  @SerializedName(SERIALIZED_NAME_FEEDBACK)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeResponsiveMobileComponentsFeedback feedback;
+
   public static final String SERIALIZED_NAME_SPACING = "spacing";
   @SerializedName(SERIALIZED_NAME_SPACING)
   @javax.annotation.Nullable
   private PagesThemeRequestThemeResponsiveMobileComponentsSpacing spacing;
 
+  public static final String SERIALIZED_NAME_JUMP_NAV = "jumpNav";
+  @SerializedName(SERIALIZED_NAME_JUMP_NAV)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeResponsiveMobileComponentsJumpNav jumpNav;
+
+  public static final String SERIALIZED_NAME_LOOK = "look";
+  @SerializedName(SERIALIZED_NAME_LOOK)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeResponsiveMobileComponentsLook look;
+
+  public static final String SERIALIZED_NAME_MEDIA = "media";
+  @SerializedName(SERIALIZED_NAME_MEDIA)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeResponsiveMobileComponentsMedia media;
+
+  public static final String SERIALIZED_NAME_LABELS = "labels";
+  @SerializedName(SERIALIZED_NAME_LABELS)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeResponsiveMobileComponentsLabels labels;
+
+  public static final String SERIALIZED_NAME_PAGE_SETTINGS = "pageSettings";
+  @SerializedName(SERIALIZED_NAME_PAGE_SETTINGS)
+  @javax.annotation.Nullable
+  private PagesThemeRequestThemeResponsiveMobileComponentsPageSettings pageSettings;
+
   public PagesThemeRequestThemeResponsiveMobileComponents() {
   }
+
+  public PagesThemeRequestThemeResponsiveMobileComponents text(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsText text) {
+    this.text = text;
+    return this;
+  }
+
+  /**
+   * Get text
+   * @return text
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeResponsiveMobileComponentsText getText() {
+    return text;
+  }
+
+  public void setText(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsText text) {
+    this.text = text;
+  }
+
 
   public PagesThemeRequestThemeResponsiveMobileComponents inputs(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsInputs inputs) {
     this.inputs = inputs;
@@ -198,6 +301,25 @@ public class PagesThemeRequestThemeResponsiveMobileComponents {
   }
 
 
+  public PagesThemeRequestThemeResponsiveMobileComponents scrollers(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsScrollers scrollers) {
+    this.scrollers = scrollers;
+    return this;
+  }
+
+  /**
+   * Get scrollers
+   * @return scrollers
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeResponsiveMobileComponentsScrollers getScrollers() {
+    return scrollers;
+  }
+
+  public void setScrollers(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsScrollers scrollers) {
+    this.scrollers = scrollers;
+  }
+
+
   public PagesThemeRequestThemeResponsiveMobileComponents surfaces(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsSurfaces surfaces) {
     this.surfaces = surfaces;
     return this;
@@ -236,6 +358,139 @@ public class PagesThemeRequestThemeResponsiveMobileComponents {
   }
 
 
+  public PagesThemeRequestThemeResponsiveMobileComponents commerce(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsCommerce commerce) {
+    this.commerce = commerce;
+    return this;
+  }
+
+  /**
+   * Get commerce
+   * @return commerce
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeResponsiveMobileComponentsCommerce getCommerce() {
+    return commerce;
+  }
+
+  public void setCommerce(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsCommerce commerce) {
+    this.commerce = commerce;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponents sheet(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsSheet sheet) {
+    this.sheet = sheet;
+    return this;
+  }
+
+  /**
+   * Get sheet
+   * @return sheet
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeResponsiveMobileComponentsSheet getSheet() {
+    return sheet;
+  }
+
+  public void setSheet(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsSheet sheet) {
+    this.sheet = sheet;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponents behaviour(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsBehaviour behaviour) {
+    this.behaviour = behaviour;
+    return this;
+  }
+
+  /**
+   * Get behaviour
+   * @return behaviour
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeResponsiveMobileComponentsBehaviour getBehaviour() {
+    return behaviour;
+  }
+
+  public void setBehaviour(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsBehaviour behaviour) {
+    this.behaviour = behaviour;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponents overlay(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsOverlay overlay) {
+    this.overlay = overlay;
+    return this;
+  }
+
+  /**
+   * Get overlay
+   * @return overlay
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeResponsiveMobileComponentsOverlay getOverlay() {
+    return overlay;
+  }
+
+  public void setOverlay(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsOverlay overlay) {
+    this.overlay = overlay;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponents disclosure(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsDisclosure disclosure) {
+    this.disclosure = disclosure;
+    return this;
+  }
+
+  /**
+   * Get disclosure
+   * @return disclosure
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeResponsiveMobileComponentsDisclosure getDisclosure() {
+    return disclosure;
+  }
+
+  public void setDisclosure(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsDisclosure disclosure) {
+    this.disclosure = disclosure;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponents motion(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsMotion motion) {
+    this.motion = motion;
+    return this;
+  }
+
+  /**
+   * Get motion
+   * @return motion
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeResponsiveMobileComponentsMotion getMotion() {
+    return motion;
+  }
+
+  public void setMotion(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsMotion motion) {
+    this.motion = motion;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponents feedback(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsFeedback feedback) {
+    this.feedback = feedback;
+    return this;
+  }
+
+  /**
+   * Get feedback
+   * @return feedback
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeResponsiveMobileComponentsFeedback getFeedback() {
+    return feedback;
+  }
+
+  public void setFeedback(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsFeedback feedback) {
+    this.feedback = feedback;
+  }
+
+
   public PagesThemeRequestThemeResponsiveMobileComponents spacing(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsSpacing spacing) {
     this.spacing = spacing;
     return this;
@@ -252,6 +507,101 @@ public class PagesThemeRequestThemeResponsiveMobileComponents {
 
   public void setSpacing(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsSpacing spacing) {
     this.spacing = spacing;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponents jumpNav(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsJumpNav jumpNav) {
+    this.jumpNav = jumpNav;
+    return this;
+  }
+
+  /**
+   * Get jumpNav
+   * @return jumpNav
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeResponsiveMobileComponentsJumpNav getJumpNav() {
+    return jumpNav;
+  }
+
+  public void setJumpNav(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsJumpNav jumpNav) {
+    this.jumpNav = jumpNav;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponents look(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsLook look) {
+    this.look = look;
+    return this;
+  }
+
+  /**
+   * Get look
+   * @return look
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeResponsiveMobileComponentsLook getLook() {
+    return look;
+  }
+
+  public void setLook(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsLook look) {
+    this.look = look;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponents media(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsMedia media) {
+    this.media = media;
+    return this;
+  }
+
+  /**
+   * Get media
+   * @return media
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeResponsiveMobileComponentsMedia getMedia() {
+    return media;
+  }
+
+  public void setMedia(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsMedia media) {
+    this.media = media;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponents labels(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsLabels labels) {
+    this.labels = labels;
+    return this;
+  }
+
+  /**
+   * Get labels
+   * @return labels
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeResponsiveMobileComponentsLabels getLabels() {
+    return labels;
+  }
+
+  public void setLabels(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsLabels labels) {
+    this.labels = labels;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponents pageSettings(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsPageSettings pageSettings) {
+    this.pageSettings = pageSettings;
+    return this;
+  }
+
+  /**
+   * Get pageSettings
+   * @return pageSettings
+   */
+  @javax.annotation.Nullable
+  public PagesThemeRequestThemeResponsiveMobileComponentsPageSettings getPageSettings() {
+    return pageSettings;
+  }
+
+  public void setPageSettings(@javax.annotation.Nullable PagesThemeRequestThemeResponsiveMobileComponentsPageSettings pageSettings) {
+    this.pageSettings = pageSettings;
   }
 
   /**
@@ -309,34 +659,62 @@ public class PagesThemeRequestThemeResponsiveMobileComponents {
       return false;
     }
     PagesThemeRequestThemeResponsiveMobileComponents pagesThemeRequestThemeResponsiveMobileComponents = (PagesThemeRequestThemeResponsiveMobileComponents) o;
-    return Objects.equals(this.inputs, pagesThemeRequestThemeResponsiveMobileComponents.inputs) &&
+    return Objects.equals(this.text, pagesThemeRequestThemeResponsiveMobileComponents.text) &&
+        Objects.equals(this.inputs, pagesThemeRequestThemeResponsiveMobileComponents.inputs) &&
         Objects.equals(this.controls, pagesThemeRequestThemeResponsiveMobileComponents.controls) &&
         Objects.equals(this.slider, pagesThemeRequestThemeResponsiveMobileComponents.slider) &&
         Objects.equals(this.buttons, pagesThemeRequestThemeResponsiveMobileComponents.buttons) &&
         Objects.equals(this.page, pagesThemeRequestThemeResponsiveMobileComponents.page) &&
+        Objects.equals(this.scrollers, pagesThemeRequestThemeResponsiveMobileComponents.scrollers) &&
         Objects.equals(this.surfaces, pagesThemeRequestThemeResponsiveMobileComponents.surfaces) &&
         Objects.equals(this.widgets, pagesThemeRequestThemeResponsiveMobileComponents.widgets) &&
-        Objects.equals(this.spacing, pagesThemeRequestThemeResponsiveMobileComponents.spacing)&&
+        Objects.equals(this.commerce, pagesThemeRequestThemeResponsiveMobileComponents.commerce) &&
+        Objects.equals(this.sheet, pagesThemeRequestThemeResponsiveMobileComponents.sheet) &&
+        Objects.equals(this.behaviour, pagesThemeRequestThemeResponsiveMobileComponents.behaviour) &&
+        Objects.equals(this.overlay, pagesThemeRequestThemeResponsiveMobileComponents.overlay) &&
+        Objects.equals(this.disclosure, pagesThemeRequestThemeResponsiveMobileComponents.disclosure) &&
+        Objects.equals(this.motion, pagesThemeRequestThemeResponsiveMobileComponents.motion) &&
+        Objects.equals(this.feedback, pagesThemeRequestThemeResponsiveMobileComponents.feedback) &&
+        Objects.equals(this.spacing, pagesThemeRequestThemeResponsiveMobileComponents.spacing) &&
+        Objects.equals(this.jumpNav, pagesThemeRequestThemeResponsiveMobileComponents.jumpNav) &&
+        Objects.equals(this.look, pagesThemeRequestThemeResponsiveMobileComponents.look) &&
+        Objects.equals(this.media, pagesThemeRequestThemeResponsiveMobileComponents.media) &&
+        Objects.equals(this.labels, pagesThemeRequestThemeResponsiveMobileComponents.labels) &&
+        Objects.equals(this.pageSettings, pagesThemeRequestThemeResponsiveMobileComponents.pageSettings)&&
         Objects.equals(this.additionalProperties, pagesThemeRequestThemeResponsiveMobileComponents.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(inputs, controls, slider, buttons, page, surfaces, widgets, spacing, additionalProperties);
+    return Objects.hash(text, inputs, controls, slider, buttons, page, scrollers, surfaces, widgets, commerce, sheet, behaviour, overlay, disclosure, motion, feedback, spacing, jumpNav, look, media, labels, pageSettings, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class PagesThemeRequestThemeResponsiveMobileComponents {\n");
+    sb.append("    text: ").append(toIndentedString(text)).append("\n");
     sb.append("    inputs: ").append(toIndentedString(inputs)).append("\n");
     sb.append("    controls: ").append(toIndentedString(controls)).append("\n");
     sb.append("    slider: ").append(toIndentedString(slider)).append("\n");
     sb.append("    buttons: ").append(toIndentedString(buttons)).append("\n");
     sb.append("    page: ").append(toIndentedString(page)).append("\n");
+    sb.append("    scrollers: ").append(toIndentedString(scrollers)).append("\n");
     sb.append("    surfaces: ").append(toIndentedString(surfaces)).append("\n");
     sb.append("    widgets: ").append(toIndentedString(widgets)).append("\n");
+    sb.append("    commerce: ").append(toIndentedString(commerce)).append("\n");
+    sb.append("    sheet: ").append(toIndentedString(sheet)).append("\n");
+    sb.append("    behaviour: ").append(toIndentedString(behaviour)).append("\n");
+    sb.append("    overlay: ").append(toIndentedString(overlay)).append("\n");
+    sb.append("    disclosure: ").append(toIndentedString(disclosure)).append("\n");
+    sb.append("    motion: ").append(toIndentedString(motion)).append("\n");
+    sb.append("    feedback: ").append(toIndentedString(feedback)).append("\n");
     sb.append("    spacing: ").append(toIndentedString(spacing)).append("\n");
+    sb.append("    jumpNav: ").append(toIndentedString(jumpNav)).append("\n");
+    sb.append("    look: ").append(toIndentedString(look)).append("\n");
+    sb.append("    media: ").append(toIndentedString(media)).append("\n");
+    sb.append("    labels: ").append(toIndentedString(labels)).append("\n");
+    sb.append("    pageSettings: ").append(toIndentedString(pageSettings)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -359,7 +737,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponents {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("inputs", "controls", "slider", "buttons", "page", "surfaces", "widgets", "spacing"));
+    openapiFields = new HashSet<String>(Arrays.asList("text", "inputs", "controls", "slider", "buttons", "page", "scrollers", "surfaces", "widgets", "commerce", "sheet", "behaviour", "overlay", "disclosure", "motion", "feedback", "spacing", "jumpNav", "look", "media", "labels", "pageSettings"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -378,6 +756,10 @@ public class PagesThemeRequestThemeResponsiveMobileComponents {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the optional field `text`
+      if (jsonObj.get("text") != null && !jsonObj.get("text").isJsonNull()) {
+        PagesThemeRequestThemeResponsiveMobileComponentsText.validateJsonElement(jsonObj.get("text"));
+      }
       // validate the optional field `inputs`
       if (jsonObj.get("inputs") != null && !jsonObj.get("inputs").isJsonNull()) {
         PagesThemeRequestThemeResponsiveMobileComponentsInputs.validateJsonElement(jsonObj.get("inputs"));
@@ -398,6 +780,10 @@ public class PagesThemeRequestThemeResponsiveMobileComponents {
       if (jsonObj.get("page") != null && !jsonObj.get("page").isJsonNull()) {
         PagesThemeRequestThemeResponsiveMobileComponentsPage.validateJsonElement(jsonObj.get("page"));
       }
+      // validate the optional field `scrollers`
+      if (jsonObj.get("scrollers") != null && !jsonObj.get("scrollers").isJsonNull()) {
+        PagesThemeRequestThemeResponsiveMobileComponentsScrollers.validateJsonElement(jsonObj.get("scrollers"));
+      }
       // validate the optional field `surfaces`
       if (jsonObj.get("surfaces") != null && !jsonObj.get("surfaces").isJsonNull()) {
         PagesThemeRequestThemeResponsiveMobileComponentsSurfaces.validateJsonElement(jsonObj.get("surfaces"));
@@ -406,9 +792,57 @@ public class PagesThemeRequestThemeResponsiveMobileComponents {
       if (jsonObj.get("widgets") != null && !jsonObj.get("widgets").isJsonNull()) {
         PagesThemeRequestThemeResponsiveMobileComponentsWidgets.validateJsonElement(jsonObj.get("widgets"));
       }
+      // validate the optional field `commerce`
+      if (jsonObj.get("commerce") != null && !jsonObj.get("commerce").isJsonNull()) {
+        PagesThemeRequestThemeResponsiveMobileComponentsCommerce.validateJsonElement(jsonObj.get("commerce"));
+      }
+      // validate the optional field `sheet`
+      if (jsonObj.get("sheet") != null && !jsonObj.get("sheet").isJsonNull()) {
+        PagesThemeRequestThemeResponsiveMobileComponentsSheet.validateJsonElement(jsonObj.get("sheet"));
+      }
+      // validate the optional field `behaviour`
+      if (jsonObj.get("behaviour") != null && !jsonObj.get("behaviour").isJsonNull()) {
+        PagesThemeRequestThemeResponsiveMobileComponentsBehaviour.validateJsonElement(jsonObj.get("behaviour"));
+      }
+      // validate the optional field `overlay`
+      if (jsonObj.get("overlay") != null && !jsonObj.get("overlay").isJsonNull()) {
+        PagesThemeRequestThemeResponsiveMobileComponentsOverlay.validateJsonElement(jsonObj.get("overlay"));
+      }
+      // validate the optional field `disclosure`
+      if (jsonObj.get("disclosure") != null && !jsonObj.get("disclosure").isJsonNull()) {
+        PagesThemeRequestThemeResponsiveMobileComponentsDisclosure.validateJsonElement(jsonObj.get("disclosure"));
+      }
+      // validate the optional field `motion`
+      if (jsonObj.get("motion") != null && !jsonObj.get("motion").isJsonNull()) {
+        PagesThemeRequestThemeResponsiveMobileComponentsMotion.validateJsonElement(jsonObj.get("motion"));
+      }
+      // validate the optional field `feedback`
+      if (jsonObj.get("feedback") != null && !jsonObj.get("feedback").isJsonNull()) {
+        PagesThemeRequestThemeResponsiveMobileComponentsFeedback.validateJsonElement(jsonObj.get("feedback"));
+      }
       // validate the optional field `spacing`
       if (jsonObj.get("spacing") != null && !jsonObj.get("spacing").isJsonNull()) {
         PagesThemeRequestThemeResponsiveMobileComponentsSpacing.validateJsonElement(jsonObj.get("spacing"));
+      }
+      // validate the optional field `jumpNav`
+      if (jsonObj.get("jumpNav") != null && !jsonObj.get("jumpNav").isJsonNull()) {
+        PagesThemeRequestThemeResponsiveMobileComponentsJumpNav.validateJsonElement(jsonObj.get("jumpNav"));
+      }
+      // validate the optional field `look`
+      if (jsonObj.get("look") != null && !jsonObj.get("look").isJsonNull()) {
+        PagesThemeRequestThemeResponsiveMobileComponentsLook.validateJsonElement(jsonObj.get("look"));
+      }
+      // validate the optional field `media`
+      if (jsonObj.get("media") != null && !jsonObj.get("media").isJsonNull()) {
+        PagesThemeRequestThemeResponsiveMobileComponentsMedia.validateJsonElement(jsonObj.get("media"));
+      }
+      // validate the optional field `labels`
+      if (jsonObj.get("labels") != null && !jsonObj.get("labels").isJsonNull()) {
+        PagesThemeRequestThemeResponsiveMobileComponentsLabels.validateJsonElement(jsonObj.get("labels"));
+      }
+      // validate the optional field `pageSettings`
+      if (jsonObj.get("pageSettings") != null && !jsonObj.get("pageSettings").isJsonNull()) {
+        PagesThemeRequestThemeResponsiveMobileComponentsPageSettings.validateJsonElement(jsonObj.get("pageSettings"));
       }
   }
 

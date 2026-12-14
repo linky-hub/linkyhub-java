@@ -63,6 +63,68 @@ public class PagesThemeRequestThemeTypographyCustomFontsInner {
   @javax.annotation.Nonnull
   private URI url;
 
+  public static final String SERIALIZED_NAME_WEIGHT = "weight";
+  @SerializedName(SERIALIZED_NAME_WEIGHT)
+  @javax.annotation.Nullable
+  private Integer weight;
+
+  /**
+   * Absent &#x3D; normal.
+   */
+  @JsonAdapter(StyleEnum.Adapter.class)
+  public enum StyleEnum {
+    NORMAL("normal"),
+    
+    ITALIC("italic");
+
+    private String value;
+
+    StyleEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static StyleEnum fromValue(String value) {
+      for (StyleEnum b : StyleEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<StyleEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final StyleEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public StyleEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return StyleEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      StyleEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_STYLE = "style";
+  @SerializedName(SERIALIZED_NAME_STYLE)
+  @javax.annotation.Nullable
+  private StyleEnum style;
+
   public PagesThemeRequestThemeTypographyCustomFontsInner() {
   }
 
@@ -101,6 +163,46 @@ public class PagesThemeRequestThemeTypographyCustomFontsInner {
 
   public void setUrl(@javax.annotation.Nonnull URI url) {
     this.url = url;
+  }
+
+
+  public PagesThemeRequestThemeTypographyCustomFontsInner weight(@javax.annotation.Nullable Integer weight) {
+    this.weight = weight;
+    return this;
+  }
+
+  /**
+   * The weight this file is (100 to 900). Upload several files with the same family for regular, bold… Absent &#x3D; 400.
+   * minimum: 100
+   * maximum: 900
+   * @return weight
+   */
+  @javax.annotation.Nullable
+  public Integer getWeight() {
+    return weight;
+  }
+
+  public void setWeight(@javax.annotation.Nullable Integer weight) {
+    this.weight = weight;
+  }
+
+
+  public PagesThemeRequestThemeTypographyCustomFontsInner style(@javax.annotation.Nullable StyleEnum style) {
+    this.style = style;
+    return this;
+  }
+
+  /**
+   * Absent &#x3D; normal.
+   * @return style
+   */
+  @javax.annotation.Nullable
+  public StyleEnum getStyle() {
+    return style;
+  }
+
+  public void setStyle(@javax.annotation.Nullable StyleEnum style) {
+    this.style = style;
   }
 
   /**
@@ -159,13 +261,15 @@ public class PagesThemeRequestThemeTypographyCustomFontsInner {
     }
     PagesThemeRequestThemeTypographyCustomFontsInner pagesThemeRequestThemeTypographyCustomFontsInner = (PagesThemeRequestThemeTypographyCustomFontsInner) o;
     return Objects.equals(this.family, pagesThemeRequestThemeTypographyCustomFontsInner.family) &&
-        Objects.equals(this.url, pagesThemeRequestThemeTypographyCustomFontsInner.url)&&
+        Objects.equals(this.url, pagesThemeRequestThemeTypographyCustomFontsInner.url) &&
+        Objects.equals(this.weight, pagesThemeRequestThemeTypographyCustomFontsInner.weight) &&
+        Objects.equals(this.style, pagesThemeRequestThemeTypographyCustomFontsInner.style)&&
         Objects.equals(this.additionalProperties, pagesThemeRequestThemeTypographyCustomFontsInner.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(family, url, additionalProperties);
+    return Objects.hash(family, url, weight, style, additionalProperties);
   }
 
   @Override
@@ -174,6 +278,8 @@ public class PagesThemeRequestThemeTypographyCustomFontsInner {
     sb.append("class PagesThemeRequestThemeTypographyCustomFontsInner {\n");
     sb.append("    family: ").append(toIndentedString(family)).append("\n");
     sb.append("    url: ").append(toIndentedString(url)).append("\n");
+    sb.append("    weight: ").append(toIndentedString(weight)).append("\n");
+    sb.append("    style: ").append(toIndentedString(style)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -196,7 +302,7 @@ public class PagesThemeRequestThemeTypographyCustomFontsInner {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("family", "url"));
+    openapiFields = new HashSet<String>(Arrays.asList("family", "url", "weight", "style"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("family", "url"));
@@ -227,6 +333,13 @@ public class PagesThemeRequestThemeTypographyCustomFontsInner {
       }
       if (!jsonObj.get("url").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `url` to be a primitive type in the JSON string but got `%s`", jsonObj.get("url").toString()));
+      }
+      if ((jsonObj.get("style") != null && !jsonObj.get("style").isJsonNull()) && !jsonObj.get("style").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `style` to be a primitive type in the JSON string but got `%s`", jsonObj.get("style").toString()));
+      }
+      // validate the optional field `style`
+      if (jsonObj.get("style") != null && !jsonObj.get("style").isJsonNull()) {
+        StyleEnum.validateJsonElement(jsonObj.get("style"));
       }
   }
 
