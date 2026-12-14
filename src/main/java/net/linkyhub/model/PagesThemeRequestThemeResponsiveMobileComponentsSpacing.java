@@ -136,6 +136,155 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSpacing {
   @javax.annotation.Nullable
   private AlignEnum align;
 
+  public static final String SERIALIZED_NAME_PAGE_PADDING_X = "pagePaddingX";
+  @SerializedName(SERIALIZED_NAME_PAGE_PADDING_X)
+  @javax.annotation.Nullable
+  private Integer pagePaddingX;
+
+  public static final String SERIALIZED_NAME_PAGE_PADDING_TOP = "pagePaddingTop";
+  @SerializedName(SERIALIZED_NAME_PAGE_PADDING_TOP)
+  @javax.annotation.Nullable
+  private Integer pagePaddingTop;
+
+  public static final String SERIALIZED_NAME_PAGE_PADDING_BOTTOM = "pagePaddingBottom";
+  @SerializedName(SERIALIZED_NAME_PAGE_PADDING_BOTTOM)
+  @javax.annotation.Nullable
+  private Integer pagePaddingBottom;
+
+  /**
+   * Short pages sit
+   */
+  @JsonAdapter(ContentAlignVEnum.Adapter.class)
+  public enum ContentAlignVEnum {
+    TOP("top"),
+    
+    CENTER("center");
+
+    private String value;
+
+    ContentAlignVEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static ContentAlignVEnum fromValue(String value) {
+      for (ContentAlignVEnum b : ContentAlignVEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<ContentAlignVEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ContentAlignVEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public ContentAlignVEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return ContentAlignVEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      ContentAlignVEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_CONTENT_ALIGN_V = "contentAlignV";
+  @SerializedName(SERIALIZED_NAME_CONTENT_ALIGN_V)
+  @javax.annotation.Nullable
+  private ContentAlignVEnum contentAlignV;
+
+  public static final String SERIALIZED_NAME_BOTTOM_ZONE_GAP = "bottomZoneGap";
+  @SerializedName(SERIALIZED_NAME_BOTTOM_ZONE_GAP)
+  @javax.annotation.Nullable
+  private Integer bottomZoneGap;
+
+  public static final String SERIALIZED_NAME_BOTTOM_ZONE_ITEM_GAP = "bottomZoneItemGap";
+  @SerializedName(SERIALIZED_NAME_BOTTOM_ZONE_ITEM_GAP)
+  @javax.annotation.Nullable
+  private Integer bottomZoneItemGap;
+
+  public static final String SERIALIZED_NAME_CORNER_INSET = "cornerInset";
+  @SerializedName(SERIALIZED_NAME_CORNER_INSET)
+  @javax.annotation.Nullable
+  private Integer cornerInset;
+
+  public static final String SERIALIZED_NAME_CORNER_GAP = "cornerGap";
+  @SerializedName(SERIALIZED_NAME_CORNER_GAP)
+  @javax.annotation.Nullable
+  private Integer cornerGap;
+
+  /**
+   * Corner blocks line up with
+   */
+  @JsonAdapter(CornerAnchorEnum.Adapter.class)
+  public enum CornerAnchorEnum {
+    VIEWPORT("viewport"),
+    
+    COLUMN("column");
+
+    private String value;
+
+    CornerAnchorEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static CornerAnchorEnum fromValue(String value) {
+      for (CornerAnchorEnum b : CornerAnchorEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<CornerAnchorEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final CornerAnchorEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public CornerAnchorEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return CornerAnchorEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      CornerAnchorEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_CORNER_ANCHOR = "cornerAnchor";
+  @SerializedName(SERIALIZED_NAME_CORNER_ANCHOR)
+  @javax.annotation.Nullable
+  private CornerAnchorEnum cornerAnchor;
+
   public PagesThemeRequestThemeResponsiveMobileComponentsSpacing() {
   }
 
@@ -145,7 +294,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSpacing {
   }
 
   /**
-   * Gap between blocks (px)
+   * Gap between blocks (px, 0 to 96)
    * minimum: 0
    * maximum: 96
    * @return blockGap
@@ -166,7 +315,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSpacing {
   }
 
   /**
-   * Section padding (px)
+   * Section padding (px, 0 to 128)
    * minimum: 0
    * maximum: 128
    * @return sectionPadding
@@ -187,7 +336,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSpacing {
   }
 
   /**
-   * Card padding (px)
+   * Card padding (px, 0 to 64)
    * minimum: 0
    * maximum: 64
    * @return cardPadding
@@ -208,7 +357,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSpacing {
   }
 
   /**
-   * Gap inside blocks (px)
+   * Gap inside blocks (px, 0 to 48)
    * minimum: 0
    * maximum: 48
    * @return innerGap
@@ -229,7 +378,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSpacing {
   }
 
   /**
-   * Content max width (px)
+   * Content max width (px, 320 to 1600)
    * minimum: 320
    * maximum: 1600
    * @return maxWidth
@@ -260,6 +409,191 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSpacing {
 
   public void setAlign(@javax.annotation.Nullable AlignEnum align) {
     this.align = align;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSpacing pagePaddingX(@javax.annotation.Nullable Integer pagePaddingX) {
+    this.pagePaddingX = pagePaddingX;
+    return this;
+  }
+
+  /**
+   * Page side padding (px, 0 to 64)
+   * minimum: 0
+   * maximum: 64
+   * @return pagePaddingX
+   */
+  @javax.annotation.Nullable
+  public Integer getPagePaddingX() {
+    return pagePaddingX;
+  }
+
+  public void setPagePaddingX(@javax.annotation.Nullable Integer pagePaddingX) {
+    this.pagePaddingX = pagePaddingX;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSpacing pagePaddingTop(@javax.annotation.Nullable Integer pagePaddingTop) {
+    this.pagePaddingTop = pagePaddingTop;
+    return this;
+  }
+
+  /**
+   * Page top padding (px, 0 to 200)
+   * minimum: 0
+   * maximum: 200
+   * @return pagePaddingTop
+   */
+  @javax.annotation.Nullable
+  public Integer getPagePaddingTop() {
+    return pagePaddingTop;
+  }
+
+  public void setPagePaddingTop(@javax.annotation.Nullable Integer pagePaddingTop) {
+    this.pagePaddingTop = pagePaddingTop;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSpacing pagePaddingBottom(@javax.annotation.Nullable Integer pagePaddingBottom) {
+    this.pagePaddingBottom = pagePaddingBottom;
+    return this;
+  }
+
+  /**
+   * Page bottom padding (px, 0 to 200)
+   * minimum: 0
+   * maximum: 200
+   * @return pagePaddingBottom
+   */
+  @javax.annotation.Nullable
+  public Integer getPagePaddingBottom() {
+    return pagePaddingBottom;
+  }
+
+  public void setPagePaddingBottom(@javax.annotation.Nullable Integer pagePaddingBottom) {
+    this.pagePaddingBottom = pagePaddingBottom;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSpacing contentAlignV(@javax.annotation.Nullable ContentAlignVEnum contentAlignV) {
+    this.contentAlignV = contentAlignV;
+    return this;
+  }
+
+  /**
+   * Short pages sit
+   * @return contentAlignV
+   */
+  @javax.annotation.Nullable
+  public ContentAlignVEnum getContentAlignV() {
+    return contentAlignV;
+  }
+
+  public void setContentAlignV(@javax.annotation.Nullable ContentAlignVEnum contentAlignV) {
+    this.contentAlignV = contentAlignV;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSpacing bottomZoneGap(@javax.annotation.Nullable Integer bottomZoneGap) {
+    this.bottomZoneGap = bottomZoneGap;
+    return this;
+  }
+
+  /**
+   * Space above the bottom blocks (px, 0 to 160)
+   * minimum: 0
+   * maximum: 160
+   * @return bottomZoneGap
+   */
+  @javax.annotation.Nullable
+  public Integer getBottomZoneGap() {
+    return bottomZoneGap;
+  }
+
+  public void setBottomZoneGap(@javax.annotation.Nullable Integer bottomZoneGap) {
+    this.bottomZoneGap = bottomZoneGap;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSpacing bottomZoneItemGap(@javax.annotation.Nullable Integer bottomZoneItemGap) {
+    this.bottomZoneItemGap = bottomZoneItemGap;
+    return this;
+  }
+
+  /**
+   * Gap between the bottom blocks (px, 0 to 48)
+   * minimum: 0
+   * maximum: 48
+   * @return bottomZoneItemGap
+   */
+  @javax.annotation.Nullable
+  public Integer getBottomZoneItemGap() {
+    return bottomZoneItemGap;
+  }
+
+  public void setBottomZoneItemGap(@javax.annotation.Nullable Integer bottomZoneItemGap) {
+    this.bottomZoneItemGap = bottomZoneItemGap;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSpacing cornerInset(@javax.annotation.Nullable Integer cornerInset) {
+    this.cornerInset = cornerInset;
+    return this;
+  }
+
+  /**
+   * Corner blocks: distance from the edge (px, 0 to 48)
+   * minimum: 0
+   * maximum: 48
+   * @return cornerInset
+   */
+  @javax.annotation.Nullable
+  public Integer getCornerInset() {
+    return cornerInset;
+  }
+
+  public void setCornerInset(@javax.annotation.Nullable Integer cornerInset) {
+    this.cornerInset = cornerInset;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSpacing cornerGap(@javax.annotation.Nullable Integer cornerGap) {
+    this.cornerGap = cornerGap;
+    return this;
+  }
+
+  /**
+   * Corner blocks: gap between them (px, 0 to 24)
+   * minimum: 0
+   * maximum: 24
+   * @return cornerGap
+   */
+  @javax.annotation.Nullable
+  public Integer getCornerGap() {
+    return cornerGap;
+  }
+
+  public void setCornerGap(@javax.annotation.Nullable Integer cornerGap) {
+    this.cornerGap = cornerGap;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsSpacing cornerAnchor(@javax.annotation.Nullable CornerAnchorEnum cornerAnchor) {
+    this.cornerAnchor = cornerAnchor;
+    return this;
+  }
+
+  /**
+   * Corner blocks line up with
+   * @return cornerAnchor
+   */
+  @javax.annotation.Nullable
+  public CornerAnchorEnum getCornerAnchor() {
+    return cornerAnchor;
+  }
+
+  public void setCornerAnchor(@javax.annotation.Nullable CornerAnchorEnum cornerAnchor) {
+    this.cornerAnchor = cornerAnchor;
   }
 
   /**
@@ -322,13 +656,22 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSpacing {
         Objects.equals(this.cardPadding, pagesThemeRequestThemeResponsiveMobileComponentsSpacing.cardPadding) &&
         Objects.equals(this.innerGap, pagesThemeRequestThemeResponsiveMobileComponentsSpacing.innerGap) &&
         Objects.equals(this.maxWidth, pagesThemeRequestThemeResponsiveMobileComponentsSpacing.maxWidth) &&
-        Objects.equals(this.align, pagesThemeRequestThemeResponsiveMobileComponentsSpacing.align)&&
+        Objects.equals(this.align, pagesThemeRequestThemeResponsiveMobileComponentsSpacing.align) &&
+        Objects.equals(this.pagePaddingX, pagesThemeRequestThemeResponsiveMobileComponentsSpacing.pagePaddingX) &&
+        Objects.equals(this.pagePaddingTop, pagesThemeRequestThemeResponsiveMobileComponentsSpacing.pagePaddingTop) &&
+        Objects.equals(this.pagePaddingBottom, pagesThemeRequestThemeResponsiveMobileComponentsSpacing.pagePaddingBottom) &&
+        Objects.equals(this.contentAlignV, pagesThemeRequestThemeResponsiveMobileComponentsSpacing.contentAlignV) &&
+        Objects.equals(this.bottomZoneGap, pagesThemeRequestThemeResponsiveMobileComponentsSpacing.bottomZoneGap) &&
+        Objects.equals(this.bottomZoneItemGap, pagesThemeRequestThemeResponsiveMobileComponentsSpacing.bottomZoneItemGap) &&
+        Objects.equals(this.cornerInset, pagesThemeRequestThemeResponsiveMobileComponentsSpacing.cornerInset) &&
+        Objects.equals(this.cornerGap, pagesThemeRequestThemeResponsiveMobileComponentsSpacing.cornerGap) &&
+        Objects.equals(this.cornerAnchor, pagesThemeRequestThemeResponsiveMobileComponentsSpacing.cornerAnchor)&&
         Objects.equals(this.additionalProperties, pagesThemeRequestThemeResponsiveMobileComponentsSpacing.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(blockGap, sectionPadding, cardPadding, innerGap, maxWidth, align, additionalProperties);
+    return Objects.hash(blockGap, sectionPadding, cardPadding, innerGap, maxWidth, align, pagePaddingX, pagePaddingTop, pagePaddingBottom, contentAlignV, bottomZoneGap, bottomZoneItemGap, cornerInset, cornerGap, cornerAnchor, additionalProperties);
   }
 
   @Override
@@ -341,6 +684,15 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSpacing {
     sb.append("    innerGap: ").append(toIndentedString(innerGap)).append("\n");
     sb.append("    maxWidth: ").append(toIndentedString(maxWidth)).append("\n");
     sb.append("    align: ").append(toIndentedString(align)).append("\n");
+    sb.append("    pagePaddingX: ").append(toIndentedString(pagePaddingX)).append("\n");
+    sb.append("    pagePaddingTop: ").append(toIndentedString(pagePaddingTop)).append("\n");
+    sb.append("    pagePaddingBottom: ").append(toIndentedString(pagePaddingBottom)).append("\n");
+    sb.append("    contentAlignV: ").append(toIndentedString(contentAlignV)).append("\n");
+    sb.append("    bottomZoneGap: ").append(toIndentedString(bottomZoneGap)).append("\n");
+    sb.append("    bottomZoneItemGap: ").append(toIndentedString(bottomZoneItemGap)).append("\n");
+    sb.append("    cornerInset: ").append(toIndentedString(cornerInset)).append("\n");
+    sb.append("    cornerGap: ").append(toIndentedString(cornerGap)).append("\n");
+    sb.append("    cornerAnchor: ").append(toIndentedString(cornerAnchor)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -363,7 +715,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSpacing {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("blockGap", "sectionPadding", "cardPadding", "innerGap", "maxWidth", "align"));
+    openapiFields = new HashSet<String>(Arrays.asList("blockGap", "sectionPadding", "cardPadding", "innerGap", "maxWidth", "align", "pagePaddingX", "pagePaddingTop", "pagePaddingBottom", "contentAlignV", "bottomZoneGap", "bottomZoneItemGap", "cornerInset", "cornerGap", "cornerAnchor"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -388,6 +740,20 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsSpacing {
       // validate the optional field `align`
       if (jsonObj.get("align") != null && !jsonObj.get("align").isJsonNull()) {
         AlignEnum.validateJsonElement(jsonObj.get("align"));
+      }
+      if ((jsonObj.get("contentAlignV") != null && !jsonObj.get("contentAlignV").isJsonNull()) && !jsonObj.get("contentAlignV").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `contentAlignV` to be a primitive type in the JSON string but got `%s`", jsonObj.get("contentAlignV").toString()));
+      }
+      // validate the optional field `contentAlignV`
+      if (jsonObj.get("contentAlignV") != null && !jsonObj.get("contentAlignV").isJsonNull()) {
+        ContentAlignVEnum.validateJsonElement(jsonObj.get("contentAlignV"));
+      }
+      if ((jsonObj.get("cornerAnchor") != null && !jsonObj.get("cornerAnchor").isJsonNull()) && !jsonObj.get("cornerAnchor").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `cornerAnchor` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cornerAnchor").toString()));
+      }
+      // validate the optional field `cornerAnchor`
+      if (jsonObj.get("cornerAnchor") != null && !jsonObj.get("cornerAnchor").isJsonNull()) {
+        CornerAnchorEnum.validateJsonElement(jsonObj.get("cornerAnchor"));
       }
   }
 

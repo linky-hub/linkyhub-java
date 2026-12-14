@@ -445,7 +445,7 @@ public class ProductsApi {
     }
 
     /**
-     * Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;).
+     * Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;; ≤500 MB).
      * 
      * @param productId  (required)
      * @param _file  (required)
@@ -466,7 +466,7 @@ public class ProductsApi {
     }
 
     /**
-     * Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;).
+     * Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;; ≤500 MB).
      * 
      * @param productId  (required)
      * @param _file  (required)
@@ -488,7 +488,7 @@ public class ProductsApi {
     }
 
     /**
-     * Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;). (asynchronously)
+     * Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;; ≤500 MB). (asynchronously)
      * 
      * @param productId  (required)
      * @param _file  (required)

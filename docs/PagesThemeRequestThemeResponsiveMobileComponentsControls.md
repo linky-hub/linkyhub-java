@@ -11,10 +11,10 @@
 |**mark** | **String** | Check mark / knob |  [optional] |
 |**border** | **String** | Border |  [optional] |
 |**bg** | **String** | Unchecked fill |  [optional] |
-|**size** | **Integer** | Size (px) |  [optional] |
-|**checkboxRadius** | **Integer** | Checkbox radius (px) |  [optional] |
+|**size** | **Integer** | Size (px, 12 to 32) |  [optional] |
+|**checkboxRadius** | **Integer** | Checkbox radius (px, 0 to 16) |  [optional] |
 |**checkStyle** | [**CheckStyleEnum**](#CheckStyleEnum) | Check style |  [optional] |
-|**switchRadius** | **Integer** | Switch radius (px) |  [optional] |
+|**switchRadius** | **Integer** | Switch radius (px, 0 to 16) |  [optional] |
 
 
 

@@ -233,7 +233,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsControls {
   }
 
   /**
-   * Size (px)
+   * Size (px, 12 to 32)
    * minimum: 12
    * maximum: 32
    * @return size
@@ -254,7 +254,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsControls {
   }
 
   /**
-   * Checkbox radius (px)
+   * Checkbox radius (px, 0 to 16)
    * minimum: 0
    * maximum: 16
    * @return checkboxRadius
@@ -294,7 +294,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsControls {
   }
 
   /**
-   * Switch radius (px)
+   * Switch radius (px, 0 to 16)
    * minimum: 0
    * maximum: 16
    * @return switchRadius

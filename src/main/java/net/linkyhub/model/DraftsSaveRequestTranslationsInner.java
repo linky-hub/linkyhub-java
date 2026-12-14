@@ -22,7 +22,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import net.linkyhub.model.TranslationsSaveRequestProfileOverrides;
+import net.linkyhub.model.DraftsSaveRequestTranslationsInnerProfileOverrides;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -62,7 +62,7 @@ public class DraftsSaveRequestTranslationsInner {
   public static final String SERIALIZED_NAME_PROFILE_OVERRIDES = "profileOverrides";
   @SerializedName(SERIALIZED_NAME_PROFILE_OVERRIDES)
   @javax.annotation.Nullable
-  private TranslationsSaveRequestProfileOverrides profileOverrides;
+  private DraftsSaveRequestTranslationsInnerProfileOverrides profileOverrides;
 
   public static final String SERIALIZED_NAME_SEO_TITLE = "seoTitle";
   @SerializedName(SERIALIZED_NAME_SEO_TITLE)
@@ -101,7 +101,7 @@ public class DraftsSaveRequestTranslationsInner {
   }
 
 
-  public DraftsSaveRequestTranslationsInner profileOverrides(@javax.annotation.Nullable TranslationsSaveRequestProfileOverrides profileOverrides) {
+  public DraftsSaveRequestTranslationsInner profileOverrides(@javax.annotation.Nullable DraftsSaveRequestTranslationsInnerProfileOverrides profileOverrides) {
     this.profileOverrides = profileOverrides;
     return this;
   }
@@ -111,11 +111,11 @@ public class DraftsSaveRequestTranslationsInner {
    * @return profileOverrides
    */
   @javax.annotation.Nullable
-  public TranslationsSaveRequestProfileOverrides getProfileOverrides() {
+  public DraftsSaveRequestTranslationsInnerProfileOverrides getProfileOverrides() {
     return profileOverrides;
   }
 
-  public void setProfileOverrides(@javax.annotation.Nullable TranslationsSaveRequestProfileOverrides profileOverrides) {
+  public void setProfileOverrides(@javax.annotation.Nullable DraftsSaveRequestTranslationsInnerProfileOverrides profileOverrides) {
     this.profileOverrides = profileOverrides;
   }
 
@@ -317,7 +317,7 @@ public class DraftsSaveRequestTranslationsInner {
       }
       // validate the optional field `profileOverrides`
       if (jsonObj.get("profileOverrides") != null && !jsonObj.get("profileOverrides").isJsonNull()) {
-        TranslationsSaveRequestProfileOverrides.validateJsonElement(jsonObj.get("profileOverrides"));
+        DraftsSaveRequestTranslationsInnerProfileOverrides.validateJsonElement(jsonObj.get("profileOverrides"));
       }
       if ((jsonObj.get("seoTitle") != null && !jsonObj.get("seoTitle").isJsonNull()) && !jsonObj.get("seoTitle").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `seoTitle` to be a primitive type in the JSON string but got `%s`", jsonObj.get("seoTitle").toString()));

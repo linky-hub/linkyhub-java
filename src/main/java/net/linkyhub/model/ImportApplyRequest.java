@@ -25,6 +25,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import net.linkyhub.model.ImportApplyRequestLinksInner;
+import net.linkyhub.model.ImportApplyRequestSocialsInner;
+import net.linkyhub.model.ImportApplyRequestTheme;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -64,6 +66,31 @@ public class ImportApplyRequest {
   @SerializedName(SERIALIZED_NAME_REPLACE_EXISTING)
   @javax.annotation.Nonnull
   private Boolean replaceExisting;
+
+  public static final String SERIALIZED_NAME_INCLUDE_SOCIALS = "includeSocials";
+  @SerializedName(SERIALIZED_NAME_INCLUDE_SOCIALS)
+  @javax.annotation.Nullable
+  private Boolean includeSocials;
+
+  public static final String SERIALIZED_NAME_SOCIALS = "socials";
+  @SerializedName(SERIALIZED_NAME_SOCIALS)
+  @javax.annotation.Nullable
+  private List<ImportApplyRequestSocialsInner> socials = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_INCLUDE_THEME = "includeTheme";
+  @SerializedName(SERIALIZED_NAME_INCLUDE_THEME)
+  @javax.annotation.Nullable
+  private Boolean includeTheme;
+
+  public static final String SERIALIZED_NAME_THEME = "theme";
+  @SerializedName(SERIALIZED_NAME_THEME)
+  @javax.annotation.Nullable
+  private ImportApplyRequestTheme theme;
+
+  public static final String SERIALIZED_NAME_HIDE_IMPORTED_LINKS = "hideImportedLinks";
+  @SerializedName(SERIALIZED_NAME_HIDE_IMPORTED_LINKS)
+  @javax.annotation.Nullable
+  private Boolean hideImportedLinks;
 
   public ImportApplyRequest() {
   }
@@ -111,6 +138,109 @@ public class ImportApplyRequest {
 
   public void setReplaceExisting(@javax.annotation.Nonnull Boolean replaceExisting) {
     this.replaceExisting = replaceExisting;
+  }
+
+
+  public ImportApplyRequest includeSocials(@javax.annotation.Nullable Boolean includeSocials) {
+    this.includeSocials = includeSocials;
+    return this;
+  }
+
+  /**
+   * Get includeSocials
+   * @return includeSocials
+   */
+  @javax.annotation.Nullable
+  public Boolean getIncludeSocials() {
+    return includeSocials;
+  }
+
+  public void setIncludeSocials(@javax.annotation.Nullable Boolean includeSocials) {
+    this.includeSocials = includeSocials;
+  }
+
+
+  public ImportApplyRequest socials(@javax.annotation.Nullable List<ImportApplyRequestSocialsInner> socials) {
+    this.socials = socials;
+    return this;
+  }
+
+  public ImportApplyRequest addSocialsItem(ImportApplyRequestSocialsInner socialsItem) {
+    if (this.socials == null) {
+      this.socials = new ArrayList<>();
+    }
+    this.socials.add(socialsItem);
+    return this;
+  }
+
+  /**
+   * Get socials
+   * @return socials
+   */
+  @javax.annotation.Nullable
+  public List<ImportApplyRequestSocialsInner> getSocials() {
+    return socials;
+  }
+
+  public void setSocials(@javax.annotation.Nullable List<ImportApplyRequestSocialsInner> socials) {
+    this.socials = socials;
+  }
+
+
+  public ImportApplyRequest includeTheme(@javax.annotation.Nullable Boolean includeTheme) {
+    this.includeTheme = includeTheme;
+    return this;
+  }
+
+  /**
+   * Get includeTheme
+   * @return includeTheme
+   */
+  @javax.annotation.Nullable
+  public Boolean getIncludeTheme() {
+    return includeTheme;
+  }
+
+  public void setIncludeTheme(@javax.annotation.Nullable Boolean includeTheme) {
+    this.includeTheme = includeTheme;
+  }
+
+
+  public ImportApplyRequest theme(@javax.annotation.Nullable ImportApplyRequestTheme theme) {
+    this.theme = theme;
+    return this;
+  }
+
+  /**
+   * Get theme
+   * @return theme
+   */
+  @javax.annotation.Nullable
+  public ImportApplyRequestTheme getTheme() {
+    return theme;
+  }
+
+  public void setTheme(@javax.annotation.Nullable ImportApplyRequestTheme theme) {
+    this.theme = theme;
+  }
+
+
+  public ImportApplyRequest hideImportedLinks(@javax.annotation.Nullable Boolean hideImportedLinks) {
+    this.hideImportedLinks = hideImportedLinks;
+    return this;
+  }
+
+  /**
+   * Get hideImportedLinks
+   * @return hideImportedLinks
+   */
+  @javax.annotation.Nullable
+  public Boolean getHideImportedLinks() {
+    return hideImportedLinks;
+  }
+
+  public void setHideImportedLinks(@javax.annotation.Nullable Boolean hideImportedLinks) {
+    this.hideImportedLinks = hideImportedLinks;
   }
 
   /**
@@ -169,13 +299,18 @@ public class ImportApplyRequest {
     }
     ImportApplyRequest importApplyRequest = (ImportApplyRequest) o;
     return Objects.equals(this.links, importApplyRequest.links) &&
-        Objects.equals(this.replaceExisting, importApplyRequest.replaceExisting)&&
+        Objects.equals(this.replaceExisting, importApplyRequest.replaceExisting) &&
+        Objects.equals(this.includeSocials, importApplyRequest.includeSocials) &&
+        Objects.equals(this.socials, importApplyRequest.socials) &&
+        Objects.equals(this.includeTheme, importApplyRequest.includeTheme) &&
+        Objects.equals(this.theme, importApplyRequest.theme) &&
+        Objects.equals(this.hideImportedLinks, importApplyRequest.hideImportedLinks)&&
         Objects.equals(this.additionalProperties, importApplyRequest.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, replaceExisting, additionalProperties);
+    return Objects.hash(links, replaceExisting, includeSocials, socials, includeTheme, theme, hideImportedLinks, additionalProperties);
   }
 
   @Override
@@ -184,6 +319,11 @@ public class ImportApplyRequest {
     sb.append("class ImportApplyRequest {\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("    replaceExisting: ").append(toIndentedString(replaceExisting)).append("\n");
+    sb.append("    includeSocials: ").append(toIndentedString(includeSocials)).append("\n");
+    sb.append("    socials: ").append(toIndentedString(socials)).append("\n");
+    sb.append("    includeTheme: ").append(toIndentedString(includeTheme)).append("\n");
+    sb.append("    theme: ").append(toIndentedString(theme)).append("\n");
+    sb.append("    hideImportedLinks: ").append(toIndentedString(hideImportedLinks)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -206,7 +346,7 @@ public class ImportApplyRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("links", "replaceExisting"));
+    openapiFields = new HashSet<String>(Arrays.asList("links", "replaceExisting", "includeSocials", "socials", "includeTheme", "theme", "hideImportedLinks"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("links", "replaceExisting"));
@@ -242,6 +382,24 @@ public class ImportApplyRequest {
       for (int i = 0; i < jsonArraylinks.size(); i++) {
         ImportApplyRequestLinksInner.validateJsonElement(jsonArraylinks.get(i));
       };
+      if (jsonObj.get("socials") != null && !jsonObj.get("socials").isJsonNull()) {
+        JsonArray jsonArraysocials = jsonObj.getAsJsonArray("socials");
+        if (jsonArraysocials != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("socials").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `socials` to be an array in the JSON string but got `%s`", jsonObj.get("socials").toString()));
+          }
+
+          // validate the optional field `socials` (array)
+          for (int i = 0; i < jsonArraysocials.size(); i++) {
+            ImportApplyRequestSocialsInner.validateJsonElement(jsonArraysocials.get(i));
+          };
+        }
+      }
+      // validate the optional field `theme`
+      if (jsonObj.get("theme") != null && !jsonObj.get("theme").isJsonNull()) {
+        ImportApplyRequestTheme.validateJsonElement(jsonObj.get("theme"));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

@@ -72,6 +72,11 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsWidgets {
   @javax.annotation.Nullable
   private Integer arrowRadius;
 
+  public static final String SERIALIZED_NAME_ARROW_SIZE = "arrowSize";
+  @SerializedName(SERIALIZED_NAME_ARROW_SIZE)
+  @javax.annotation.Nullable
+  private Integer arrowSize;
+
   public static final String SERIALIZED_NAME_DOT = "dot";
   @SerializedName(SERIALIZED_NAME_DOT)
   @javax.annotation.Nullable
@@ -182,6 +187,149 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsWidgets {
   @SerializedName(SERIALIZED_NAME_PROGRESS_RADIUS)
   @javax.annotation.Nullable
   private Integer progressRadius;
+
+  public static final String SERIALIZED_NAME_HANDLE_BG = "handleBg";
+  @SerializedName(SERIALIZED_NAME_HANDLE_BG)
+  @javax.annotation.Nullable
+  private String handleBg;
+
+  public static final String SERIALIZED_NAME_HANDLE_TEXT = "handleText";
+  @SerializedName(SERIALIZED_NAME_HANDLE_TEXT)
+  @javax.annotation.Nullable
+  private String handleText;
+
+  public static final String SERIALIZED_NAME_LIVE_BG = "liveBg";
+  @SerializedName(SERIALIZED_NAME_LIVE_BG)
+  @javax.annotation.Nullable
+  private String liveBg;
+
+  public static final String SERIALIZED_NAME_LIVE_TEXT = "liveText";
+  @SerializedName(SERIALIZED_NAME_LIVE_TEXT)
+  @javax.annotation.Nullable
+  private String liveText;
+
+  public static final String SERIALIZED_NAME_DEVICE_FRAME = "deviceFrame";
+  @SerializedName(SERIALIZED_NAME_DEVICE_FRAME)
+  @javax.annotation.Nullable
+  private String deviceFrame;
+
+  /**
+   * Video play button size (unset &#x3D; each player&#39;s own)
+   */
+  @JsonAdapter(PlayButtonSizeEnum.Adapter.class)
+  public enum PlayButtonSizeEnum {
+    SM("sm"),
+    
+    MD("md"),
+    
+    LG("lg");
+
+    private String value;
+
+    PlayButtonSizeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static PlayButtonSizeEnum fromValue(String value) {
+      for (PlayButtonSizeEnum b : PlayButtonSizeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<PlayButtonSizeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final PlayButtonSizeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public PlayButtonSizeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return PlayButtonSizeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      PlayButtonSizeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_PLAY_BUTTON_SIZE = "playButtonSize";
+  @SerializedName(SERIALIZED_NAME_PLAY_BUTTON_SIZE)
+  @javax.annotation.Nullable
+  private PlayButtonSizeEnum playButtonSize;
+
+  /**
+   * Video play button shape
+   */
+  @JsonAdapter(PlayButtonShapeEnum.Adapter.class)
+  public enum PlayButtonShapeEnum {
+    CIRCLE("circle"),
+    
+    ROUNDED("rounded"),
+    
+    SQUARE("square");
+
+    private String value;
+
+    PlayButtonShapeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static PlayButtonShapeEnum fromValue(String value) {
+      for (PlayButtonShapeEnum b : PlayButtonShapeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<PlayButtonShapeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final PlayButtonShapeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public PlayButtonShapeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return PlayButtonShapeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      PlayButtonShapeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_PLAY_BUTTON_SHAPE = "playButtonShape";
+  @SerializedName(SERIALIZED_NAME_PLAY_BUTTON_SHAPE)
+  @javax.annotation.Nullable
+  private PlayButtonShapeEnum playButtonShape;
 
   /**
    * Testimonial avatar
@@ -376,7 +524,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsWidgets {
   }
 
   /**
-   * Carousel arrow radius (px)
+   * Carousel arrow radius (px, 0 to 32)
    * minimum: 0
    * maximum: 32
    * @return arrowRadius
@@ -388,6 +536,27 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsWidgets {
 
   public void setArrowRadius(@javax.annotation.Nullable Integer arrowRadius) {
     this.arrowRadius = arrowRadius;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsWidgets arrowSize(@javax.annotation.Nullable Integer arrowSize) {
+    this.arrowSize = arrowSize;
+    return this;
+  }
+
+  /**
+   * Carousel arrow size (px, 24 to 64)
+   * minimum: 24
+   * maximum: 64
+   * @return arrowSize
+   */
+  @javax.annotation.Nullable
+  public Integer getArrowSize() {
+    return arrowSize;
+  }
+
+  public void setArrowSize(@javax.annotation.Nullable Integer arrowSize) {
+    this.arrowSize = arrowSize;
   }
 
 
@@ -435,7 +604,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsWidgets {
   }
 
   /**
-   * Carousel dot size (px)
+   * Carousel dot size (px, 4 to 16)
    * minimum: 4
    * maximum: 16
    * @return dotSize
@@ -570,7 +739,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsWidgets {
   }
 
   /**
-   * Progress height (px)
+   * Progress height (px, 2 to 24)
    * minimum: 2
    * maximum: 24
    * @return progressHeight
@@ -591,7 +760,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsWidgets {
   }
 
   /**
-   * Progress radius (px)
+   * Progress radius (px, 0 to 24)
    * minimum: 0
    * maximum: 24
    * @return progressRadius
@@ -603,6 +772,139 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsWidgets {
 
   public void setProgressRadius(@javax.annotation.Nullable Integer progressRadius) {
     this.progressRadius = progressRadius;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsWidgets handleBg(@javax.annotation.Nullable String handleBg) {
+    this.handleBg = handleBg;
+    return this;
+  }
+
+  /**
+   * Slider handle background
+   * @return handleBg
+   */
+  @javax.annotation.Nullable
+  public String getHandleBg() {
+    return handleBg;
+  }
+
+  public void setHandleBg(@javax.annotation.Nullable String handleBg) {
+    this.handleBg = handleBg;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsWidgets handleText(@javax.annotation.Nullable String handleText) {
+    this.handleText = handleText;
+    return this;
+  }
+
+  /**
+   * Slider handle icon
+   * @return handleText
+   */
+  @javax.annotation.Nullable
+  public String getHandleText() {
+    return handleText;
+  }
+
+  public void setHandleText(@javax.annotation.Nullable String handleText) {
+    this.handleText = handleText;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsWidgets liveBg(@javax.annotation.Nullable String liveBg) {
+    this.liveBg = liveBg;
+    return this;
+  }
+
+  /**
+   * Live badge background
+   * @return liveBg
+   */
+  @javax.annotation.Nullable
+  public String getLiveBg() {
+    return liveBg;
+  }
+
+  public void setLiveBg(@javax.annotation.Nullable String liveBg) {
+    this.liveBg = liveBg;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsWidgets liveText(@javax.annotation.Nullable String liveText) {
+    this.liveText = liveText;
+    return this;
+  }
+
+  /**
+   * Live badge text
+   * @return liveText
+   */
+  @javax.annotation.Nullable
+  public String getLiveText() {
+    return liveText;
+  }
+
+  public void setLiveText(@javax.annotation.Nullable String liveText) {
+    this.liveText = liveText;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsWidgets deviceFrame(@javax.annotation.Nullable String deviceFrame) {
+    this.deviceFrame = deviceFrame;
+    return this;
+  }
+
+  /**
+   * Device mockup frame
+   * @return deviceFrame
+   */
+  @javax.annotation.Nullable
+  public String getDeviceFrame() {
+    return deviceFrame;
+  }
+
+  public void setDeviceFrame(@javax.annotation.Nullable String deviceFrame) {
+    this.deviceFrame = deviceFrame;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsWidgets playButtonSize(@javax.annotation.Nullable PlayButtonSizeEnum playButtonSize) {
+    this.playButtonSize = playButtonSize;
+    return this;
+  }
+
+  /**
+   * Video play button size (unset &#x3D; each player&#39;s own)
+   * @return playButtonSize
+   */
+  @javax.annotation.Nullable
+  public PlayButtonSizeEnum getPlayButtonSize() {
+    return playButtonSize;
+  }
+
+  public void setPlayButtonSize(@javax.annotation.Nullable PlayButtonSizeEnum playButtonSize) {
+    this.playButtonSize = playButtonSize;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsWidgets playButtonShape(@javax.annotation.Nullable PlayButtonShapeEnum playButtonShape) {
+    this.playButtonShape = playButtonShape;
+    return this;
+  }
+
+  /**
+   * Video play button shape
+   * @return playButtonShape
+   */
+  @javax.annotation.Nullable
+  public PlayButtonShapeEnum getPlayButtonShape() {
+    return playButtonShape;
+  }
+
+  public void setPlayButtonShape(@javax.annotation.Nullable PlayButtonShapeEnum playButtonShape) {
+    this.playButtonShape = playButtonShape;
   }
 
 
@@ -631,7 +933,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsWidgets {
   }
 
   /**
-   * Icon size (px)
+   * Icon size (px, 12 to 48)
    * minimum: 12
    * maximum: 48
    * @return iconSize
@@ -723,6 +1025,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsWidgets {
         Objects.equals(this.arrowText, pagesThemeRequestThemeResponsiveMobileComponentsWidgets.arrowText) &&
         Objects.equals(this.arrowBorder, pagesThemeRequestThemeResponsiveMobileComponentsWidgets.arrowBorder) &&
         Objects.equals(this.arrowRadius, pagesThemeRequestThemeResponsiveMobileComponentsWidgets.arrowRadius) &&
+        Objects.equals(this.arrowSize, pagesThemeRequestThemeResponsiveMobileComponentsWidgets.arrowSize) &&
         Objects.equals(this.dot, pagesThemeRequestThemeResponsiveMobileComponentsWidgets.dot) &&
         Objects.equals(this.dotActive, pagesThemeRequestThemeResponsiveMobileComponentsWidgets.dotActive) &&
         Objects.equals(this.dotSize, pagesThemeRequestThemeResponsiveMobileComponentsWidgets.dotSize) &&
@@ -734,6 +1037,13 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsWidgets {
         Objects.equals(this.progressFill, pagesThemeRequestThemeResponsiveMobileComponentsWidgets.progressFill) &&
         Objects.equals(this.progressHeight, pagesThemeRequestThemeResponsiveMobileComponentsWidgets.progressHeight) &&
         Objects.equals(this.progressRadius, pagesThemeRequestThemeResponsiveMobileComponentsWidgets.progressRadius) &&
+        Objects.equals(this.handleBg, pagesThemeRequestThemeResponsiveMobileComponentsWidgets.handleBg) &&
+        Objects.equals(this.handleText, pagesThemeRequestThemeResponsiveMobileComponentsWidgets.handleText) &&
+        Objects.equals(this.liveBg, pagesThemeRequestThemeResponsiveMobileComponentsWidgets.liveBg) &&
+        Objects.equals(this.liveText, pagesThemeRequestThemeResponsiveMobileComponentsWidgets.liveText) &&
+        Objects.equals(this.deviceFrame, pagesThemeRequestThemeResponsiveMobileComponentsWidgets.deviceFrame) &&
+        Objects.equals(this.playButtonSize, pagesThemeRequestThemeResponsiveMobileComponentsWidgets.playButtonSize) &&
+        Objects.equals(this.playButtonShape, pagesThemeRequestThemeResponsiveMobileComponentsWidgets.playButtonShape) &&
         Objects.equals(this.avatarShape, pagesThemeRequestThemeResponsiveMobileComponentsWidgets.avatarShape) &&
         Objects.equals(this.iconSize, pagesThemeRequestThemeResponsiveMobileComponentsWidgets.iconSize) &&
         Objects.equals(this.iconStroke, pagesThemeRequestThemeResponsiveMobileComponentsWidgets.iconStroke)&&
@@ -742,7 +1052,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsWidgets {
 
   @Override
   public int hashCode() {
-    return Objects.hash(arrowBg, arrowText, arrowBorder, arrowRadius, dot, dotActive, dotSize, tabActiveText, chevronTurn, star, starOff, progressTrack, progressFill, progressHeight, progressRadius, avatarShape, iconSize, iconStroke, additionalProperties);
+    return Objects.hash(arrowBg, arrowText, arrowBorder, arrowRadius, arrowSize, dot, dotActive, dotSize, tabActiveText, chevronTurn, star, starOff, progressTrack, progressFill, progressHeight, progressRadius, handleBg, handleText, liveBg, liveText, deviceFrame, playButtonSize, playButtonShape, avatarShape, iconSize, iconStroke, additionalProperties);
   }
 
   @Override
@@ -753,6 +1063,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsWidgets {
     sb.append("    arrowText: ").append(toIndentedString(arrowText)).append("\n");
     sb.append("    arrowBorder: ").append(toIndentedString(arrowBorder)).append("\n");
     sb.append("    arrowRadius: ").append(toIndentedString(arrowRadius)).append("\n");
+    sb.append("    arrowSize: ").append(toIndentedString(arrowSize)).append("\n");
     sb.append("    dot: ").append(toIndentedString(dot)).append("\n");
     sb.append("    dotActive: ").append(toIndentedString(dotActive)).append("\n");
     sb.append("    dotSize: ").append(toIndentedString(dotSize)).append("\n");
@@ -764,6 +1075,13 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsWidgets {
     sb.append("    progressFill: ").append(toIndentedString(progressFill)).append("\n");
     sb.append("    progressHeight: ").append(toIndentedString(progressHeight)).append("\n");
     sb.append("    progressRadius: ").append(toIndentedString(progressRadius)).append("\n");
+    sb.append("    handleBg: ").append(toIndentedString(handleBg)).append("\n");
+    sb.append("    handleText: ").append(toIndentedString(handleText)).append("\n");
+    sb.append("    liveBg: ").append(toIndentedString(liveBg)).append("\n");
+    sb.append("    liveText: ").append(toIndentedString(liveText)).append("\n");
+    sb.append("    deviceFrame: ").append(toIndentedString(deviceFrame)).append("\n");
+    sb.append("    playButtonSize: ").append(toIndentedString(playButtonSize)).append("\n");
+    sb.append("    playButtonShape: ").append(toIndentedString(playButtonShape)).append("\n");
     sb.append("    avatarShape: ").append(toIndentedString(avatarShape)).append("\n");
     sb.append("    iconSize: ").append(toIndentedString(iconSize)).append("\n");
     sb.append("    iconStroke: ").append(toIndentedString(iconStroke)).append("\n");
@@ -789,7 +1107,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsWidgets {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("arrowBg", "arrowText", "arrowBorder", "arrowRadius", "dot", "dotActive", "dotSize", "tabActiveText", "chevronTurn", "star", "starOff", "progressTrack", "progressFill", "progressHeight", "progressRadius", "avatarShape", "iconSize", "iconStroke"));
+    openapiFields = new HashSet<String>(Arrays.asList("arrowBg", "arrowText", "arrowBorder", "arrowRadius", "arrowSize", "dot", "dotActive", "dotSize", "tabActiveText", "chevronTurn", "star", "starOff", "progressTrack", "progressFill", "progressHeight", "progressRadius", "handleBg", "handleText", "liveBg", "liveText", "deviceFrame", "playButtonSize", "playButtonShape", "avatarShape", "iconSize", "iconStroke"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -844,6 +1162,35 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsWidgets {
       }
       if ((jsonObj.get("progressFill") != null && !jsonObj.get("progressFill").isJsonNull()) && !jsonObj.get("progressFill").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `progressFill` to be a primitive type in the JSON string but got `%s`", jsonObj.get("progressFill").toString()));
+      }
+      if ((jsonObj.get("handleBg") != null && !jsonObj.get("handleBg").isJsonNull()) && !jsonObj.get("handleBg").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `handleBg` to be a primitive type in the JSON string but got `%s`", jsonObj.get("handleBg").toString()));
+      }
+      if ((jsonObj.get("handleText") != null && !jsonObj.get("handleText").isJsonNull()) && !jsonObj.get("handleText").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `handleText` to be a primitive type in the JSON string but got `%s`", jsonObj.get("handleText").toString()));
+      }
+      if ((jsonObj.get("liveBg") != null && !jsonObj.get("liveBg").isJsonNull()) && !jsonObj.get("liveBg").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `liveBg` to be a primitive type in the JSON string but got `%s`", jsonObj.get("liveBg").toString()));
+      }
+      if ((jsonObj.get("liveText") != null && !jsonObj.get("liveText").isJsonNull()) && !jsonObj.get("liveText").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `liveText` to be a primitive type in the JSON string but got `%s`", jsonObj.get("liveText").toString()));
+      }
+      if ((jsonObj.get("deviceFrame") != null && !jsonObj.get("deviceFrame").isJsonNull()) && !jsonObj.get("deviceFrame").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `deviceFrame` to be a primitive type in the JSON string but got `%s`", jsonObj.get("deviceFrame").toString()));
+      }
+      if ((jsonObj.get("playButtonSize") != null && !jsonObj.get("playButtonSize").isJsonNull()) && !jsonObj.get("playButtonSize").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `playButtonSize` to be a primitive type in the JSON string but got `%s`", jsonObj.get("playButtonSize").toString()));
+      }
+      // validate the optional field `playButtonSize`
+      if (jsonObj.get("playButtonSize") != null && !jsonObj.get("playButtonSize").isJsonNull()) {
+        PlayButtonSizeEnum.validateJsonElement(jsonObj.get("playButtonSize"));
+      }
+      if ((jsonObj.get("playButtonShape") != null && !jsonObj.get("playButtonShape").isJsonNull()) && !jsonObj.get("playButtonShape").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `playButtonShape` to be a primitive type in the JSON string but got `%s`", jsonObj.get("playButtonShape").toString()));
+      }
+      // validate the optional field `playButtonShape`
+      if (jsonObj.get("playButtonShape") != null && !jsonObj.get("playButtonShape").isJsonNull()) {
+        PlayButtonShapeEnum.validateJsonElement(jsonObj.get("playButtonShape"));
       }
       if ((jsonObj.get("avatarShape") != null && !jsonObj.get("avatarShape").isJsonNull()) && !jsonObj.get("avatarShape").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `avatarShape` to be a primitive type in the JSON string but got `%s`", jsonObj.get("avatarShape").toString()));

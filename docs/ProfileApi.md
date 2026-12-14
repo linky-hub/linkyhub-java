@@ -5,7 +5,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
 | [**profileAvatarDelete**](ProfileApi.md#profileAvatarDelete) | **DELETE** /me/avatar | Remove the avatar. |
-| [**profileAvatarUpload**](ProfileApi.md#profileAvatarUpload) | **POST** /me/avatar | Replace the avatar (multipart, part \&quot;file\&quot;). |
+| [**profileAvatarUpload**](ProfileApi.md#profileAvatarUpload) | **POST** /me/avatar | Replace the avatar (multipart, part \&quot;file\&quot;; ≤8 MB; 10 avatar uploads an hour). |
 | [**profileGet**](ProfileApi.md#profileGet) | **GET** /me | The creator this token acts for: id, username, display name, avatar and public URL. Never their email. |
 | [**profileSettingsGet**](ProfileApi.md#profileSettingsGet) | **GET** /me/settings | Everything on the settings screen except sign-in: profile, social links, timezone, language and plan. |
 | [**profileSettingsUpdate**](ProfileApi.md#profileSettingsUpdate) | **PATCH** /me/settings | Change the timezone or language. Name, bio and social links are PATCH /me. |
@@ -88,7 +88,7 @@ public class Example {
 # **profileAvatarUpload**
 > Object profileAvatarUpload(_file, idempotencyKey)
 
-Replace the avatar (multipart, part \&quot;file\&quot;).
+Replace the avatar (multipart, part \&quot;file\&quot;; ≤8 MB; 10 avatar uploads an hour).
 
 ### Example
 ```java

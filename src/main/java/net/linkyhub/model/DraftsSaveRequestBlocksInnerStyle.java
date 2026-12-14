@@ -21,8 +21,20 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import net.linkyhub.model.BlocksCreateRequestStyleAnimationOptions;
+import net.linkyhub.model.BlocksCreateRequestStyleEffects;
+import net.linkyhub.model.BlocksCreateRequestStyleFontFamily;
+import net.linkyhub.model.BlocksCreateRequestStyleItemEffectsInner;
+import net.linkyhub.model.BlocksCreateRequestStyleLook;
+import net.linkyhub.model.BlocksCreateRequestStyleMediaLoad;
+import net.linkyhub.model.BlocksCreateRequestStyleOrder;
 import net.linkyhub.model.BlocksCreateRequestStyleResponsive;
+import net.linkyhub.model.BlocksCreateRequestStyleResponsiveStyle;
+import net.linkyhub.model.BlocksUpdateRequestStyleSurface;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -88,218 +100,20 @@ public class DraftsSaveRequestBlocksInnerStyle {
   @javax.annotation.Nullable
   private Integer padding;
 
-  /**
-   * Gets or Sets fontFamily
-   */
-  @JsonAdapter(FontFamilyEnum.Adapter.class)
-  public enum FontFamilyEnum {
-    SYSTEM("System"),
-    
-    GEORGIA("Georgia"),
-    
-    TIMES_NEW_ROMAN("Times New Roman"),
-    
-    COURIER_NEW("Courier New"),
-    
-    INTER("Inter"),
-    
-    ROBOTO("Roboto"),
-    
-    OPEN_SANS("Open Sans"),
-    
-    LATO("Lato"),
-    
-    MONTSERRAT("Montserrat"),
-    
-    POPPINS("Poppins"),
-    
-    RALEWAY("Raleway"),
-    
-    NUNITO("Nunito"),
-    
-    SPACE_GROTESK("Space Grotesk"),
-    
-    DM_SANS("DM Sans"),
-    
-    WORK_SANS("Work Sans"),
-    
-    OUTFIT("Outfit"),
-    
-    MANROPE("Manrope"),
-    
-    PLUS_JAKARTA_SANS("Plus Jakarta Sans"),
-    
-    SORA("Sora"),
-    
-    FIGTREE("Figtree"),
-    
-    RUBIK("Rubik"),
-    
-    KARLA("Karla"),
-    
-    MULISH("Mulish"),
-    
-    URBANIST("Urbanist"),
-    
-    LEXEND("Lexend"),
-    
-    BARLOW("Barlow"),
-    
-    IBM_PLEX_SANS("IBM Plex Sans"),
-    
-    SOURCE_SANS_3("Source Sans 3"),
-    
-    NOTO_SANS("Noto Sans"),
-    
-    QUICKSAND("Quicksand"),
-    
-    JOSEFIN_SANS("Josefin Sans"),
-    
-    ARCHIVO("Archivo"),
-    
-    RED_HAT_DISPLAY("Red Hat Display"),
-    
-    EPILOGUE("Epilogue"),
-    
-    ALBERT_SANS("Albert Sans"),
-    
-    ONEST("Onest"),
-    
-    INSTRUMENT_SANS("Instrument Sans"),
-    
-    BRICOLAGE_GROTESQUE("Bricolage Grotesque"),
-    
-    SCHIBSTED_GROTESK("Schibsted Grotesk"),
-    
-    PLAYFAIR_DISPLAY("Playfair Display"),
-    
-    MERRIWEATHER("Merriweather"),
-    
-    LORA("Lora"),
-    
-    LIBRE_BASKERVILLE("Libre Baskerville"),
-    
-    CORMORANT_GARAMOND("Cormorant Garamond"),
-    
-    EB_GARAMOND("EB Garamond"),
-    
-    CRIMSON_PRO("Crimson Pro"),
-    
-    DM_SERIF_DISPLAY("DM Serif Display"),
-    
-    FRAUNCES("Fraunces"),
-    
-    INSTRUMENT_SERIF("Instrument Serif"),
-    
-    SOURCE_SERIF_4("Source Serif 4"),
-    
-    NOTO_SERIF("Noto Serif"),
-    
-    BODONI_MODA("Bodoni Moda"),
-    
-    YOUNG_SERIF("Young Serif"),
-    
-    BEBAS_NEUE("Bebas Neue"),
-    
-    OSWALD("Oswald"),
-    
-    ANTON("Anton"),
-    
-    ARCHIVO_BLACK("Archivo Black"),
-    
-    ABRIL_FATFACE("Abril Fatface"),
-    
-    RIGHTEOUS("Righteous"),
-    
-    UNBOUNDED("Unbounded"),
-    
-    SYNE("Syne"),
-    
-    LOBSTER("Lobster"),
-    
-    BUNGEE("Bungee"),
-    
-    MONOTON("Monoton"),
-    
-    RUBIK_MONO_ONE("Rubik Mono One"),
-    
-    DELA_GOTHIC_ONE("Dela Gothic One"),
-    
-    PACIFICO("Pacifico"),
-    
-    CAVEAT("Caveat"),
-    
-    DANCING_SCRIPT("Dancing Script"),
-    
-    SATISFY("Satisfy"),
-    
-    GREAT_VIBES("Great Vibes"),
-    
-    PERMANENT_MARKER("Permanent Marker"),
-    
-    SHADOWS_INTO_LIGHT("Shadows Into Light"),
-    
-    KALAM("Kalam"),
-    
-    JET_BRAINS_MONO("JetBrains Mono"),
-    
-    SPACE_MONO("Space Mono"),
-    
-    IBM_PLEX_MONO("IBM Plex Mono"),
-    
-    FIRA_CODE("Fira Code"),
-    
-    DM_MONO("DM Mono"),
-    
-    ROBOTO_MONO("Roboto Mono");
+  public static final String SERIALIZED_NAME_SPACE_ABOVE = "spaceAbove";
+  @SerializedName(SERIALIZED_NAME_SPACE_ABOVE)
+  @javax.annotation.Nullable
+  private Integer spaceAbove;
 
-    private String value;
-
-    FontFamilyEnum(String value) {
-      this.value = value;
-    }
-
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    public static FontFamilyEnum fromValue(String value) {
-      for (FontFamilyEnum b : FontFamilyEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
-    }
-
-    public static class Adapter extends TypeAdapter<FontFamilyEnum> {
-      @Override
-      public void write(final JsonWriter jsonWriter, final FontFamilyEnum enumeration) throws IOException {
-        jsonWriter.value(enumeration.getValue());
-      }
-
-      @Override
-      public FontFamilyEnum read(final JsonReader jsonReader) throws IOException {
-        String value =  jsonReader.nextString();
-        return FontFamilyEnum.fromValue(value);
-      }
-    }
-
-    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
-      String value = jsonElement.getAsString();
-      FontFamilyEnum.fromValue(value);
-    }
-  }
+  public static final String SERIALIZED_NAME_SPACE_BELOW = "spaceBelow";
+  @SerializedName(SERIALIZED_NAME_SPACE_BELOW)
+  @javax.annotation.Nullable
+  private Integer spaceBelow;
 
   public static final String SERIALIZED_NAME_FONT_FAMILY = "fontFamily";
   @SerializedName(SERIALIZED_NAME_FONT_FAMILY)
   @javax.annotation.Nullable
-  private FontFamilyEnum fontFamily;
+  private BlocksCreateRequestStyleFontFamily fontFamily;
 
   /**
    * Content alignment; overrides the theme default (components.spacing.align).
@@ -359,6 +173,21 @@ public class DraftsSaveRequestBlocksInnerStyle {
   @SerializedName(SERIALIZED_NAME_ALIGN)
   @javax.annotation.Nullable
   private AlignEnum align;
+
+  public static final String SERIALIZED_NAME_LOOK = "look";
+  @SerializedName(SERIALIZED_NAME_LOOK)
+  @javax.annotation.Nullable
+  private BlocksCreateRequestStyleLook look;
+
+  public static final String SERIALIZED_NAME_MEDIA_LOAD = "mediaLoad";
+  @SerializedName(SERIALIZED_NAME_MEDIA_LOAD)
+  @javax.annotation.Nullable
+  private BlocksCreateRequestStyleMediaLoad mediaLoad;
+
+  public static final String SERIALIZED_NAME_SURFACE = "surface";
+  @SerializedName(SERIALIZED_NAME_SURFACE)
+  @javax.annotation.Nullable
+  private BlocksUpdateRequestStyleSurface surface;
 
   /**
    * Gets or Sets animation
@@ -429,6 +258,95 @@ public class DraftsSaveRequestBlocksInnerStyle {
   @javax.annotation.Nullable
   private AnimationEnum animation;
 
+  public static final String SERIALIZED_NAME_ANIMATION_OPTIONS = "animationOptions";
+  @SerializedName(SERIALIZED_NAME_ANIMATION_OPTIONS)
+  @javax.annotation.Nullable
+  private BlocksCreateRequestStyleAnimationOptions animationOptions;
+
+  /**
+   * How this block enters with the page&#39;s reveal on scroll (theme motion.reveal); none opts it out. Absent &#x3D; the page&#39;s style.
+   */
+  @JsonAdapter(RevealEnum.Adapter.class)
+  public enum RevealEnum {
+    FADE("fade"),
+    
+    UP("up"),
+    
+    DOWN("down"),
+    
+    LEFT("left"),
+    
+    RIGHT("right"),
+    
+    ZOOM("zoom"),
+    
+    BLUR("blur"),
+    
+    NONE("none");
+
+    private String value;
+
+    RevealEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static RevealEnum fromValue(String value) {
+      for (RevealEnum b : RevealEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<RevealEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final RevealEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public RevealEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return RevealEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      RevealEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_REVEAL = "reveal";
+  @SerializedName(SERIALIZED_NAME_REVEAL)
+  @javax.annotation.Nullable
+  private RevealEnum reveal;
+
+  public static final String SERIALIZED_NAME_ITEM_STAGGER = "itemStagger";
+  @SerializedName(SERIALIZED_NAME_ITEM_STAGGER)
+  @javax.annotation.Nullable
+  private Integer itemStagger;
+
+  public static final String SERIALIZED_NAME_EFFECTS = "effects";
+  @SerializedName(SERIALIZED_NAME_EFFECTS)
+  @javax.annotation.Nullable
+  private BlocksCreateRequestStyleEffects effects;
+
+  public static final String SERIALIZED_NAME_ITEM_EFFECTS = "itemEffects";
+  @SerializedName(SERIALIZED_NAME_ITEM_EFFECTS)
+  @javax.annotation.Nullable
+  private List<BlocksCreateRequestStyleItemEffectsInner> itemEffects = new ArrayList<>();
+
   /**
    * Show the block only on this device (CSS, breakpoint 768px). Absent &#x3D; both.
    */
@@ -491,6 +409,16 @@ public class DraftsSaveRequestBlocksInnerStyle {
   @javax.annotation.Nullable
   private BlocksCreateRequestStyleResponsive responsive;
 
+  public static final String SERIALIZED_NAME_RESPONSIVE_STYLE = "responsiveStyle";
+  @SerializedName(SERIALIZED_NAME_RESPONSIVE_STYLE)
+  @javax.annotation.Nullable
+  private BlocksCreateRequestStyleResponsiveStyle responsiveStyle;
+
+  public static final String SERIALIZED_NAME_ORDER = "order";
+  @SerializedName(SERIALIZED_NAME_ORDER)
+  @javax.annotation.Nullable
+  private BlocksCreateRequestStyleOrder order;
+
   public DraftsSaveRequestBlocksInnerStyle() {
   }
 
@@ -500,7 +428,7 @@ public class DraftsSaveRequestBlocksInnerStyle {
   }
 
   /**
-   * Get textColor
+   * Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
    * @return textColor
    */
   @javax.annotation.Nullable
@@ -557,7 +485,7 @@ public class DraftsSaveRequestBlocksInnerStyle {
   }
 
   /**
-   * Get accentColor
+   * Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
    * @return accentColor
    */
   @javax.annotation.Nullable
@@ -576,7 +504,7 @@ public class DraftsSaveRequestBlocksInnerStyle {
   }
 
   /**
-   * Get borderColor
+   * Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
    * @return borderColor
    */
   @javax.annotation.Nullable
@@ -595,7 +523,7 @@ public class DraftsSaveRequestBlocksInnerStyle {
   }
 
   /**
-   * Corner radius in px, for the wrapper and the buttons in it.
+   * Corner radius in px for this block: its wrapper, buttons and every surface in it (cards, tiles, chips, inputs, media). Overrides the theme corners.
    * minimum: 0
    * maximum: 64
    * @return radius
@@ -631,7 +559,49 @@ public class DraftsSaveRequestBlocksInnerStyle {
   }
 
 
-  public DraftsSaveRequestBlocksInnerStyle fontFamily(@javax.annotation.Nullable FontFamilyEnum fontFamily) {
+  public DraftsSaveRequestBlocksInnerStyle spaceAbove(@javax.annotation.Nullable Integer spaceAbove) {
+    this.spaceAbove = spaceAbove;
+    return this;
+  }
+
+  /**
+   * Space above this block in px (-32 to 160); replaces the theme gap between blocks there. Unset &#x3D; the theme gap.
+   * minimum: -32
+   * maximum: 160
+   * @return spaceAbove
+   */
+  @javax.annotation.Nullable
+  public Integer getSpaceAbove() {
+    return spaceAbove;
+  }
+
+  public void setSpaceAbove(@javax.annotation.Nullable Integer spaceAbove) {
+    this.spaceAbove = spaceAbove;
+  }
+
+
+  public DraftsSaveRequestBlocksInnerStyle spaceBelow(@javax.annotation.Nullable Integer spaceBelow) {
+    this.spaceBelow = spaceBelow;
+    return this;
+  }
+
+  /**
+   * Space below this block in px (-32 to 160); replaces the theme gap between blocks there. Unset &#x3D; the theme gap.
+   * minimum: -32
+   * maximum: 160
+   * @return spaceBelow
+   */
+  @javax.annotation.Nullable
+  public Integer getSpaceBelow() {
+    return spaceBelow;
+  }
+
+  public void setSpaceBelow(@javax.annotation.Nullable Integer spaceBelow) {
+    this.spaceBelow = spaceBelow;
+  }
+
+
+  public DraftsSaveRequestBlocksInnerStyle fontFamily(@javax.annotation.Nullable BlocksCreateRequestStyleFontFamily fontFamily) {
     this.fontFamily = fontFamily;
     return this;
   }
@@ -641,11 +611,11 @@ public class DraftsSaveRequestBlocksInnerStyle {
    * @return fontFamily
    */
   @javax.annotation.Nullable
-  public FontFamilyEnum getFontFamily() {
+  public BlocksCreateRequestStyleFontFamily getFontFamily() {
     return fontFamily;
   }
 
-  public void setFontFamily(@javax.annotation.Nullable FontFamilyEnum fontFamily) {
+  public void setFontFamily(@javax.annotation.Nullable BlocksCreateRequestStyleFontFamily fontFamily) {
     this.fontFamily = fontFamily;
   }
 
@@ -669,6 +639,63 @@ public class DraftsSaveRequestBlocksInnerStyle {
   }
 
 
+  public DraftsSaveRequestBlocksInnerStyle look(@javax.annotation.Nullable BlocksCreateRequestStyleLook look) {
+    this.look = look;
+    return this;
+  }
+
+  /**
+   * Get look
+   * @return look
+   */
+  @javax.annotation.Nullable
+  public BlocksCreateRequestStyleLook getLook() {
+    return look;
+  }
+
+  public void setLook(@javax.annotation.Nullable BlocksCreateRequestStyleLook look) {
+    this.look = look;
+  }
+
+
+  public DraftsSaveRequestBlocksInnerStyle mediaLoad(@javax.annotation.Nullable BlocksCreateRequestStyleMediaLoad mediaLoad) {
+    this.mediaLoad = mediaLoad;
+    return this;
+  }
+
+  /**
+   * Get mediaLoad
+   * @return mediaLoad
+   */
+  @javax.annotation.Nullable
+  public BlocksCreateRequestStyleMediaLoad getMediaLoad() {
+    return mediaLoad;
+  }
+
+  public void setMediaLoad(@javax.annotation.Nullable BlocksCreateRequestStyleMediaLoad mediaLoad) {
+    this.mediaLoad = mediaLoad;
+  }
+
+
+  public DraftsSaveRequestBlocksInnerStyle surface(@javax.annotation.Nullable BlocksUpdateRequestStyleSurface surface) {
+    this.surface = surface;
+    return this;
+  }
+
+  /**
+   * Get surface
+   * @return surface
+   */
+  @javax.annotation.Nullable
+  public BlocksUpdateRequestStyleSurface getSurface() {
+    return surface;
+  }
+
+  public void setSurface(@javax.annotation.Nullable BlocksUpdateRequestStyleSurface surface) {
+    this.surface = surface;
+  }
+
+
   public DraftsSaveRequestBlocksInnerStyle animation(@javax.annotation.Nullable AnimationEnum animation) {
     this.animation = animation;
     return this;
@@ -685,6 +712,111 @@ public class DraftsSaveRequestBlocksInnerStyle {
 
   public void setAnimation(@javax.annotation.Nullable AnimationEnum animation) {
     this.animation = animation;
+  }
+
+
+  public DraftsSaveRequestBlocksInnerStyle animationOptions(@javax.annotation.Nullable BlocksCreateRequestStyleAnimationOptions animationOptions) {
+    this.animationOptions = animationOptions;
+    return this;
+  }
+
+  /**
+   * Get animationOptions
+   * @return animationOptions
+   */
+  @javax.annotation.Nullable
+  public BlocksCreateRequestStyleAnimationOptions getAnimationOptions() {
+    return animationOptions;
+  }
+
+  public void setAnimationOptions(@javax.annotation.Nullable BlocksCreateRequestStyleAnimationOptions animationOptions) {
+    this.animationOptions = animationOptions;
+  }
+
+
+  public DraftsSaveRequestBlocksInnerStyle reveal(@javax.annotation.Nullable RevealEnum reveal) {
+    this.reveal = reveal;
+    return this;
+  }
+
+  /**
+   * How this block enters with the page&#39;s reveal on scroll (theme motion.reveal); none opts it out. Absent &#x3D; the page&#39;s style.
+   * @return reveal
+   */
+  @javax.annotation.Nullable
+  public RevealEnum getReveal() {
+    return reveal;
+  }
+
+  public void setReveal(@javax.annotation.Nullable RevealEnum reveal) {
+    this.reveal = reveal;
+  }
+
+
+  public DraftsSaveRequestBlocksInnerStyle itemStagger(@javax.annotation.Nullable Integer itemStagger) {
+    this.itemStagger = itemStagger;
+    return this;
+  }
+
+  /**
+   * Items of this block (cards, stats, images…) enter one after another, this many ms apart (0 to 400), when the block appears. Off for reduced motion. Absent/0 &#x3D; together.
+   * minimum: 0
+   * maximum: 400
+   * @return itemStagger
+   */
+  @javax.annotation.Nullable
+  public Integer getItemStagger() {
+    return itemStagger;
+  }
+
+  public void setItemStagger(@javax.annotation.Nullable Integer itemStagger) {
+    this.itemStagger = itemStagger;
+  }
+
+
+  public DraftsSaveRequestBlocksInnerStyle effects(@javax.annotation.Nullable BlocksCreateRequestStyleEffects effects) {
+    this.effects = effects;
+    return this;
+  }
+
+  /**
+   * Get effects
+   * @return effects
+   */
+  @javax.annotation.Nullable
+  public BlocksCreateRequestStyleEffects getEffects() {
+    return effects;
+  }
+
+  public void setEffects(@javax.annotation.Nullable BlocksCreateRequestStyleEffects effects) {
+    this.effects = effects;
+  }
+
+
+  public DraftsSaveRequestBlocksInnerStyle itemEffects(@javax.annotation.Nullable List<BlocksCreateRequestStyleItemEffectsInner> itemEffects) {
+    this.itemEffects = itemEffects;
+    return this;
+  }
+
+  public DraftsSaveRequestBlocksInnerStyle addItemEffectsItem(BlocksCreateRequestStyleItemEffectsInner itemEffectsItem) {
+    if (this.itemEffects == null) {
+      this.itemEffects = new ArrayList<>();
+    }
+    this.itemEffects.add(itemEffectsItem);
+    return this;
+  }
+
+  /**
+   * Effects on one item only (the Nth link, card, image…): [{ item: 2, effects: [{ kind: \&quot;glow\&quot; }] }]. Wins over the item effects above.
+   * @return itemEffects
+   */
+  @javax.annotation.Nullable
+  public List<BlocksCreateRequestStyleItemEffectsInner> getItemEffects() {
+    return itemEffects;
+  }
+
+  public void setItemEffects(@javax.annotation.Nullable List<BlocksCreateRequestStyleItemEffectsInner> itemEffects) {
+    this.itemEffects = itemEffects;
   }
 
 
@@ -723,6 +855,44 @@ public class DraftsSaveRequestBlocksInnerStyle {
 
   public void setResponsive(@javax.annotation.Nullable BlocksCreateRequestStyleResponsive responsive) {
     this.responsive = responsive;
+  }
+
+
+  public DraftsSaveRequestBlocksInnerStyle responsiveStyle(@javax.annotation.Nullable BlocksCreateRequestStyleResponsiveStyle responsiveStyle) {
+    this.responsiveStyle = responsiveStyle;
+    return this;
+  }
+
+  /**
+   * Get responsiveStyle
+   * @return responsiveStyle
+   */
+  @javax.annotation.Nullable
+  public BlocksCreateRequestStyleResponsiveStyle getResponsiveStyle() {
+    return responsiveStyle;
+  }
+
+  public void setResponsiveStyle(@javax.annotation.Nullable BlocksCreateRequestStyleResponsiveStyle responsiveStyle) {
+    this.responsiveStyle = responsiveStyle;
+  }
+
+
+  public DraftsSaveRequestBlocksInnerStyle order(@javax.annotation.Nullable BlocksCreateRequestStyleOrder order) {
+    this.order = order;
+    return this;
+  }
+
+  /**
+   * Get order
+   * @return order
+   */
+  @javax.annotation.Nullable
+  public BlocksCreateRequestStyleOrder getOrder() {
+    return order;
+  }
+
+  public void setOrder(@javax.annotation.Nullable BlocksCreateRequestStyleOrder order) {
+    this.order = order;
   }
 
   /**
@@ -787,17 +957,40 @@ public class DraftsSaveRequestBlocksInnerStyle {
         Objects.equals(this.borderColor, draftsSaveRequestBlocksInnerStyle.borderColor) &&
         Objects.equals(this.radius, draftsSaveRequestBlocksInnerStyle.radius) &&
         Objects.equals(this.padding, draftsSaveRequestBlocksInnerStyle.padding) &&
+        Objects.equals(this.spaceAbove, draftsSaveRequestBlocksInnerStyle.spaceAbove) &&
+        Objects.equals(this.spaceBelow, draftsSaveRequestBlocksInnerStyle.spaceBelow) &&
         Objects.equals(this.fontFamily, draftsSaveRequestBlocksInnerStyle.fontFamily) &&
         Objects.equals(this.align, draftsSaveRequestBlocksInnerStyle.align) &&
+        Objects.equals(this.look, draftsSaveRequestBlocksInnerStyle.look) &&
+        Objects.equals(this.mediaLoad, draftsSaveRequestBlocksInnerStyle.mediaLoad) &&
+        Objects.equals(this.surface, draftsSaveRequestBlocksInnerStyle.surface) &&
         Objects.equals(this.animation, draftsSaveRequestBlocksInnerStyle.animation) &&
+        Objects.equals(this.animationOptions, draftsSaveRequestBlocksInnerStyle.animationOptions) &&
+        Objects.equals(this.reveal, draftsSaveRequestBlocksInnerStyle.reveal) &&
+        Objects.equals(this.itemStagger, draftsSaveRequestBlocksInnerStyle.itemStagger) &&
+        Objects.equals(this.effects, draftsSaveRequestBlocksInnerStyle.effects) &&
+        Objects.equals(this.itemEffects, draftsSaveRequestBlocksInnerStyle.itemEffects) &&
         Objects.equals(this.device, draftsSaveRequestBlocksInnerStyle.device) &&
-        Objects.equals(this.responsive, draftsSaveRequestBlocksInnerStyle.responsive)&&
+        Objects.equals(this.responsive, draftsSaveRequestBlocksInnerStyle.responsive) &&
+        Objects.equals(this.responsiveStyle, draftsSaveRequestBlocksInnerStyle.responsiveStyle) &&
+        Objects.equals(this.order, draftsSaveRequestBlocksInnerStyle.order)&&
         Objects.equals(this.additionalProperties, draftsSaveRequestBlocksInnerStyle.additionalProperties);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(textColor, backgroundColor, buttonColor, accentColor, borderColor, radius, padding, fontFamily, align, animation, device, responsive, additionalProperties);
+    return Objects.hash(textColor, backgroundColor, buttonColor, accentColor, borderColor, radius, padding, spaceAbove, spaceBelow, fontFamily, align, look, mediaLoad, surface, animation, animationOptions, reveal, itemStagger, effects, itemEffects, device, responsive, responsiveStyle, order, additionalProperties);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -811,11 +1004,23 @@ public class DraftsSaveRequestBlocksInnerStyle {
     sb.append("    borderColor: ").append(toIndentedString(borderColor)).append("\n");
     sb.append("    radius: ").append(toIndentedString(radius)).append("\n");
     sb.append("    padding: ").append(toIndentedString(padding)).append("\n");
+    sb.append("    spaceAbove: ").append(toIndentedString(spaceAbove)).append("\n");
+    sb.append("    spaceBelow: ").append(toIndentedString(spaceBelow)).append("\n");
     sb.append("    fontFamily: ").append(toIndentedString(fontFamily)).append("\n");
     sb.append("    align: ").append(toIndentedString(align)).append("\n");
+    sb.append("    look: ").append(toIndentedString(look)).append("\n");
+    sb.append("    mediaLoad: ").append(toIndentedString(mediaLoad)).append("\n");
+    sb.append("    surface: ").append(toIndentedString(surface)).append("\n");
     sb.append("    animation: ").append(toIndentedString(animation)).append("\n");
+    sb.append("    animationOptions: ").append(toIndentedString(animationOptions)).append("\n");
+    sb.append("    reveal: ").append(toIndentedString(reveal)).append("\n");
+    sb.append("    itemStagger: ").append(toIndentedString(itemStagger)).append("\n");
+    sb.append("    effects: ").append(toIndentedString(effects)).append("\n");
+    sb.append("    itemEffects: ").append(toIndentedString(itemEffects)).append("\n");
     sb.append("    device: ").append(toIndentedString(device)).append("\n");
     sb.append("    responsive: ").append(toIndentedString(responsive)).append("\n");
+    sb.append("    responsiveStyle: ").append(toIndentedString(responsiveStyle)).append("\n");
+    sb.append("    order: ").append(toIndentedString(order)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -838,7 +1043,7 @@ public class DraftsSaveRequestBlocksInnerStyle {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("textColor", "backgroundColor", "buttonColor", "accentColor", "borderColor", "radius", "padding", "fontFamily", "align", "animation", "device", "responsive"));
+    openapiFields = new HashSet<String>(Arrays.asList("textColor", "backgroundColor", "buttonColor", "accentColor", "borderColor", "radius", "padding", "spaceAbove", "spaceBelow", "fontFamily", "align", "look", "mediaLoad", "surface", "animation", "animationOptions", "reveal", "itemStagger", "effects", "itemEffects", "device", "responsive", "responsiveStyle", "order"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -872,12 +1077,9 @@ public class DraftsSaveRequestBlocksInnerStyle {
       if ((jsonObj.get("borderColor") != null && !jsonObj.get("borderColor").isJsonNull()) && !jsonObj.get("borderColor").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `borderColor` to be a primitive type in the JSON string but got `%s`", jsonObj.get("borderColor").toString()));
       }
-      if ((jsonObj.get("fontFamily") != null && !jsonObj.get("fontFamily").isJsonNull()) && !jsonObj.get("fontFamily").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `fontFamily` to be a primitive type in the JSON string but got `%s`", jsonObj.get("fontFamily").toString()));
-      }
       // validate the optional field `fontFamily`
       if (jsonObj.get("fontFamily") != null && !jsonObj.get("fontFamily").isJsonNull()) {
-        FontFamilyEnum.validateJsonElement(jsonObj.get("fontFamily"));
+        BlocksCreateRequestStyleFontFamily.validateJsonElement(jsonObj.get("fontFamily"));
       }
       if ((jsonObj.get("align") != null && !jsonObj.get("align").isJsonNull()) && !jsonObj.get("align").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `align` to be a primitive type in the JSON string but got `%s`", jsonObj.get("align").toString()));
@@ -886,12 +1088,53 @@ public class DraftsSaveRequestBlocksInnerStyle {
       if (jsonObj.get("align") != null && !jsonObj.get("align").isJsonNull()) {
         AlignEnum.validateJsonElement(jsonObj.get("align"));
       }
+      // validate the optional field `look`
+      if (jsonObj.get("look") != null && !jsonObj.get("look").isJsonNull()) {
+        BlocksCreateRequestStyleLook.validateJsonElement(jsonObj.get("look"));
+      }
+      // validate the optional field `mediaLoad`
+      if (jsonObj.get("mediaLoad") != null && !jsonObj.get("mediaLoad").isJsonNull()) {
+        BlocksCreateRequestStyleMediaLoad.validateJsonElement(jsonObj.get("mediaLoad"));
+      }
+      // validate the optional field `surface`
+      if (jsonObj.get("surface") != null && !jsonObj.get("surface").isJsonNull()) {
+        BlocksUpdateRequestStyleSurface.validateJsonElement(jsonObj.get("surface"));
+      }
       if ((jsonObj.get("animation") != null && !jsonObj.get("animation").isJsonNull()) && !jsonObj.get("animation").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `animation` to be a primitive type in the JSON string but got `%s`", jsonObj.get("animation").toString()));
       }
       // validate the optional field `animation`
       if (jsonObj.get("animation") != null && !jsonObj.get("animation").isJsonNull()) {
         AnimationEnum.validateJsonElement(jsonObj.get("animation"));
+      }
+      // validate the optional field `animationOptions`
+      if (jsonObj.get("animationOptions") != null && !jsonObj.get("animationOptions").isJsonNull()) {
+        BlocksCreateRequestStyleAnimationOptions.validateJsonElement(jsonObj.get("animationOptions"));
+      }
+      if ((jsonObj.get("reveal") != null && !jsonObj.get("reveal").isJsonNull()) && !jsonObj.get("reveal").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `reveal` to be a primitive type in the JSON string but got `%s`", jsonObj.get("reveal").toString()));
+      }
+      // validate the optional field `reveal`
+      if (jsonObj.get("reveal") != null && !jsonObj.get("reveal").isJsonNull()) {
+        RevealEnum.validateJsonElement(jsonObj.get("reveal"));
+      }
+      // validate the optional field `effects`
+      if (jsonObj.get("effects") != null && !jsonObj.get("effects").isJsonNull()) {
+        BlocksCreateRequestStyleEffects.validateJsonElement(jsonObj.get("effects"));
+      }
+      if (jsonObj.get("itemEffects") != null && !jsonObj.get("itemEffects").isJsonNull()) {
+        JsonArray jsonArrayitemEffects = jsonObj.getAsJsonArray("itemEffects");
+        if (jsonArrayitemEffects != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("itemEffects").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `itemEffects` to be an array in the JSON string but got `%s`", jsonObj.get("itemEffects").toString()));
+          }
+
+          // validate the optional field `itemEffects` (array)
+          for (int i = 0; i < jsonArrayitemEffects.size(); i++) {
+            BlocksCreateRequestStyleItemEffectsInner.validateJsonElement(jsonArrayitemEffects.get(i));
+          };
+        }
       }
       if ((jsonObj.get("device") != null && !jsonObj.get("device").isJsonNull()) && !jsonObj.get("device").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `device` to be a primitive type in the JSON string but got `%s`", jsonObj.get("device").toString()));
@@ -903,6 +1146,14 @@ public class DraftsSaveRequestBlocksInnerStyle {
       // validate the optional field `responsive`
       if (jsonObj.get("responsive") != null && !jsonObj.get("responsive").isJsonNull()) {
         BlocksCreateRequestStyleResponsive.validateJsonElement(jsonObj.get("responsive"));
+      }
+      // validate the optional field `responsiveStyle`
+      if (jsonObj.get("responsiveStyle") != null && !jsonObj.get("responsiveStyle").isJsonNull()) {
+        BlocksCreateRequestStyleResponsiveStyle.validateJsonElement(jsonObj.get("responsiveStyle"));
+      }
+      // validate the optional field `order`
+      if (jsonObj.get("order") != null && !jsonObj.get("order").isJsonNull()) {
+        BlocksCreateRequestStyleOrder.validateJsonElement(jsonObj.get("order"));
       }
   }
 

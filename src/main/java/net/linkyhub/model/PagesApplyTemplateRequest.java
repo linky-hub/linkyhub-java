@@ -57,6 +57,63 @@ public class PagesApplyTemplateRequest {
   @javax.annotation.Nonnull
   private String templateId;
 
+  /**
+   * Gets or Sets mode
+   */
+  @JsonAdapter(ModeEnum.Adapter.class)
+  public enum ModeEnum {
+    FULL("full"),
+    
+    THEME_ONLY("themeOnly");
+
+    private String value;
+
+    ModeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static ModeEnum fromValue(String value) {
+      for (ModeEnum b : ModeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<ModeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ModeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public ModeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return ModeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      ModeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_MODE = "mode";
+  @SerializedName(SERIALIZED_NAME_MODE)
+  @javax.annotation.Nullable
+  private ModeEnum mode;
+
   public PagesApplyTemplateRequest() {
   }
 
@@ -76,6 +133,25 @@ public class PagesApplyTemplateRequest {
 
   public void setTemplateId(@javax.annotation.Nonnull String templateId) {
     this.templateId = templateId;
+  }
+
+
+  public PagesApplyTemplateRequest mode(@javax.annotation.Nullable ModeEnum mode) {
+    this.mode = mode;
+    return this;
+  }
+
+  /**
+   * Get mode
+   * @return mode
+   */
+  @javax.annotation.Nullable
+  public ModeEnum getMode() {
+    return mode;
+  }
+
+  public void setMode(@javax.annotation.Nullable ModeEnum mode) {
+    this.mode = mode;
   }
 
   /**
@@ -133,13 +209,14 @@ public class PagesApplyTemplateRequest {
       return false;
     }
     PagesApplyTemplateRequest pagesApplyTemplateRequest = (PagesApplyTemplateRequest) o;
-    return Objects.equals(this.templateId, pagesApplyTemplateRequest.templateId)&&
+    return Objects.equals(this.templateId, pagesApplyTemplateRequest.templateId) &&
+        Objects.equals(this.mode, pagesApplyTemplateRequest.mode)&&
         Objects.equals(this.additionalProperties, pagesApplyTemplateRequest.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(templateId, additionalProperties);
+    return Objects.hash(templateId, mode, additionalProperties);
   }
 
   @Override
@@ -147,6 +224,7 @@ public class PagesApplyTemplateRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class PagesApplyTemplateRequest {\n");
     sb.append("    templateId: ").append(toIndentedString(templateId)).append("\n");
+    sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -169,7 +247,7 @@ public class PagesApplyTemplateRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("templateId"));
+    openapiFields = new HashSet<String>(Arrays.asList("templateId", "mode"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("templateId"));
@@ -197,6 +275,13 @@ public class PagesApplyTemplateRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if (!jsonObj.get("templateId").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `templateId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("templateId").toString()));
+      }
+      if ((jsonObj.get("mode") != null && !jsonObj.get("mode").isJsonNull()) && !jsonObj.get("mode").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `mode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mode").toString()));
+      }
+      // validate the optional field `mode`
+      if (jsonObj.get("mode") != null && !jsonObj.get("mode").isJsonNull()) {
+        ModeEnum.validateJsonElement(jsonObj.get("mode"));
       }
   }
 

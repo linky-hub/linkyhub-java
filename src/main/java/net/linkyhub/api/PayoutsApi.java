@@ -253,7 +253,7 @@ public class PayoutsApi {
         }
 
 
-        String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
+        String[] localVarAuthNames = new String[] { "personalKey" };
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -383,7 +383,7 @@ public class PayoutsApi {
         }
 
 
-        String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
+        String[] localVarAuthNames = new String[] { "personalKey" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -643,7 +643,7 @@ public class PayoutsApi {
         }
 
 
-        String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
+        String[] localVarAuthNames = new String[] { "personalKey" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -773,7 +773,7 @@ public class PayoutsApi {
         }
 
 
-        String[] localVarAuthNames = new String[] { "personalKey", "atlas" };
+        String[] localVarAuthNames = new String[] { "personalKey" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 

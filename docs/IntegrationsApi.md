@@ -59,7 +59,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **provider** | **String**|  | [enum: MAILCHIMP, CONVERTKIT, BEEHIIV, WEBHOOK] |
+| **provider** | **String**|  | [enum: MAILCHIMP, CONVERTKIT, BEEHIIV, WEBHOOK, KLAVIYO, MAILERLITE, FLODESK] |
 | **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
@@ -198,7 +198,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **provider** | **String**|  | [enum: MAILCHIMP, CONVERTKIT, BEEHIIV, WEBHOOK] |
+| **provider** | **String**|  | [enum: MAILCHIMP, CONVERTKIT, BEEHIIV, WEBHOOK, KLAVIYO, MAILERLITE, FLODESK] |
 | **integrationsSetRequest** | [**IntegrationsSetRequest**](IntegrationsSetRequest.md)|  | |
 | **idempotencyKey** | **String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 

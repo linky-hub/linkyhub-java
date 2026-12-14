@@ -79,6 +79,9 @@ public class QrApi {
      * @param size  (optional)
      * @param logo  (optional)
      * @param margin  (optional)
+     * @param track  (optional)
+     * @param utmMedium  (optional)
+     * @param shortLinkId  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -90,7 +93,7 @@ public class QrApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call qrGetCall(@javax.annotation.Nullable String foreground, @javax.annotation.Nullable String background, @javax.annotation.Nullable Integer size, @javax.annotation.Nullable Boolean logo, @javax.annotation.Nullable Integer margin, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call qrGetCall(@javax.annotation.Nullable String foreground, @javax.annotation.Nullable String background, @javax.annotation.Nullable Integer size, @javax.annotation.Nullable Boolean logo, @javax.annotation.Nullable Integer margin, @javax.annotation.Nullable Boolean track, @javax.annotation.Nullable String utmMedium, @javax.annotation.Nullable String shortLinkId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -135,6 +138,18 @@ public class QrApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("margin", margin));
         }
 
+        if (track != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("track", track));
+        }
+
+        if (utmMedium != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("utmMedium", utmMedium));
+        }
+
+        if (shortLinkId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("shortLinkId", shortLinkId));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -155,8 +170,8 @@ public class QrApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call qrGetValidateBeforeCall(@javax.annotation.Nullable String foreground, @javax.annotation.Nullable String background, @javax.annotation.Nullable Integer size, @javax.annotation.Nullable Boolean logo, @javax.annotation.Nullable Integer margin, final ApiCallback _callback) throws ApiException {
-        return qrGetCall(foreground, background, size, logo, margin, _callback);
+    private okhttp3.Call qrGetValidateBeforeCall(@javax.annotation.Nullable String foreground, @javax.annotation.Nullable String background, @javax.annotation.Nullable Integer size, @javax.annotation.Nullable Boolean logo, @javax.annotation.Nullable Integer margin, @javax.annotation.Nullable Boolean track, @javax.annotation.Nullable String utmMedium, @javax.annotation.Nullable String shortLinkId, final ApiCallback _callback) throws ApiException {
+        return qrGetCall(foreground, background, size, logo, margin, track, utmMedium, shortLinkId, _callback);
 
     }
 
@@ -168,6 +183,9 @@ public class QrApi {
      * @param size  (optional)
      * @param logo  (optional)
      * @param margin  (optional)
+     * @param track  (optional)
+     * @param utmMedium  (optional)
+     * @param shortLinkId  (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -178,8 +196,8 @@ public class QrApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object qrGet(@javax.annotation.Nullable String foreground, @javax.annotation.Nullable String background, @javax.annotation.Nullable Integer size, @javax.annotation.Nullable Boolean logo, @javax.annotation.Nullable Integer margin) throws ApiException {
-        ApiResponse<Object> localVarResp = qrGetWithHttpInfo(foreground, background, size, logo, margin);
+    public Object qrGet(@javax.annotation.Nullable String foreground, @javax.annotation.Nullable String background, @javax.annotation.Nullable Integer size, @javax.annotation.Nullable Boolean logo, @javax.annotation.Nullable Integer margin, @javax.annotation.Nullable Boolean track, @javax.annotation.Nullable String utmMedium, @javax.annotation.Nullable String shortLinkId) throws ApiException {
+        ApiResponse<Object> localVarResp = qrGetWithHttpInfo(foreground, background, size, logo, margin, track, utmMedium, shortLinkId);
         return localVarResp.getData();
     }
 
@@ -191,6 +209,9 @@ public class QrApi {
      * @param size  (optional)
      * @param logo  (optional)
      * @param margin  (optional)
+     * @param track  (optional)
+     * @param utmMedium  (optional)
+     * @param shortLinkId  (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -201,8 +222,8 @@ public class QrApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> qrGetWithHttpInfo(@javax.annotation.Nullable String foreground, @javax.annotation.Nullable String background, @javax.annotation.Nullable Integer size, @javax.annotation.Nullable Boolean logo, @javax.annotation.Nullable Integer margin) throws ApiException {
-        okhttp3.Call localVarCall = qrGetValidateBeforeCall(foreground, background, size, logo, margin, null);
+    public ApiResponse<Object> qrGetWithHttpInfo(@javax.annotation.Nullable String foreground, @javax.annotation.Nullable String background, @javax.annotation.Nullable Integer size, @javax.annotation.Nullable Boolean logo, @javax.annotation.Nullable Integer margin, @javax.annotation.Nullable Boolean track, @javax.annotation.Nullable String utmMedium, @javax.annotation.Nullable String shortLinkId) throws ApiException {
+        okhttp3.Call localVarCall = qrGetValidateBeforeCall(foreground, background, size, logo, margin, track, utmMedium, shortLinkId, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -215,6 +236,9 @@ public class QrApi {
      * @param size  (optional)
      * @param logo  (optional)
      * @param margin  (optional)
+     * @param track  (optional)
+     * @param utmMedium  (optional)
+     * @param shortLinkId  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -226,9 +250,9 @@ public class QrApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call qrGetAsync(@javax.annotation.Nullable String foreground, @javax.annotation.Nullable String background, @javax.annotation.Nullable Integer size, @javax.annotation.Nullable Boolean logo, @javax.annotation.Nullable Integer margin, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call qrGetAsync(@javax.annotation.Nullable String foreground, @javax.annotation.Nullable String background, @javax.annotation.Nullable Integer size, @javax.annotation.Nullable Boolean logo, @javax.annotation.Nullable Integer margin, @javax.annotation.Nullable Boolean track, @javax.annotation.Nullable String utmMedium, @javax.annotation.Nullable String shortLinkId, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = qrGetValidateBeforeCall(foreground, background, size, logo, margin, _callback);
+        okhttp3.Call localVarCall = qrGetValidateBeforeCall(foreground, background, size, logo, margin, track, utmMedium, shortLinkId, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

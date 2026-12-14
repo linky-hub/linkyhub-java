@@ -22,6 +22,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -57,6 +59,11 @@ public class PixelsSetRequest {
   @javax.annotation.Nonnull
   private String pixelId;
 
+  public static final String SERIALIZED_NAME_EXTRA = "extra";
+  @SerializedName(SERIALIZED_NAME_EXTRA)
+  @javax.annotation.Nullable
+  private Map<String, String> extra = new HashMap<>();
+
   public PixelsSetRequest() {
   }
 
@@ -76,6 +83,33 @@ public class PixelsSetRequest {
 
   public void setPixelId(@javax.annotation.Nonnull String pixelId) {
     this.pixelId = pixelId;
+  }
+
+
+  public PixelsSetRequest extra(@javax.annotation.Nullable Map<String, String> extra) {
+    this.extra = extra;
+    return this;
+  }
+
+  public PixelsSetRequest putExtraItem(String key, String extraItem) {
+    if (this.extra == null) {
+      this.extra = new HashMap<>();
+    }
+    this.extra.put(key, extraItem);
+    return this;
+  }
+
+  /**
+   * Provider fields (see pixels.list &#x60;fields&#x60;) and &#x60;category&#x60;: analytics | marketing.
+   * @return extra
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getExtra() {
+    return extra;
+  }
+
+  public void setExtra(@javax.annotation.Nullable Map<String, String> extra) {
+    this.extra = extra;
   }
 
   /**
@@ -133,13 +167,14 @@ public class PixelsSetRequest {
       return false;
     }
     PixelsSetRequest pixelsSetRequest = (PixelsSetRequest) o;
-    return Objects.equals(this.pixelId, pixelsSetRequest.pixelId)&&
+    return Objects.equals(this.pixelId, pixelsSetRequest.pixelId) &&
+        Objects.equals(this.extra, pixelsSetRequest.extra)&&
         Objects.equals(this.additionalProperties, pixelsSetRequest.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(pixelId, additionalProperties);
+    return Objects.hash(pixelId, extra, additionalProperties);
   }
 
   @Override
@@ -147,6 +182,7 @@ public class PixelsSetRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class PixelsSetRequest {\n");
     sb.append("    pixelId: ").append(toIndentedString(pixelId)).append("\n");
+    sb.append("    extra: ").append(toIndentedString(extra)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -169,7 +205,7 @@ public class PixelsSetRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("pixelId"));
+    openapiFields = new HashSet<String>(Arrays.asList("pixelId", "extra"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("pixelId"));

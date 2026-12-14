@@ -88,6 +88,63 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsButtons {
   private Integer paddingX;
 
   /**
+   * Link blocks use this padding
+   */
+  @JsonAdapter(LinkPaddingEnum.Adapter.class)
+  public enum LinkPaddingEnum {
+    PRESET("preset"),
+    
+    THEME("theme");
+
+    private String value;
+
+    LinkPaddingEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static LinkPaddingEnum fromValue(String value) {
+      for (LinkPaddingEnum b : LinkPaddingEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<LinkPaddingEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final LinkPaddingEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public LinkPaddingEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return LinkPaddingEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      LinkPaddingEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_LINK_PADDING = "linkPadding";
+  @SerializedName(SERIALIZED_NAME_LINK_PADDING)
+  @javax.annotation.Nullable
+  private LinkPaddingEnum linkPadding;
+
+  /**
    * Shadow
    */
   @JsonAdapter(ShadowEnum.Adapter.class)
@@ -292,6 +349,409 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsButtons {
   @javax.annotation.Nullable
   private String ghostText;
 
+  /**
+   * Primary text auto-contrast (black or white, whichever reads best on the button colour; overrides Primary text)
+   */
+  @JsonAdapter(AutoTextEnum.Adapter.class)
+  public enum AutoTextEnum {
+    ON("on"),
+    
+    OFF("off");
+
+    private String value;
+
+    AutoTextEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static AutoTextEnum fromValue(String value) {
+      for (AutoTextEnum b : AutoTextEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<AutoTextEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final AutoTextEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public AutoTextEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return AutoTextEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      AutoTextEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_AUTO_TEXT = "autoText";
+  @SerializedName(SERIALIZED_NAME_AUTO_TEXT)
+  @javax.annotation.Nullable
+  private AutoTextEnum autoText;
+
+  /**
+   * Hover
+   */
+  @JsonAdapter(HoverEnum.Adapter.class)
+  public enum HoverEnum {
+    BRIGHTEN("brighten"),
+    
+    DARKEN("darken"),
+    
+    LIFT("lift"),
+    
+    SCALE("scale"),
+    
+    NONE("none");
+
+    private String value;
+
+    HoverEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static HoverEnum fromValue(String value) {
+      for (HoverEnum b : HoverEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<HoverEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final HoverEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public HoverEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return HoverEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      HoverEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_HOVER = "hover";
+  @SerializedName(SERIALIZED_NAME_HOVER)
+  @javax.annotation.Nullable
+  private HoverEnum hover;
+
+  public static final String SERIALIZED_NAME_HOVER_AMOUNT = "hoverAmount";
+  @SerializedName(SERIALIZED_NAME_HOVER_AMOUNT)
+  @javax.annotation.Nullable
+  private Integer hoverAmount;
+
+  public static final String SERIALIZED_NAME_HOVER_BG = "hoverBg";
+  @SerializedName(SERIALIZED_NAME_HOVER_BG)
+  @javax.annotation.Nullable
+  private String hoverBg;
+
+  public static final String SERIALIZED_NAME_HOVER_TEXT = "hoverText";
+  @SerializedName(SERIALIZED_NAME_HOVER_TEXT)
+  @javax.annotation.Nullable
+  private String hoverText;
+
+  /**
+   * Link blocks use this hover/press too
+   */
+  @JsonAdapter(LinkHoverEnum.Adapter.class)
+  public enum LinkHoverEnum {
+    OFF("off"),
+    
+    ON("on");
+
+    private String value;
+
+    LinkHoverEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static LinkHoverEnum fromValue(String value) {
+      for (LinkHoverEnum b : LinkHoverEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<LinkHoverEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final LinkHoverEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public LinkHoverEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return LinkHoverEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      LinkHoverEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_LINK_HOVER = "linkHover";
+  @SerializedName(SERIALIZED_NAME_LINK_HOVER)
+  @javax.annotation.Nullable
+  private LinkHoverEnum linkHover;
+
+  /**
+   * Link \&quot;Copied\&quot; feedback
+   */
+  @JsonAdapter(FeedbackStyleEnum.Adapter.class)
+  public enum FeedbackStyleEnum {
+    OVERLAY("overlay"),
+    
+    REPLACE_TEXT("replaceText"),
+    
+    TOAST("toast");
+
+    private String value;
+
+    FeedbackStyleEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static FeedbackStyleEnum fromValue(String value) {
+      for (FeedbackStyleEnum b : FeedbackStyleEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<FeedbackStyleEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final FeedbackStyleEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public FeedbackStyleEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return FeedbackStyleEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      FeedbackStyleEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_FEEDBACK_STYLE = "feedbackStyle";
+  @SerializedName(SERIALIZED_NAME_FEEDBACK_STYLE)
+  @javax.annotation.Nullable
+  private FeedbackStyleEnum feedbackStyle;
+
+  public static final String SERIALIZED_NAME_PRESS_SCALE = "pressScale";
+  @SerializedName(SERIALIZED_NAME_PRESS_SCALE)
+  @javax.annotation.Nullable
+  private Integer pressScale;
+
+  public static final String SERIALIZED_NAME_TRANSITION_MS = "transitionMs";
+  @SerializedName(SERIALIZED_NAME_TRANSITION_MS)
+  @javax.annotation.Nullable
+  private Integer transitionMs;
+
+  /**
+   * Hover/press easing
+   */
+  @JsonAdapter(TransitionEaseEnum.Adapter.class)
+  public enum TransitionEaseEnum {
+    EASE("ease"),
+    
+    EASE_OUT("ease-out"),
+    
+    EASE_IN_OUT("ease-in-out"),
+    
+    LINEAR("linear"),
+    
+    SPRING("spring");
+
+    private String value;
+
+    TransitionEaseEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static TransitionEaseEnum fromValue(String value) {
+      for (TransitionEaseEnum b : TransitionEaseEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<TransitionEaseEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final TransitionEaseEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public TransitionEaseEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return TransitionEaseEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      TransitionEaseEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_TRANSITION_EASE = "transitionEase";
+  @SerializedName(SERIALIZED_NAME_TRANSITION_EASE)
+  @javax.annotation.Nullable
+  private TransitionEaseEnum transitionEase;
+
+  /**
+   * While submitting
+   */
+  @JsonAdapter(LoadingStyleEnum.Adapter.class)
+  public enum LoadingStyleEnum {
+    TEXT("text"),
+    
+    SPINNER("spinner"),
+    
+    SPINNER_TEXT("spinner+text");
+
+    private String value;
+
+    LoadingStyleEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static LoadingStyleEnum fromValue(String value) {
+      for (LoadingStyleEnum b : LoadingStyleEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<LoadingStyleEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final LoadingStyleEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public LoadingStyleEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return LoadingStyleEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      LoadingStyleEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_LOADING_STYLE = "loadingStyle";
+  @SerializedName(SERIALIZED_NAME_LOADING_STYLE)
+  @javax.annotation.Nullable
+  private LoadingStyleEnum loadingStyle;
+
+  public static final String SERIALIZED_NAME_FONT_SIZE = "fontSize";
+  @SerializedName(SERIALIZED_NAME_FONT_SIZE)
+  @javax.annotation.Nullable
+  private Integer fontSize;
+
+  public static final String SERIALIZED_NAME_GAP = "gap";
+  @SerializedName(SERIALIZED_NAME_GAP)
+  @javax.annotation.Nullable
+  private Integer gap;
+
+  public static final String SERIALIZED_NAME_SECONDARY_BORDER_WIDTH = "secondaryBorderWidth";
+  @SerializedName(SERIALIZED_NAME_SECONDARY_BORDER_WIDTH)
+  @javax.annotation.Nullable
+  private Integer secondaryBorderWidth;
+
+  public static final String SERIALIZED_NAME_GHOST_HOVER_TINT = "ghostHoverTint";
+  @SerializedName(SERIALIZED_NAME_GHOST_HOVER_TINT)
+  @javax.annotation.Nullable
+  private Integer ghostHoverTint;
+
   public PagesThemeRequestThemeResponsiveMobileComponentsButtons() {
   }
 
@@ -358,7 +818,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsButtons {
   }
 
   /**
-   * Border width (px)
+   * Border width (px, 0 to 6)
    * minimum: 0
    * maximum: 6
    * @return borderWidth
@@ -379,7 +839,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsButtons {
   }
 
   /**
-   * Radius (px)
+   * Radius (px, 0 to 40)
    * minimum: 0
    * maximum: 40
    * @return radius
@@ -400,7 +860,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsButtons {
   }
 
   /**
-   * Padding (vertical) (px)
+   * Padding (vertical) (px, 0 to 32)
    * minimum: 0
    * maximum: 32
    * @return paddingY
@@ -421,7 +881,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsButtons {
   }
 
   /**
-   * Padding (horizontal) (px)
+   * Padding (horizontal) (px, 0 to 48)
    * minimum: 0
    * maximum: 48
    * @return paddingX
@@ -433,6 +893,25 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsButtons {
 
   public void setPaddingX(@javax.annotation.Nullable Integer paddingX) {
     this.paddingX = paddingX;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsButtons linkPadding(@javax.annotation.Nullable LinkPaddingEnum linkPadding) {
+    this.linkPadding = linkPadding;
+    return this;
+  }
+
+  /**
+   * Link blocks use this padding
+   * @return linkPadding
+   */
+  @javax.annotation.Nullable
+  public LinkPaddingEnum getLinkPadding() {
+    return linkPadding;
+  }
+
+  public void setLinkPadding(@javax.annotation.Nullable LinkPaddingEnum linkPadding) {
+    this.linkPadding = linkPadding;
   }
 
 
@@ -568,6 +1047,305 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsButtons {
     this.ghostText = ghostText;
   }
 
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsButtons autoText(@javax.annotation.Nullable AutoTextEnum autoText) {
+    this.autoText = autoText;
+    return this;
+  }
+
+  /**
+   * Primary text auto-contrast (black or white, whichever reads best on the button colour; overrides Primary text)
+   * @return autoText
+   */
+  @javax.annotation.Nullable
+  public AutoTextEnum getAutoText() {
+    return autoText;
+  }
+
+  public void setAutoText(@javax.annotation.Nullable AutoTextEnum autoText) {
+    this.autoText = autoText;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsButtons hover(@javax.annotation.Nullable HoverEnum hover) {
+    this.hover = hover;
+    return this;
+  }
+
+  /**
+   * Hover
+   * @return hover
+   */
+  @javax.annotation.Nullable
+  public HoverEnum getHover() {
+    return hover;
+  }
+
+  public void setHover(@javax.annotation.Nullable HoverEnum hover) {
+    this.hover = hover;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsButtons hoverAmount(@javax.annotation.Nullable Integer hoverAmount) {
+    this.hoverAmount = hoverAmount;
+    return this;
+  }
+
+  /**
+   * Hover amount (%, 0 to 30)
+   * minimum: 0
+   * maximum: 30
+   * @return hoverAmount
+   */
+  @javax.annotation.Nullable
+  public Integer getHoverAmount() {
+    return hoverAmount;
+  }
+
+  public void setHoverAmount(@javax.annotation.Nullable Integer hoverAmount) {
+    this.hoverAmount = hoverAmount;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsButtons hoverBg(@javax.annotation.Nullable String hoverBg) {
+    this.hoverBg = hoverBg;
+    return this;
+  }
+
+  /**
+   * Primary background on hover
+   * @return hoverBg
+   */
+  @javax.annotation.Nullable
+  public String getHoverBg() {
+    return hoverBg;
+  }
+
+  public void setHoverBg(@javax.annotation.Nullable String hoverBg) {
+    this.hoverBg = hoverBg;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsButtons hoverText(@javax.annotation.Nullable String hoverText) {
+    this.hoverText = hoverText;
+    return this;
+  }
+
+  /**
+   * Primary text on hover
+   * @return hoverText
+   */
+  @javax.annotation.Nullable
+  public String getHoverText() {
+    return hoverText;
+  }
+
+  public void setHoverText(@javax.annotation.Nullable String hoverText) {
+    this.hoverText = hoverText;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsButtons linkHover(@javax.annotation.Nullable LinkHoverEnum linkHover) {
+    this.linkHover = linkHover;
+    return this;
+  }
+
+  /**
+   * Link blocks use this hover/press too
+   * @return linkHover
+   */
+  @javax.annotation.Nullable
+  public LinkHoverEnum getLinkHover() {
+    return linkHover;
+  }
+
+  public void setLinkHover(@javax.annotation.Nullable LinkHoverEnum linkHover) {
+    this.linkHover = linkHover;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsButtons feedbackStyle(@javax.annotation.Nullable FeedbackStyleEnum feedbackStyle) {
+    this.feedbackStyle = feedbackStyle;
+    return this;
+  }
+
+  /**
+   * Link \&quot;Copied\&quot; feedback
+   * @return feedbackStyle
+   */
+  @javax.annotation.Nullable
+  public FeedbackStyleEnum getFeedbackStyle() {
+    return feedbackStyle;
+  }
+
+  public void setFeedbackStyle(@javax.annotation.Nullable FeedbackStyleEnum feedbackStyle) {
+    this.feedbackStyle = feedbackStyle;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsButtons pressScale(@javax.annotation.Nullable Integer pressScale) {
+    this.pressScale = pressScale;
+    return this;
+  }
+
+  /**
+   * Size while pressed (%, 90 to 100)
+   * minimum: 90
+   * maximum: 100
+   * @return pressScale
+   */
+  @javax.annotation.Nullable
+  public Integer getPressScale() {
+    return pressScale;
+  }
+
+  public void setPressScale(@javax.annotation.Nullable Integer pressScale) {
+    this.pressScale = pressScale;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsButtons transitionMs(@javax.annotation.Nullable Integer transitionMs) {
+    this.transitionMs = transitionMs;
+    return this;
+  }
+
+  /**
+   * Hover/press transition (ms, 0 to 600)
+   * minimum: 0
+   * maximum: 600
+   * @return transitionMs
+   */
+  @javax.annotation.Nullable
+  public Integer getTransitionMs() {
+    return transitionMs;
+  }
+
+  public void setTransitionMs(@javax.annotation.Nullable Integer transitionMs) {
+    this.transitionMs = transitionMs;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsButtons transitionEase(@javax.annotation.Nullable TransitionEaseEnum transitionEase) {
+    this.transitionEase = transitionEase;
+    return this;
+  }
+
+  /**
+   * Hover/press easing
+   * @return transitionEase
+   */
+  @javax.annotation.Nullable
+  public TransitionEaseEnum getTransitionEase() {
+    return transitionEase;
+  }
+
+  public void setTransitionEase(@javax.annotation.Nullable TransitionEaseEnum transitionEase) {
+    this.transitionEase = transitionEase;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsButtons loadingStyle(@javax.annotation.Nullable LoadingStyleEnum loadingStyle) {
+    this.loadingStyle = loadingStyle;
+    return this;
+  }
+
+  /**
+   * While submitting
+   * @return loadingStyle
+   */
+  @javax.annotation.Nullable
+  public LoadingStyleEnum getLoadingStyle() {
+    return loadingStyle;
+  }
+
+  public void setLoadingStyle(@javax.annotation.Nullable LoadingStyleEnum loadingStyle) {
+    this.loadingStyle = loadingStyle;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsButtons fontSize(@javax.annotation.Nullable Integer fontSize) {
+    this.fontSize = fontSize;
+    return this;
+  }
+
+  /**
+   * Text size (px, 11 to 22)
+   * minimum: 11
+   * maximum: 22
+   * @return fontSize
+   */
+  @javax.annotation.Nullable
+  public Integer getFontSize() {
+    return fontSize;
+  }
+
+  public void setFontSize(@javax.annotation.Nullable Integer fontSize) {
+    this.fontSize = fontSize;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsButtons gap(@javax.annotation.Nullable Integer gap) {
+    this.gap = gap;
+    return this;
+  }
+
+  /**
+   * Gap between icon and text (px, 0 to 24)
+   * minimum: 0
+   * maximum: 24
+   * @return gap
+   */
+  @javax.annotation.Nullable
+  public Integer getGap() {
+    return gap;
+  }
+
+  public void setGap(@javax.annotation.Nullable Integer gap) {
+    this.gap = gap;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsButtons secondaryBorderWidth(@javax.annotation.Nullable Integer secondaryBorderWidth) {
+    this.secondaryBorderWidth = secondaryBorderWidth;
+    return this;
+  }
+
+  /**
+   * Secondary border width (px, 0 to 6)
+   * minimum: 0
+   * maximum: 6
+   * @return secondaryBorderWidth
+   */
+  @javax.annotation.Nullable
+  public Integer getSecondaryBorderWidth() {
+    return secondaryBorderWidth;
+  }
+
+  public void setSecondaryBorderWidth(@javax.annotation.Nullable Integer secondaryBorderWidth) {
+    this.secondaryBorderWidth = secondaryBorderWidth;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsButtons ghostHoverTint(@javax.annotation.Nullable Integer ghostHoverTint) {
+    this.ghostHoverTint = ghostHoverTint;
+    return this;
+  }
+
+  /**
+   * Ghost hover tint (%, 0 to 30)
+   * minimum: 0
+   * maximum: 30
+   * @return ghostHoverTint
+   */
+  @javax.annotation.Nullable
+  public Integer getGhostHoverTint() {
+    return ghostHoverTint;
+  }
+
+  public void setGhostHoverTint(@javax.annotation.Nullable Integer ghostHoverTint) {
+    this.ghostHoverTint = ghostHoverTint;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -630,19 +1408,35 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsButtons {
         Objects.equals(this.radius, pagesThemeRequestThemeResponsiveMobileComponentsButtons.radius) &&
         Objects.equals(this.paddingY, pagesThemeRequestThemeResponsiveMobileComponentsButtons.paddingY) &&
         Objects.equals(this.paddingX, pagesThemeRequestThemeResponsiveMobileComponentsButtons.paddingX) &&
+        Objects.equals(this.linkPadding, pagesThemeRequestThemeResponsiveMobileComponentsButtons.linkPadding) &&
         Objects.equals(this.shadow, pagesThemeRequestThemeResponsiveMobileComponentsButtons.shadow) &&
         Objects.equals(this.weight, pagesThemeRequestThemeResponsiveMobileComponentsButtons.weight) &&
         Objects.equals(this.textCase, pagesThemeRequestThemeResponsiveMobileComponentsButtons.textCase) &&
         Objects.equals(this.secondaryBg, pagesThemeRequestThemeResponsiveMobileComponentsButtons.secondaryBg) &&
         Objects.equals(this.secondaryText, pagesThemeRequestThemeResponsiveMobileComponentsButtons.secondaryText) &&
         Objects.equals(this.secondaryBorder, pagesThemeRequestThemeResponsiveMobileComponentsButtons.secondaryBorder) &&
-        Objects.equals(this.ghostText, pagesThemeRequestThemeResponsiveMobileComponentsButtons.ghostText)&&
+        Objects.equals(this.ghostText, pagesThemeRequestThemeResponsiveMobileComponentsButtons.ghostText) &&
+        Objects.equals(this.autoText, pagesThemeRequestThemeResponsiveMobileComponentsButtons.autoText) &&
+        Objects.equals(this.hover, pagesThemeRequestThemeResponsiveMobileComponentsButtons.hover) &&
+        Objects.equals(this.hoverAmount, pagesThemeRequestThemeResponsiveMobileComponentsButtons.hoverAmount) &&
+        Objects.equals(this.hoverBg, pagesThemeRequestThemeResponsiveMobileComponentsButtons.hoverBg) &&
+        Objects.equals(this.hoverText, pagesThemeRequestThemeResponsiveMobileComponentsButtons.hoverText) &&
+        Objects.equals(this.linkHover, pagesThemeRequestThemeResponsiveMobileComponentsButtons.linkHover) &&
+        Objects.equals(this.feedbackStyle, pagesThemeRequestThemeResponsiveMobileComponentsButtons.feedbackStyle) &&
+        Objects.equals(this.pressScale, pagesThemeRequestThemeResponsiveMobileComponentsButtons.pressScale) &&
+        Objects.equals(this.transitionMs, pagesThemeRequestThemeResponsiveMobileComponentsButtons.transitionMs) &&
+        Objects.equals(this.transitionEase, pagesThemeRequestThemeResponsiveMobileComponentsButtons.transitionEase) &&
+        Objects.equals(this.loadingStyle, pagesThemeRequestThemeResponsiveMobileComponentsButtons.loadingStyle) &&
+        Objects.equals(this.fontSize, pagesThemeRequestThemeResponsiveMobileComponentsButtons.fontSize) &&
+        Objects.equals(this.gap, pagesThemeRequestThemeResponsiveMobileComponentsButtons.gap) &&
+        Objects.equals(this.secondaryBorderWidth, pagesThemeRequestThemeResponsiveMobileComponentsButtons.secondaryBorderWidth) &&
+        Objects.equals(this.ghostHoverTint, pagesThemeRequestThemeResponsiveMobileComponentsButtons.ghostHoverTint)&&
         Objects.equals(this.additionalProperties, pagesThemeRequestThemeResponsiveMobileComponentsButtons.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(primaryBg, primaryText, primaryBorder, borderWidth, radius, paddingY, paddingX, shadow, weight, textCase, secondaryBg, secondaryText, secondaryBorder, ghostText, additionalProperties);
+    return Objects.hash(primaryBg, primaryText, primaryBorder, borderWidth, radius, paddingY, paddingX, linkPadding, shadow, weight, textCase, secondaryBg, secondaryText, secondaryBorder, ghostText, autoText, hover, hoverAmount, hoverBg, hoverText, linkHover, feedbackStyle, pressScale, transitionMs, transitionEase, loadingStyle, fontSize, gap, secondaryBorderWidth, ghostHoverTint, additionalProperties);
   }
 
   @Override
@@ -656,6 +1450,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsButtons {
     sb.append("    radius: ").append(toIndentedString(radius)).append("\n");
     sb.append("    paddingY: ").append(toIndentedString(paddingY)).append("\n");
     sb.append("    paddingX: ").append(toIndentedString(paddingX)).append("\n");
+    sb.append("    linkPadding: ").append(toIndentedString(linkPadding)).append("\n");
     sb.append("    shadow: ").append(toIndentedString(shadow)).append("\n");
     sb.append("    weight: ").append(toIndentedString(weight)).append("\n");
     sb.append("    textCase: ").append(toIndentedString(textCase)).append("\n");
@@ -663,6 +1458,21 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsButtons {
     sb.append("    secondaryText: ").append(toIndentedString(secondaryText)).append("\n");
     sb.append("    secondaryBorder: ").append(toIndentedString(secondaryBorder)).append("\n");
     sb.append("    ghostText: ").append(toIndentedString(ghostText)).append("\n");
+    sb.append("    autoText: ").append(toIndentedString(autoText)).append("\n");
+    sb.append("    hover: ").append(toIndentedString(hover)).append("\n");
+    sb.append("    hoverAmount: ").append(toIndentedString(hoverAmount)).append("\n");
+    sb.append("    hoverBg: ").append(toIndentedString(hoverBg)).append("\n");
+    sb.append("    hoverText: ").append(toIndentedString(hoverText)).append("\n");
+    sb.append("    linkHover: ").append(toIndentedString(linkHover)).append("\n");
+    sb.append("    feedbackStyle: ").append(toIndentedString(feedbackStyle)).append("\n");
+    sb.append("    pressScale: ").append(toIndentedString(pressScale)).append("\n");
+    sb.append("    transitionMs: ").append(toIndentedString(transitionMs)).append("\n");
+    sb.append("    transitionEase: ").append(toIndentedString(transitionEase)).append("\n");
+    sb.append("    loadingStyle: ").append(toIndentedString(loadingStyle)).append("\n");
+    sb.append("    fontSize: ").append(toIndentedString(fontSize)).append("\n");
+    sb.append("    gap: ").append(toIndentedString(gap)).append("\n");
+    sb.append("    secondaryBorderWidth: ").append(toIndentedString(secondaryBorderWidth)).append("\n");
+    sb.append("    ghostHoverTint: ").append(toIndentedString(ghostHoverTint)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -685,7 +1495,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsButtons {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("primaryBg", "primaryText", "primaryBorder", "borderWidth", "radius", "paddingY", "paddingX", "shadow", "weight", "textCase", "secondaryBg", "secondaryText", "secondaryBorder", "ghostText"));
+    openapiFields = new HashSet<String>(Arrays.asList("primaryBg", "primaryText", "primaryBorder", "borderWidth", "radius", "paddingY", "paddingX", "linkPadding", "shadow", "weight", "textCase", "secondaryBg", "secondaryText", "secondaryBorder", "ghostText", "autoText", "hover", "hoverAmount", "hoverBg", "hoverText", "linkHover", "feedbackStyle", "pressScale", "transitionMs", "transitionEase", "loadingStyle", "fontSize", "gap", "secondaryBorderWidth", "ghostHoverTint"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -712,6 +1522,13 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsButtons {
       }
       if ((jsonObj.get("primaryBorder") != null && !jsonObj.get("primaryBorder").isJsonNull()) && !jsonObj.get("primaryBorder").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `primaryBorder` to be a primitive type in the JSON string but got `%s`", jsonObj.get("primaryBorder").toString()));
+      }
+      if ((jsonObj.get("linkPadding") != null && !jsonObj.get("linkPadding").isJsonNull()) && !jsonObj.get("linkPadding").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `linkPadding` to be a primitive type in the JSON string but got `%s`", jsonObj.get("linkPadding").toString()));
+      }
+      // validate the optional field `linkPadding`
+      if (jsonObj.get("linkPadding") != null && !jsonObj.get("linkPadding").isJsonNull()) {
+        LinkPaddingEnum.validateJsonElement(jsonObj.get("linkPadding"));
       }
       if ((jsonObj.get("shadow") != null && !jsonObj.get("shadow").isJsonNull()) && !jsonObj.get("shadow").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `shadow` to be a primitive type in the JSON string but got `%s`", jsonObj.get("shadow").toString()));
@@ -745,6 +1562,54 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsButtons {
       }
       if ((jsonObj.get("ghostText") != null && !jsonObj.get("ghostText").isJsonNull()) && !jsonObj.get("ghostText").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `ghostText` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ghostText").toString()));
+      }
+      if ((jsonObj.get("autoText") != null && !jsonObj.get("autoText").isJsonNull()) && !jsonObj.get("autoText").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `autoText` to be a primitive type in the JSON string but got `%s`", jsonObj.get("autoText").toString()));
+      }
+      // validate the optional field `autoText`
+      if (jsonObj.get("autoText") != null && !jsonObj.get("autoText").isJsonNull()) {
+        AutoTextEnum.validateJsonElement(jsonObj.get("autoText"));
+      }
+      if ((jsonObj.get("hover") != null && !jsonObj.get("hover").isJsonNull()) && !jsonObj.get("hover").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `hover` to be a primitive type in the JSON string but got `%s`", jsonObj.get("hover").toString()));
+      }
+      // validate the optional field `hover`
+      if (jsonObj.get("hover") != null && !jsonObj.get("hover").isJsonNull()) {
+        HoverEnum.validateJsonElement(jsonObj.get("hover"));
+      }
+      if ((jsonObj.get("hoverBg") != null && !jsonObj.get("hoverBg").isJsonNull()) && !jsonObj.get("hoverBg").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `hoverBg` to be a primitive type in the JSON string but got `%s`", jsonObj.get("hoverBg").toString()));
+      }
+      if ((jsonObj.get("hoverText") != null && !jsonObj.get("hoverText").isJsonNull()) && !jsonObj.get("hoverText").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `hoverText` to be a primitive type in the JSON string but got `%s`", jsonObj.get("hoverText").toString()));
+      }
+      if ((jsonObj.get("linkHover") != null && !jsonObj.get("linkHover").isJsonNull()) && !jsonObj.get("linkHover").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `linkHover` to be a primitive type in the JSON string but got `%s`", jsonObj.get("linkHover").toString()));
+      }
+      // validate the optional field `linkHover`
+      if (jsonObj.get("linkHover") != null && !jsonObj.get("linkHover").isJsonNull()) {
+        LinkHoverEnum.validateJsonElement(jsonObj.get("linkHover"));
+      }
+      if ((jsonObj.get("feedbackStyle") != null && !jsonObj.get("feedbackStyle").isJsonNull()) && !jsonObj.get("feedbackStyle").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `feedbackStyle` to be a primitive type in the JSON string but got `%s`", jsonObj.get("feedbackStyle").toString()));
+      }
+      // validate the optional field `feedbackStyle`
+      if (jsonObj.get("feedbackStyle") != null && !jsonObj.get("feedbackStyle").isJsonNull()) {
+        FeedbackStyleEnum.validateJsonElement(jsonObj.get("feedbackStyle"));
+      }
+      if ((jsonObj.get("transitionEase") != null && !jsonObj.get("transitionEase").isJsonNull()) && !jsonObj.get("transitionEase").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `transitionEase` to be a primitive type in the JSON string but got `%s`", jsonObj.get("transitionEase").toString()));
+      }
+      // validate the optional field `transitionEase`
+      if (jsonObj.get("transitionEase") != null && !jsonObj.get("transitionEase").isJsonNull()) {
+        TransitionEaseEnum.validateJsonElement(jsonObj.get("transitionEase"));
+      }
+      if ((jsonObj.get("loadingStyle") != null && !jsonObj.get("loadingStyle").isJsonNull()) && !jsonObj.get("loadingStyle").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `loadingStyle` to be a primitive type in the JSON string but got `%s`", jsonObj.get("loadingStyle").toString()));
+      }
+      // validate the optional field `loadingStyle`
+      if (jsonObj.get("loadingStyle") != null && !jsonObj.get("loadingStyle").isJsonNull()) {
+        LoadingStyleEnum.validateJsonElement(jsonObj.get("loadingStyle"));
       }
   }
 

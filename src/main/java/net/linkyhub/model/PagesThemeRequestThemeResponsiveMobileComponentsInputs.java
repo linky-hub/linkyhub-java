@@ -300,6 +300,26 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsInputs {
   @javax.annotation.Nullable
   private SchemeEnum scheme;
 
+  public static final String SERIALIZED_NAME_FONT_SIZE = "fontSize";
+  @SerializedName(SERIALIZED_NAME_FONT_SIZE)
+  @javax.annotation.Nullable
+  private Integer fontSize;
+
+  public static final String SERIALIZED_NAME_HOVER_BORDER_COLOR = "hoverBorderColor";
+  @SerializedName(SERIALIZED_NAME_HOVER_BORDER_COLOR)
+  @javax.annotation.Nullable
+  private String hoverBorderColor;
+
+  public static final String SERIALIZED_NAME_LABEL_COLOR = "labelColor";
+  @SerializedName(SERIALIZED_NAME_LABEL_COLOR)
+  @javax.annotation.Nullable
+  private String labelColor;
+
+  public static final String SERIALIZED_NAME_LABEL_SIZE = "labelSize";
+  @SerializedName(SERIALIZED_NAME_LABEL_SIZE)
+  @javax.annotation.Nullable
+  private Integer labelSize;
+
   public PagesThemeRequestThemeResponsiveMobileComponentsInputs() {
   }
 
@@ -385,7 +405,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsInputs {
   }
 
   /**
-   * Border width (px)
+   * Border width (px, 0 to 8)
    * minimum: 0
    * maximum: 8
    * @return borderWidth
@@ -425,7 +445,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsInputs {
   }
 
   /**
-   * Radius (px)
+   * Radius (px, 0 to 40)
    * minimum: 0
    * maximum: 40
    * @return radius
@@ -446,7 +466,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsInputs {
   }
 
   /**
-   * Padding (vertical) (px)
+   * Padding (vertical) (px, 0 to 32)
    * minimum: 0
    * maximum: 32
    * @return paddingY
@@ -467,7 +487,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsInputs {
   }
 
   /**
-   * Padding (horizontal) (px)
+   * Padding (horizontal) (px, 0 to 40)
    * minimum: 0
    * maximum: 40
    * @return paddingX
@@ -507,7 +527,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsInputs {
   }
 
   /**
-   * Focus ring width (px)
+   * Focus ring width (px, 0 to 8)
    * minimum: 0
    * maximum: 8
    * @return focusWidth
@@ -528,7 +548,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsInputs {
   }
 
   /**
-   * Focus ring offset (px)
+   * Focus ring offset (px, -4 to 8)
    * minimum: -4
    * maximum: 8
    * @return focusOffset
@@ -568,7 +588,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsInputs {
   }
 
   /**
-   * Glass blur (px)
+   * Glass blur (px, 0 to 40)
    * minimum: 0
    * maximum: 40
    * @return blur
@@ -618,6 +638,86 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsInputs {
 
   public void setScheme(@javax.annotation.Nullable SchemeEnum scheme) {
     this.scheme = scheme;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsInputs fontSize(@javax.annotation.Nullable Integer fontSize) {
+    this.fontSize = fontSize;
+    return this;
+  }
+
+  /**
+   * Text size (px, 12 to 20)
+   * minimum: 12
+   * maximum: 20
+   * @return fontSize
+   */
+  @javax.annotation.Nullable
+  public Integer getFontSize() {
+    return fontSize;
+  }
+
+  public void setFontSize(@javax.annotation.Nullable Integer fontSize) {
+    this.fontSize = fontSize;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsInputs hoverBorderColor(@javax.annotation.Nullable String hoverBorderColor) {
+    this.hoverBorderColor = hoverBorderColor;
+    return this;
+  }
+
+  /**
+   * Border colour on hover
+   * @return hoverBorderColor
+   */
+  @javax.annotation.Nullable
+  public String getHoverBorderColor() {
+    return hoverBorderColor;
+  }
+
+  public void setHoverBorderColor(@javax.annotation.Nullable String hoverBorderColor) {
+    this.hoverBorderColor = hoverBorderColor;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsInputs labelColor(@javax.annotation.Nullable String labelColor) {
+    this.labelColor = labelColor;
+    return this;
+  }
+
+  /**
+   * Label colour
+   * @return labelColor
+   */
+  @javax.annotation.Nullable
+  public String getLabelColor() {
+    return labelColor;
+  }
+
+  public void setLabelColor(@javax.annotation.Nullable String labelColor) {
+    this.labelColor = labelColor;
+  }
+
+
+  public PagesThemeRequestThemeResponsiveMobileComponentsInputs labelSize(@javax.annotation.Nullable Integer labelSize) {
+    this.labelSize = labelSize;
+    return this;
+  }
+
+  /**
+   * Label size (px, 10 to 18)
+   * minimum: 10
+   * maximum: 18
+   * @return labelSize
+   */
+  @javax.annotation.Nullable
+  public Integer getLabelSize() {
+    return labelSize;
+  }
+
+  public void setLabelSize(@javax.annotation.Nullable Integer labelSize) {
+    this.labelSize = labelSize;
   }
 
   /**
@@ -690,13 +790,17 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsInputs {
         Objects.equals(this.shadow, pagesThemeRequestThemeResponsiveMobileComponentsInputs.shadow) &&
         Objects.equals(this.blur, pagesThemeRequestThemeResponsiveMobileComponentsInputs.blur) &&
         Objects.equals(this.errorColor, pagesThemeRequestThemeResponsiveMobileComponentsInputs.errorColor) &&
-        Objects.equals(this.scheme, pagesThemeRequestThemeResponsiveMobileComponentsInputs.scheme)&&
+        Objects.equals(this.scheme, pagesThemeRequestThemeResponsiveMobileComponentsInputs.scheme) &&
+        Objects.equals(this.fontSize, pagesThemeRequestThemeResponsiveMobileComponentsInputs.fontSize) &&
+        Objects.equals(this.hoverBorderColor, pagesThemeRequestThemeResponsiveMobileComponentsInputs.hoverBorderColor) &&
+        Objects.equals(this.labelColor, pagesThemeRequestThemeResponsiveMobileComponentsInputs.labelColor) &&
+        Objects.equals(this.labelSize, pagesThemeRequestThemeResponsiveMobileComponentsInputs.labelSize)&&
         Objects.equals(this.additionalProperties, pagesThemeRequestThemeResponsiveMobileComponentsInputs.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(bg, text, placeholder, borderColor, borderWidth, borderStyle, radius, paddingY, paddingX, focusColor, focusWidth, focusOffset, shadow, blur, errorColor, scheme, additionalProperties);
+    return Objects.hash(bg, text, placeholder, borderColor, borderWidth, borderStyle, radius, paddingY, paddingX, focusColor, focusWidth, focusOffset, shadow, blur, errorColor, scheme, fontSize, hoverBorderColor, labelColor, labelSize, additionalProperties);
   }
 
   @Override
@@ -719,6 +823,10 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsInputs {
     sb.append("    blur: ").append(toIndentedString(blur)).append("\n");
     sb.append("    errorColor: ").append(toIndentedString(errorColor)).append("\n");
     sb.append("    scheme: ").append(toIndentedString(scheme)).append("\n");
+    sb.append("    fontSize: ").append(toIndentedString(fontSize)).append("\n");
+    sb.append("    hoverBorderColor: ").append(toIndentedString(hoverBorderColor)).append("\n");
+    sb.append("    labelColor: ").append(toIndentedString(labelColor)).append("\n");
+    sb.append("    labelSize: ").append(toIndentedString(labelSize)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -741,7 +849,7 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsInputs {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("bg", "text", "placeholder", "borderColor", "borderWidth", "borderStyle", "radius", "paddingY", "paddingX", "focusColor", "focusWidth", "focusOffset", "shadow", "blur", "errorColor", "scheme"));
+    openapiFields = new HashSet<String>(Arrays.asList("bg", "text", "placeholder", "borderColor", "borderWidth", "borderStyle", "radius", "paddingY", "paddingX", "focusColor", "focusWidth", "focusOffset", "shadow", "blur", "errorColor", "scheme", "fontSize", "hoverBorderColor", "labelColor", "labelSize"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -798,6 +906,12 @@ public class PagesThemeRequestThemeResponsiveMobileComponentsInputs {
       // validate the optional field `scheme`
       if (jsonObj.get("scheme") != null && !jsonObj.get("scheme").isJsonNull()) {
         SchemeEnum.validateJsonElement(jsonObj.get("scheme"));
+      }
+      if ((jsonObj.get("hoverBorderColor") != null && !jsonObj.get("hoverBorderColor").isJsonNull()) && !jsonObj.get("hoverBorderColor").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `hoverBorderColor` to be a primitive type in the JSON string but got `%s`", jsonObj.get("hoverBorderColor").toString()));
+      }
+      if ((jsonObj.get("labelColor") != null && !jsonObj.get("labelColor").isJsonNull()) && !jsonObj.get("labelColor").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `labelColor` to be a primitive type in the JSON string but got `%s`", jsonObj.get("labelColor").toString()));
       }
   }
 

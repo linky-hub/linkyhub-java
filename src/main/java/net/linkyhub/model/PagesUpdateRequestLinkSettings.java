@@ -208,6 +208,70 @@ public class PagesUpdateRequestLinkSettings {
   @javax.annotation.Nullable
   private List<String> nofollowDomains = new ArrayList<>();
 
+  /**
+   * Mark every link on the page as sensitive or age-restricted (links can override).
+   */
+  @JsonAdapter(DefaultGateEnum.Adapter.class)
+  public enum DefaultGateEnum {
+    NONE("none"),
+    
+    SENSITIVE("sensitive"),
+    
+    AGE("age");
+
+    private String value;
+
+    DefaultGateEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static DefaultGateEnum fromValue(String value) {
+      for (DefaultGateEnum b : DefaultGateEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<DefaultGateEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final DefaultGateEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public DefaultGateEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return DefaultGateEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      DefaultGateEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_DEFAULT_GATE = "defaultGate";
+  @SerializedName(SERIALIZED_NAME_DEFAULT_GATE)
+  @javax.annotation.Nullable
+  private DefaultGateEnum defaultGate;
+
+  public static final String SERIALIZED_NAME_ATTRIBUTION_DAYS = "attributionDays";
+  @SerializedName(SERIALIZED_NAME_ATTRIBUTION_DAYS)
+  @javax.annotation.Nullable
+  private Integer attributionDays;
+
   public PagesUpdateRequestLinkSettings() {
   }
 
@@ -424,6 +488,46 @@ public class PagesUpdateRequestLinkSettings {
     this.nofollowDomains = nofollowDomains;
   }
 
+
+  public PagesUpdateRequestLinkSettings defaultGate(@javax.annotation.Nullable DefaultGateEnum defaultGate) {
+    this.defaultGate = defaultGate;
+    return this;
+  }
+
+  /**
+   * Mark every link on the page as sensitive or age-restricted (links can override).
+   * @return defaultGate
+   */
+  @javax.annotation.Nullable
+  public DefaultGateEnum getDefaultGate() {
+    return defaultGate;
+  }
+
+  public void setDefaultGate(@javax.annotation.Nullable DefaultGateEnum defaultGate) {
+    this.defaultGate = defaultGate;
+  }
+
+
+  public PagesUpdateRequestLinkSettings attributionDays(@javax.annotation.Nullable Integer attributionDays) {
+    this.attributionDays = attributionDays;
+    return this;
+  }
+
+  /**
+   * Credit a sale to the last link clicked within this many days (0 &#x3D; off).
+   * minimum: 0
+   * maximum: 90
+   * @return attributionDays
+   */
+  @javax.annotation.Nullable
+  public Integer getAttributionDays() {
+    return attributionDays;
+  }
+
+  public void setAttributionDays(@javax.annotation.Nullable Integer attributionDays) {
+    this.attributionDays = attributionDays;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -488,13 +592,15 @@ public class PagesUpdateRequestLinkSettings {
         Objects.equals(this.autoSponsored, pagesUpdateRequestLinkSettings.autoSponsored) &&
         Objects.equals(this.sponsoredDomains, pagesUpdateRequestLinkSettings.sponsoredDomains) &&
         Objects.equals(this.followDomains, pagesUpdateRequestLinkSettings.followDomains) &&
-        Objects.equals(this.nofollowDomains, pagesUpdateRequestLinkSettings.nofollowDomains)&&
+        Objects.equals(this.nofollowDomains, pagesUpdateRequestLinkSettings.nofollowDomains) &&
+        Objects.equals(this.defaultGate, pagesUpdateRequestLinkSettings.defaultGate) &&
+        Objects.equals(this.attributionDays, pagesUpdateRequestLinkSettings.attributionDays)&&
         Objects.equals(this.additionalProperties, pagesUpdateRequestLinkSettings.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(linkRouting, utmSource, utmMedium, utmCampaign, utmContent, defaultFollow, autoSponsored, sponsoredDomains, followDomains, nofollowDomains, additionalProperties);
+    return Objects.hash(linkRouting, utmSource, utmMedium, utmCampaign, utmContent, defaultFollow, autoSponsored, sponsoredDomains, followDomains, nofollowDomains, defaultGate, attributionDays, additionalProperties);
   }
 
   @Override
@@ -511,6 +617,8 @@ public class PagesUpdateRequestLinkSettings {
     sb.append("    sponsoredDomains: ").append(toIndentedString(sponsoredDomains)).append("\n");
     sb.append("    followDomains: ").append(toIndentedString(followDomains)).append("\n");
     sb.append("    nofollowDomains: ").append(toIndentedString(nofollowDomains)).append("\n");
+    sb.append("    defaultGate: ").append(toIndentedString(defaultGate)).append("\n");
+    sb.append("    attributionDays: ").append(toIndentedString(attributionDays)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -533,7 +641,7 @@ public class PagesUpdateRequestLinkSettings {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("linkRouting", "utmSource", "utmMedium", "utmCampaign", "utmContent", "defaultFollow", "autoSponsored", "sponsoredDomains", "followDomains", "nofollowDomains"));
+    openapiFields = new HashSet<String>(Arrays.asList("linkRouting", "utmSource", "utmMedium", "utmCampaign", "utmContent", "defaultFollow", "autoSponsored", "sponsoredDomains", "followDomains", "nofollowDomains", "defaultGate", "attributionDays"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -589,6 +697,13 @@ public class PagesUpdateRequestLinkSettings {
       // ensure the optional json data is an array if present
       if (jsonObj.get("nofollowDomains") != null && !jsonObj.get("nofollowDomains").isJsonNull() && !jsonObj.get("nofollowDomains").isJsonArray()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `nofollowDomains` to be an array in the JSON string but got `%s`", jsonObj.get("nofollowDomains").toString()));
+      }
+      if ((jsonObj.get("defaultGate") != null && !jsonObj.get("defaultGate").isJsonNull()) && !jsonObj.get("defaultGate").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `defaultGate` to be a primitive type in the JSON string but got `%s`", jsonObj.get("defaultGate").toString()));
+      }
+      // validate the optional field `defaultGate`
+      if (jsonObj.get("defaultGate") != null && !jsonObj.get("defaultGate").isJsonNull()) {
+        DefaultGateEnum.validateJsonElement(jsonObj.get("defaultGate"));
       }
   }
 

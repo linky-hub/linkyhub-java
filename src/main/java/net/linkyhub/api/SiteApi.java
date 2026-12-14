@@ -206,6 +206,7 @@ public class SiteApi {
     /**
      * Build call for siteGet
      * @param path  (optional)
+     * @param subpages  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -217,7 +218,7 @@ public class SiteApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call siteGetCall(@javax.annotation.Nullable String path, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call siteGetCall(@javax.annotation.Nullable String path, @javax.annotation.Nullable Boolean subpages, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -246,6 +247,10 @@ public class SiteApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("path", path));
         }
 
+        if (subpages != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("subpages", subpages));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -266,8 +271,8 @@ public class SiteApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call siteGetValidateBeforeCall(@javax.annotation.Nullable String path, final ApiCallback _callback) throws ApiException {
-        return siteGetCall(path, _callback);
+    private okhttp3.Call siteGetValidateBeforeCall(@javax.annotation.Nullable String path, @javax.annotation.Nullable Boolean subpages, final ApiCallback _callback) throws ApiException {
+        return siteGetCall(path, subpages, _callback);
 
     }
 
@@ -275,6 +280,7 @@ public class SiteApi {
      * Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the &#x60;x-linkhub-proxy: 1&#x60; header.
      * 
      * @param path  (optional)
+     * @param subpages  (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -285,8 +291,8 @@ public class SiteApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object siteGet(@javax.annotation.Nullable String path) throws ApiException {
-        ApiResponse<Object> localVarResp = siteGetWithHttpInfo(path);
+    public Object siteGet(@javax.annotation.Nullable String path, @javax.annotation.Nullable Boolean subpages) throws ApiException {
+        ApiResponse<Object> localVarResp = siteGetWithHttpInfo(path, subpages);
         return localVarResp.getData();
     }
 
@@ -294,6 +300,7 @@ public class SiteApi {
      * Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the &#x60;x-linkhub-proxy: 1&#x60; header.
      * 
      * @param path  (optional)
+     * @param subpages  (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -304,8 +311,8 @@ public class SiteApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> siteGetWithHttpInfo(@javax.annotation.Nullable String path) throws ApiException {
-        okhttp3.Call localVarCall = siteGetValidateBeforeCall(path, null);
+    public ApiResponse<Object> siteGetWithHttpInfo(@javax.annotation.Nullable String path, @javax.annotation.Nullable Boolean subpages) throws ApiException {
+        okhttp3.Call localVarCall = siteGetValidateBeforeCall(path, subpages, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -314,6 +321,7 @@ public class SiteApi {
      * Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the &#x60;x-linkhub-proxy: 1&#x60; header. (asynchronously)
      * 
      * @param path  (optional)
+     * @param subpages  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -325,9 +333,9 @@ public class SiteApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call siteGetAsync(@javax.annotation.Nullable String path, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call siteGetAsync(@javax.annotation.Nullable String path, @javax.annotation.Nullable Boolean subpages, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = siteGetValidateBeforeCall(path, _callback);
+        okhttp3.Call localVarCall = siteGetValidateBeforeCall(path, subpages, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -337,6 +345,7 @@ public class SiteApi {
      * @param platform  (required)
      * @param path  (optional)
      * @param host  (optional)
+     * @param subpages  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -348,7 +357,7 @@ public class SiteApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call siteProxySnippetCall(@javax.annotation.Nonnull String platform, @javax.annotation.Nullable String path, @javax.annotation.Nullable String host, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call siteProxySnippetCall(@javax.annotation.Nonnull String platform, @javax.annotation.Nullable String path, @javax.annotation.Nullable String host, @javax.annotation.Nullable Boolean subpages, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -385,6 +394,10 @@ public class SiteApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("host", host));
         }
 
+        if (subpages != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("subpages", subpages));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -405,13 +418,13 @@ public class SiteApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call siteProxySnippetValidateBeforeCall(@javax.annotation.Nonnull String platform, @javax.annotation.Nullable String path, @javax.annotation.Nullable String host, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call siteProxySnippetValidateBeforeCall(@javax.annotation.Nonnull String platform, @javax.annotation.Nullable String path, @javax.annotation.Nullable String host, @javax.annotation.Nullable Boolean subpages, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'platform' is set
         if (platform == null) {
             throw new ApiException("Missing the required parameter 'platform' when calling siteProxySnippet(Async)");
         }
 
-        return siteProxySnippetCall(platform, path, host, _callback);
+        return siteProxySnippetCall(platform, path, host, subpages, _callback);
 
     }
 
@@ -421,6 +434,7 @@ public class SiteApi {
      * @param platform  (required)
      * @param path  (optional)
      * @param host  (optional)
+     * @param subpages  (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -431,8 +445,8 @@ public class SiteApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public Object siteProxySnippet(@javax.annotation.Nonnull String platform, @javax.annotation.Nullable String path, @javax.annotation.Nullable String host) throws ApiException {
-        ApiResponse<Object> localVarResp = siteProxySnippetWithHttpInfo(platform, path, host);
+    public Object siteProxySnippet(@javax.annotation.Nonnull String platform, @javax.annotation.Nullable String path, @javax.annotation.Nullable String host, @javax.annotation.Nullable Boolean subpages) throws ApiException {
+        ApiResponse<Object> localVarResp = siteProxySnippetWithHttpInfo(platform, path, host, subpages);
         return localVarResp.getData();
     }
 
@@ -442,6 +456,7 @@ public class SiteApi {
      * @param platform  (required)
      * @param path  (optional)
      * @param host  (optional)
+     * @param subpages  (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -452,8 +467,8 @@ public class SiteApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Object> siteProxySnippetWithHttpInfo(@javax.annotation.Nonnull String platform, @javax.annotation.Nullable String path, @javax.annotation.Nullable String host) throws ApiException {
-        okhttp3.Call localVarCall = siteProxySnippetValidateBeforeCall(platform, path, host, null);
+    public ApiResponse<Object> siteProxySnippetWithHttpInfo(@javax.annotation.Nonnull String platform, @javax.annotation.Nullable String path, @javax.annotation.Nullable String host, @javax.annotation.Nullable Boolean subpages) throws ApiException {
+        okhttp3.Call localVarCall = siteProxySnippetValidateBeforeCall(platform, path, host, subpages, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -464,6 +479,7 @@ public class SiteApi {
      * @param platform  (required)
      * @param path  (optional)
      * @param host  (optional)
+     * @param subpages  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -475,9 +491,9 @@ public class SiteApi {
         <tr><td> 0 </td><td> An error. </td><td>  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call siteProxySnippetAsync(@javax.annotation.Nonnull String platform, @javax.annotation.Nullable String path, @javax.annotation.Nullable String host, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call siteProxySnippetAsync(@javax.annotation.Nonnull String platform, @javax.annotation.Nullable String path, @javax.annotation.Nullable String host, @javax.annotation.Nullable Boolean subpages, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = siteProxySnippetValidateBeforeCall(platform, path, host, _callback);
+        okhttp3.Call localVarCall = siteProxySnippetValidateBeforeCall(platform, path, host, subpages, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
